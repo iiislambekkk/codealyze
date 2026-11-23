@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../prisma/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("TEACHER")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  classrooms Classroom[]
+  memberships Membership[]
+  submissions Submission[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Classroom {
+  id String @id @default(cuid())
+  name String
+  teacherId String
+  teacher User @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  members Membership[]
+  assignments Assignment[]
+  createdAt DateTime @default(now())
+  @@index([teacherId])
+}
+
+model Membership {
+  classroomId String
+  studentId String
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  @@id([classroomId, studentId])
+  @@index([studentId])
+}
+
+model Assignment {
+  id String @id @default(cuid())
+  classroomId String
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  title String
+  description String
+  starterCode String @default("")
+  published Boolean @default(false)
+  dueAt DateTime?
+  createdAt DateTime @default(now())
+  tests TestCase[]
+  submissions Submission[]
+  @@index([classroomId])
+}
+
+model TestCase {
+  id String @id @default(cuid())
+  assignmentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  input String
+  expected String
+  hidden Boolean @default(false)
+  position Int
+  @@index([assignmentId])
+}
+
+model Submission {
+  id String @id @default(cuid())
+  assignmentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId String
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  code String
+  status String @default("RUNNING")
+  score Int?
+  results Json?
+  feedback String?
+  createdAt DateTime @default(now())
+  @@index([studentId, assignmentId, createdAt])
+  @@index([assignmentId])
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

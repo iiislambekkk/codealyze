@@ -1,0 +1,15 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false, loading: () => <p>Загрузка редактора…</p> });
+export function SolutionEditor({ id, userId, initialCode, closed }: { id: string; userId: string; initialCode: string; closed: boolean }) {
+ const router = useRouter(); const [code, setCode] = useState(initialCode); const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [result, setResult] = useState<{ score: number | null; results: unknown; feedback: string } | null>(null);
+ useEffect(() => { const frame = requestAnimationFrame(() => { try { const draft = localStorage.getItem(`codalyze:${userId}:${id}`); if (draft !== null) setCode(draft); } catch { /* Storage may be disabled. */ } }); return () => cancelAnimationFrame(frame); }, [id, userId]);
+ async function execute(mode: "run" | "submit") {
+  setBusy(true); setError(""); setResult(null);
+  try { const response = await fetch(`/api/assignments/${id}/execute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, mode }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error); setResult(data); router.refresh(); }
+  catch (e) { setError(e instanceof Error ? e.message : "Ошибка соединения"); } finally { setBusy(false); }
+ }
+ return <section className="grid gap-4"><div className="overflow-hidden rounded-lg border"><Editor height="420px" language="python" value={code} onChange={v => { setCode(v ?? ""); localStorage.setItem(`codalyze:${userId}:${id}`, v ?? ""); }} options={{ minimap: { enabled: false }, fontSize: 14, automaticLayout: true }} /></div><details><summary>Резервный текстовый редактор</summary><textarea aria-label="Python-код" className="min-h-60 w-full rounded border p-3 font-mono" value={code} onChange={e => { setCode(e.target.value); localStorage.setItem(`codalyze:${userId}:${id}`, e.target.value); }} /></details><p className="text-sm text-muted-foreground">Python · stdin → stdout · 3 секунды на тест · 256 МБ · без сети. Черновик сохраняется в этом браузере.</p><div className="flex gap-3"><button disabled={busy} onClick={() => execute("run")} className="rounded border px-4 py-2 disabled:opacity-50">Запустить открытые тесты</button><button disabled={busy || closed} onClick={() => execute("submit")} className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">Отправить решение</button></div>{closed && <p>Срок сдачи истёк. Пробные запуски доступны.</p>}{busy && <p role="status">Выполняется проверка…</p>}{error && <p role="alert" className="text-destructive">{error}</p>}{result && <div className="grid gap-3 rounded-lg border p-5"><h2 className="text-xl">{result.score === null ? "Пробный запуск" : `Оценка: ${result.score}/100`}</h2><pre className="overflow-auto whitespace-pre-wrap">{JSON.stringify(result.results, null, 2)}</pre><p className="whitespace-pre-wrap">{result.feedback}</p></div>}</section>;
+}

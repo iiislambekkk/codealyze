@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Codalyze
 
-## Getting Started
+MVP платформы обучения Python: Next.js 16, TypeScript, Tailwind/shadcn, Better Auth, Prisma 7, PostgreSQL, Monaco и Vercel Sandbox.
 
-First, run the development server:
+## Состояние проекта
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+До доработки: регистрация преподавателей, вход, роли, оформление кабинетов. Классы и задания были заглушками; предметные модели, выполнение кода и AI отсутствовали.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Реализовано:
+- Преподаватель создаёт классы и аккаунты учащихся с хешированными паролями. Самостоятельная регистрация создаёт только преподавателей.
+- Задания: условие, начальный код, срок, открытые/скрытые stdin/stdout тесты, черновик, редактирование и публикация.
+- Учащийся видит опубликованные задания своих классов, пишет код в Monaco, сохраняет локальный черновик, запускает открытые тесты и отправляет решение.
+- Каждый тест выполняется в отдельной временной VM Vercel Sandbox без сети. Ожидаемый ответ не передаётся в VM. Ограничения: 3 секунды, 256 МБ для процесса Python, ограниченный вывод.
+- Оценка 0–100 определяется долей пройденных тестов. Скрытые входы, ответы и вывод не возвращаются учащемуся. AI даёт отдельную обратную связь и не меняет оценку.
+- История попыток и результатов для учащегося и преподавателя. Сбой инфраструктуры сохраняется как ERROR без оценки; пробный запуск — PRACTICE.
+- Проверки роли и принадлежности класса на сервере, проверка Origin для выполнения, не более одной активной проверки и трёх запусков в минуту на учащегося.
+- RLS закрывает прямой доступ к девяти таблицам через Supabase Data API. Prisma использует доверенное серверное подключение с правами владельца/BYPASSRLS. Better Auth не использует Supabase Auth.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Запуск
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Установите зависимости: `pnpm install`.
+2. Скопируйте `.env.example` в `.env` и заполните DATABASE_URL, BETTER_AUTH_SECRET (случайная строка от 32 символов), BETTER_AUTH_URL.
+3. Примените миграции: `pnpm db:migrate`.
+4. Запустите `pnpm dev` (порт 3666).
 
-## Learn More
+`pnpm build` автоматически генерирует Prisma Client. Для production: `pnpm build`, `pnpm start`; задайте BETTER_AUTH_URL равным публичному HTTPS-домену. Не публикуйте секреты с префиксом NEXT_PUBLIC_.
 
-To learn more about Next.js, take a look at the following resources:
+## Vercel Sandbox и AI
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Для Sandbox используйте Vercel OIDC. Локально свяжите проект через Vercel CLI и загрузите окружение командой `vercel env pull`; токен имеет срок действия. Альтернатива: все три переменные VERCEL_TOKEN, VERCEL_PROJECT_ID, VERCEL_TEAM_ID. Серверный обработчик допускает до 300 секунд; окружение размещения должно поддерживать такую длительность. VM всегда останавливается в finally, а также имеет собственный таймаут 15 секунд.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Для AI задайте OPENAI_API_KEY и OPENAI_MODEL с доступной вашему аккаунту моделью Chat Completions. Если конфигурации нет или провайдер недоступен, оценка сохраняется, а интерфейс явно сообщает об отсутствии AI-анализа. В AI передаются условие, код и итоговая оценка; скрытые тесты не передаются.
 
-## Deploy on Vercel
+В текущем окружении DATABASE_URL и Better Auth настроены; миграция MVP применена. Учётные данные Sandbox и OpenAI отсутствуют: реальные запуски Python и ответы модели ещё требуют проверки после настройки. Они не имитируются.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Проверки
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `pnpm test`: модульные проверки сравнения вывода, оценки, перенаправлений и обработчика выполнения с подменёнными внешними сервисами; доступ, срок, ограничения, скрытые результаты и сбой инфраструктуры.
+- `pnpm lint`.
+- `pnpm build` (включает TypeScript).
+- `node scripts/check-database.cjs`: проверка таблиц/RLS и связей с тестовыми записями внутри транзакции, которая всегда откатывается.
+
+E2E, браузерные проверки и реальные Sandbox-запуски при разработке не выполнялись.
+
+## Границы MVP
+
+Нет realtime, WebSocket, сложной аналитики, почтового восстановления пароля, массового импорта, автоматических повторных проверок и фоновой очереди. Преподаватель передаёт созданные учётные данные учащемуся отдельно. Срок хранится в UTC, в формах принимается ISO с часовым поясом. Задания выполняются на стандартной библиотеке Python; дополнительные пакеты не устанавливаются. Формат тестов — JSON, максимум 10 тестов. Перед публичным запуском необходимо подключить внешние сервисы и подтвердить их работу. Запрос, прерванный завершением серверной функции, может остаться RUNNING; через пять минут он перестаёт блокировать следующие попытки.

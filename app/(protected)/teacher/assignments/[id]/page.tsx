@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/auth-session";
+import { togglePublication, saveAssignment } from "@/lib/course-actions";
+import { Area, Field } from "@/components/course-fields";
+import { CourseForm } from "@/components/course-form";
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+ const { user } = await requireRole("TEACHER"); const { id } = await params;
+ const a = await prisma.assignment.findFirst({ where: { id, classroom: { teacherId: user.id } }, include: { tests: { orderBy: { position: "asc" } }, submissions: { include: { student: { select: { name: true } } }, orderBy: { createdAt: "desc" }, take: 100 } } });
+ if (!a) notFound();
+ return <main className="mx-auto grid w-full max-w-5xl gap-6"><Link href={`/teacher/classes/${a.classroomId}`}>← К классу</Link><h1 className="text-3xl">{a.title}</h1><p className="whitespace-pre-wrap">{a.description}</p><p>{a.dueAt?.toISOString() ?? "Без срока"}</p><CourseForm action={togglePublication} label={a.published ? "Снять с публикации" : "Опубликовать"}><input type="hidden" name="id" value={id} /></CourseForm>{!a.published && <CourseForm action={saveAssignment} label="Сохранить изменения"><input type="hidden" name="id" value={id} /><input type="hidden" name="classroomId" value={a.classroomId} /><Field name="title" label="Название" value={a.title} /><Area name="description" label="Условие" value={a.description} /><Area name="starterCode" label="Начальный код" value={a.starterCode} /><Field name="dueAt" label="Срок ISO с часовым поясом" value={a.dueAt?.toISOString() ?? ""} required={false} /><Area name="tests" label="Тесты JSON" value={JSON.stringify(a.tests.map(t => ({ input: t.input, expected: t.expected, hidden: t.hidden })), null, 2)} /><p>Изменения применяются к будущим попыткам. Прежние оценки и результаты сохраняются.</p></CourseForm>}<h2 className="text-xl">Тесты</h2>{a.tests.map(t => <pre className="overflow-auto rounded-lg border p-4" key={t.id}>{t.hidden ? "Скрытый" : "Открытый"}{"\nВвод: "}{t.input}{"\nОжидание: "}{t.expected}</pre>)}<h2 className="text-xl">Последние 100 решений</h2>{!a.submissions.length && <p>Решений пока нет.</p>}{a.submissions.map(s => <details key={s.id} className="rounded-lg border p-4"><summary>{s.student.name} · {s.status} · {s.score ?? "—"}/100 · {s.createdAt.toISOString()}</summary><pre className="my-4 overflow-auto whitespace-pre-wrap">{s.code}</pre><pre className="overflow-auto whitespace-pre-wrap">{JSON.stringify(s.results, null, 2)}</pre><p className="whitespace-pre-wrap">{s.feedback}</p></details>)}</main>;
+}
