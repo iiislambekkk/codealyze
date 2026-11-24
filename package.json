@@ -11,6 +11,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/s3-request-presigner": "^3.1175.0",
     "@base-ui/react": "^1.9.0",
     "@better-auth/core": "^1.7.25",
     "@monaco-editor/react": "^4.7.0",
@@ -32,6 +34,7 @@
     "react": "19.3.0",
     "react-day-picker": "^10.0.2",
     "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
     "react-resizable-panels": "^4.24.0",
     "recharts": "3.8.0",
     "shadcn": "^4.23.0",

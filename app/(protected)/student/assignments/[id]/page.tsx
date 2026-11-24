@@ -1,11 +1,15 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/auth-session";
-import { SolutionEditor } from "@/components/solution-editor";
+import { StudentWorkspace } from "@/components/student-workspace";
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
  const { user } = await requireRole("STUDENT"); const { id } = await params;
- const a = await prisma.assignment.findFirst({ where: { id, published: true, classroom: { members: { some: { studentId: user.id } } } }, select: { title: true, description: true, starterCode: true, dueAt: true, tests: { where: { hidden: false }, orderBy: { position: "asc" }, select: { id: true, input: true, expected: true } }, submissions: { where: { studentId: user.id }, orderBy: { createdAt: "desc" }, take: 20 } } });
+ const a = await prisma.assignment.findFirst({ where: { id, published: true, archivedAt: null, classroom: { archivedAt: null, members: { some: { studentId: user.id, archivedAt: null } } } }, select: { publishedVersionId: true, dueAt: true, attachments: { select: { id: true, name: true } }, submissions: { where: { studentId: user.id }, orderBy: { createdAt: "desc" }, take: 20, select: { id: true, code: true, createdAt: true, status: true, score: true, results: true, feedback: true, teacherComment: true, aiStatus: true } } } });
  if (!a) notFound();
- return <main className="mx-auto grid w-full max-w-5xl gap-6"><Link href="/student">← Все задания</Link><h1 className="text-3xl font-semibold">{a.title}</h1><p className="whitespace-pre-wrap">{a.description}</p><p>Срок: {a.dueAt?.toISOString() ?? "не установлен"}</p>{a.tests.map(t => <pre className="overflow-auto rounded border p-3" key={t.id}>{"Ввод:\n"}{t.input}{"\nОжидание:\n"}{t.expected}</pre>)}<SolutionEditor userId={user.id} id={id} initialCode={a.submissions[0]?.code ?? a.starterCode} closed={Boolean(a.dueAt && a.dueAt < new Date())} /><h2 className="text-xl">Последние 20 попыток</h2>{a.submissions.map(s => <details className="rounded border p-4" key={s.id}><summary>{s.createdAt.toISOString()} · {s.status} · {s.score ?? "—"}/100</summary><pre className="overflow-auto whitespace-pre-wrap">{s.code}</pre><pre className="overflow-auto whitespace-pre-wrap">{JSON.stringify(s.results, null, 2)}</pre><p className="whitespace-pre-wrap">{s.feedback}</p></details>)}</main>;
+ const version = a.publishedVersionId ? await prisma.assignmentVersion.findFirst({where:{id:a.publishedVersionId,assignmentId:id}}) : null;
+ if (!version) notFound();
+ const tests = Array.isArray(version.tests) ? (version.tests as {input:string;expected:string;hidden:boolean}[]).filter(t=>!t.hidden).map((t,i)=>({id:String(i),input:t.input,expected:t.expected})) : [];
+ const extension=await prisma.deadlineExtension.findUnique({where:{assignmentId_studentId:{assignmentId:id,studentId:user.id}},select:{dueAt:true}});
+ return <main className="w-full"><Link className="mb-3 inline-block text-sm underline" href="/student">← Все задания</Link><StudentWorkspace id={id} userId={user.id} title={version.title} description={version.description} starterCode={version.starterCode} dueAt={(extension?.dueAt??version.dueAt)?.toISOString() ?? null} tests={tests} attachments={a.attachments} attempts={a.submissions.map(s=>({...s,createdAt:s.createdAt.toISOString()}))} /></main>;
 }

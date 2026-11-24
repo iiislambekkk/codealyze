@@ -1,0 +1,1 @@
+ALTER TABLE "Submission" ADD COLUMN "aiAttempts" INTEGER NOT NULL DEFAULT 0, ADD COLUMN "aiPromptVersion" TEXT, ADD COLUMN "aiModel" TEXT;

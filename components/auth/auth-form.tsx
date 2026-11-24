@@ -23,6 +23,7 @@ type AuthFormProps = {
 export function AuthForm({ mode, callbackUrl }: AuthFormProps) {
     const router = useRouter();
     const [name, setName] = useState("");
+    const [role, setRole] = useState<"STUDENT" | "TEACHER">("STUDENT");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -44,7 +45,7 @@ export function AuthForm({ mode, callbackUrl }: AuthFormProps) {
         setPending(true);
         try {
             const result = mode === "register"
-                ? await authClient.signUp.email({ name, email, password })
+                ? await authClient.signUp.email({ name, email, password, role, callbackURL: "/login" })
                 : await authClient.signIn.email({ email, password });
 
             if (result.error) {
@@ -52,7 +53,7 @@ export function AuthForm({ mode, callbackUrl }: AuthFormProps) {
                 return;
             }
 
-            router.replace(callbackUrl ?? "/teacher");
+            router.replace(mode === "register" ? "/login?verify=1" : (callbackUrl === "/teacher" ? ((result.data as { user?: { role?: string } } | null)?.user?.role === "STUDENT" ? "/student" : "/teacher") : callbackUrl ?? "/teacher"));
             router.refresh();
         } catch {
             setError("Не удалось связаться с сервером. Попробуйте ещё раз.");
@@ -65,6 +66,7 @@ export function AuthForm({ mode, callbackUrl }: AuthFormProps) {
 
     return (
         <form className="flex flex-col gap-5" onSubmit={submit}>
+            {isRegister && <label className="flex flex-col gap-2 text-sm font-medium">Я регистрируюсь как<select className="rounded-md border bg-background px-3 py-2" value={role} onChange={event => setRole(event.target.value as "STUDENT" | "TEACHER")}><option value="STUDENT">Ученик</option><option value="TEACHER">Преподаватель</option></select></label>}
             {isRegister && (
                 <label className="flex flex-col gap-2 text-sm font-medium">
                     Имя и фамилия
@@ -81,8 +83,9 @@ export function AuthForm({ mode, callbackUrl }: AuthFormProps) {
             </label>
             {error && <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
             <Button className="h-11 w-full" type="submit" disabled={pending}>
-                {pending ? "Подождите…" : isRegister ? "Создать аккаунт преподавателя" : "Войти"}
+                {pending ? "Подождите…" : isRegister ? "Зарегистрироваться" : "Войти"}
             </Button>
+            {!isRegister && <Link className="text-right text-sm underline" href="/forgot-password">Забыли пароль?</Link>}
             <p className="text-center text-sm text-muted-foreground">
                 {isRegister ? "Уже есть аккаунт? " : "Преподаёте и ещё не зарегистрированы? "}
                 <Link className="font-medium text-foreground underline-offset-4 hover:underline" href={isRegister ? "/login" : "/register"}>

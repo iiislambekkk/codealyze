@@ -1,0 +1,10 @@
+ALTER TABLE "Submission" ADD COLUMN "teacherComment" TEXT, ADD COLUMN "reviewedAt" TIMESTAMP(3);
+CREATE INDEX "Submission_assignmentId_studentId_kind_createdAt_idx" ON "Submission"("assignmentId", "studentId", "kind", "createdAt");
+CREATE TABLE "GradeEntry" ("assignmentId" TEXT NOT NULL, "studentId" TEXT NOT NULL, "overrideScore" INTEGER, CONSTRAINT "GradeEntry_pkey" PRIMARY KEY ("assignmentId","studentId"));
+CREATE TABLE "GradeChange" ("id" TEXT NOT NULL, "assignmentId" TEXT NOT NULL, "studentId" TEXT NOT NULL, "actorId" TEXT NOT NULL, "oldScore" INTEGER, "newScore" INTEGER, "reason" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "GradeChange_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "GradeChange_assignmentId_studentId_createdAt_idx" ON "GradeChange"("assignmentId","studentId","createdAt");
+CREATE TABLE "DeadlineExtension" ("assignmentId" TEXT NOT NULL, "studentId" TEXT NOT NULL, "dueAt" TIMESTAMP(3) NOT NULL, "reason" TEXT NOT NULL, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "DeadlineExtension_pkey" PRIMARY KEY ("assignmentId","studentId"));
+ALTER TABLE "GradeEntry" ADD CONSTRAINT "GradeEntry_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "Assignment"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "GradeChange" ADD CONSTRAINT "GradeChange_assignmentId_studentId_fkey" FOREIGN KEY ("assignmentId","studentId") REFERENCES "GradeEntry"("assignmentId","studentId") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "GradeChange" ADD CONSTRAINT "GradeChange_actorId_fkey" FOREIGN KEY ("actorId") REFERENCES "user"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "DeadlineExtension" ADD CONSTRAINT "DeadlineExtension_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "Assignment"("id") ON DELETE CASCADE ON UPDATE CASCADE;

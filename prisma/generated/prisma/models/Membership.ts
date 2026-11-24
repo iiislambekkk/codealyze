@@ -27,16 +27,19 @@ export type AggregateMembership = {
 export type MembershipMinAggregateOutputType = {
   classroomId: string | null
   studentId: string | null
+  archivedAt: Date | null
 }
 
 export type MembershipMaxAggregateOutputType = {
   classroomId: string | null
   studentId: string | null
+  archivedAt: Date | null
 }
 
 export type MembershipCountAggregateOutputType = {
   classroomId: number
   studentId: number
+  archivedAt: number
   _all: number
 }
 
@@ -44,16 +47,19 @@ export type MembershipCountAggregateOutputType = {
 export type MembershipMinAggregateInputType = {
   classroomId?: true
   studentId?: true
+  archivedAt?: true
 }
 
 export type MembershipMaxAggregateInputType = {
   classroomId?: true
   studentId?: true
+  archivedAt?: true
 }
 
 export type MembershipCountAggregateInputType = {
   classroomId?: true
   studentId?: true
+  archivedAt?: true
   _all?: true
 }
 
@@ -132,6 +138,7 @@ export type MembershipGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type MembershipGroupByOutputType = {
   classroomId: string
   studentId: string
+  archivedAt: Date | null
   _count: MembershipCountAggregateOutputType | null
   _min: MembershipMinAggregateOutputType | null
   _max: MembershipMaxAggregateOutputType | null
@@ -158,6 +165,7 @@ export type MembershipWhereInput = {
   NOT?: Prisma.MembershipWhereInput | Prisma.MembershipWhereInput[]
   classroomId?: Prisma.StringFilter<"Membership"> | string
   studentId?: Prisma.StringFilter<"Membership"> | string
+  archivedAt?: Prisma.DateTimeNullableFilter<"Membership"> | Date | string | null
   classroom?: Prisma.XOR<Prisma.ClassroomScalarRelationFilter, Prisma.ClassroomWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -165,6 +173,7 @@ export type MembershipWhereInput = {
 export type MembershipOrderByWithRelationInput = {
   classroomId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   classroom?: Prisma.ClassroomOrderByWithRelationInput
   student?: Prisma.UserOrderByWithRelationInput
 }
@@ -176,6 +185,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MembershipWhereInput | Prisma.MembershipWhereInput[]
   classroomId?: Prisma.StringFilter<"Membership"> | string
   studentId?: Prisma.StringFilter<"Membership"> | string
+  archivedAt?: Prisma.DateTimeNullableFilter<"Membership"> | Date | string | null
   classroom?: Prisma.XOR<Prisma.ClassroomScalarRelationFilter, Prisma.ClassroomWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "classroomId_studentId">
@@ -183,6 +193,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
 export type MembershipOrderByWithAggregationInput = {
   classroomId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MembershipCountOrderByAggregateInput
   _max?: Prisma.MembershipMaxOrderByAggregateInput
   _min?: Prisma.MembershipMinOrderByAggregateInput
@@ -194,9 +205,11 @@ export type MembershipScalarWhereWithAggregatesInput = {
   NOT?: Prisma.MembershipScalarWhereWithAggregatesInput | Prisma.MembershipScalarWhereWithAggregatesInput[]
   classroomId?: Prisma.StringWithAggregatesFilter<"Membership"> | string
   studentId?: Prisma.StringWithAggregatesFilter<"Membership"> | string
+  archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Membership"> | Date | string | null
 }
 
 export type MembershipCreateInput = {
+  archivedAt?: Date | string | null
   classroom: Prisma.ClassroomCreateNestedOneWithoutMembersInput
   student: Prisma.UserCreateNestedOneWithoutMembershipsInput
 }
@@ -204,9 +217,11 @@ export type MembershipCreateInput = {
 export type MembershipUncheckedCreateInput = {
   classroomId: string
   studentId: string
+  archivedAt?: Date | string | null
 }
 
 export type MembershipUpdateInput = {
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   classroom?: Prisma.ClassroomUpdateOneRequiredWithoutMembersNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
 }
@@ -214,20 +229,23 @@ export type MembershipUpdateInput = {
 export type MembershipUncheckedUpdateInput = {
   classroomId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MembershipCreateManyInput = {
   classroomId: string
   studentId: string
+  archivedAt?: Date | string | null
 }
 
 export type MembershipUpdateManyMutationInput = {
-
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MembershipUncheckedUpdateManyInput = {
   classroomId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MembershipListRelationFilter = {
@@ -248,16 +266,19 @@ export type MembershipClassroomIdStudentIdCompoundUniqueInput = {
 export type MembershipCountOrderByAggregateInput = {
   classroomId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
 }
 
 export type MembershipMaxOrderByAggregateInput = {
   classroomId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
 }
 
 export type MembershipMinOrderByAggregateInput = {
   classroomId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
 }
 
 export type MembershipCreateNestedManyWithoutStudentInput = {
@@ -345,11 +366,13 @@ export type MembershipUncheckedUpdateManyWithoutClassroomNestedInput = {
 }
 
 export type MembershipCreateWithoutStudentInput = {
+  archivedAt?: Date | string | null
   classroom: Prisma.ClassroomCreateNestedOneWithoutMembersInput
 }
 
 export type MembershipUncheckedCreateWithoutStudentInput = {
   classroomId: string
+  archivedAt?: Date | string | null
 }
 
 export type MembershipCreateOrConnectWithoutStudentInput = {
@@ -384,14 +407,17 @@ export type MembershipScalarWhereInput = {
   NOT?: Prisma.MembershipScalarWhereInput | Prisma.MembershipScalarWhereInput[]
   classroomId?: Prisma.StringFilter<"Membership"> | string
   studentId?: Prisma.StringFilter<"Membership"> | string
+  archivedAt?: Prisma.DateTimeNullableFilter<"Membership"> | Date | string | null
 }
 
 export type MembershipCreateWithoutClassroomInput = {
+  archivedAt?: Date | string | null
   student: Prisma.UserCreateNestedOneWithoutMembershipsInput
 }
 
 export type MembershipUncheckedCreateWithoutClassroomInput = {
   studentId: string
+  archivedAt?: Date | string | null
 }
 
 export type MembershipCreateOrConnectWithoutClassroomInput = {
@@ -422,34 +448,42 @@ export type MembershipUpdateManyWithWhereWithoutClassroomInput = {
 
 export type MembershipCreateManyStudentInput = {
   classroomId: string
+  archivedAt?: Date | string | null
 }
 
 export type MembershipUpdateWithoutStudentInput = {
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   classroom?: Prisma.ClassroomUpdateOneRequiredWithoutMembersNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutStudentInput = {
   classroomId?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MembershipUncheckedUpdateManyWithoutStudentInput = {
   classroomId?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MembershipCreateManyClassroomInput = {
   studentId: string
+  archivedAt?: Date | string | null
 }
 
 export type MembershipUpdateWithoutClassroomInput = {
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   student?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutClassroomInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MembershipUncheckedUpdateManyWithoutClassroomInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -457,6 +491,7 @@ export type MembershipUncheckedUpdateManyWithoutClassroomInput = {
 export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   classroomId?: boolean
   studentId?: boolean
+  archivedAt?: boolean
   classroom?: boolean | Prisma.ClassroomDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membership"]>
@@ -464,6 +499,7 @@ export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type MembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   classroomId?: boolean
   studentId?: boolean
+  archivedAt?: boolean
   classroom?: boolean | Prisma.ClassroomDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membership"]>
@@ -471,6 +507,7 @@ export type MembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type MembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   classroomId?: boolean
   studentId?: boolean
+  archivedAt?: boolean
   classroom?: boolean | Prisma.ClassroomDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membership"]>
@@ -478,9 +515,10 @@ export type MembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type MembershipSelectScalar = {
   classroomId?: boolean
   studentId?: boolean
+  archivedAt?: boolean
 }
 
-export type MembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"classroomId" | "studentId", ExtArgs["result"]["membership"]>
+export type MembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"classroomId" | "studentId" | "archivedAt", ExtArgs["result"]["membership"]>
 export type MembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   classroom?: boolean | Prisma.ClassroomDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -503,6 +541,7 @@ export type $MembershipPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     classroomId: string
     studentId: string
+    archivedAt: Date | null
   }, ExtArgs["result"]["membership"]>
   composites: {}
 }
@@ -930,6 +969,7 @@ export interface Prisma__MembershipClient<T, Null = never, ExtArgs extends runti
 export interface MembershipFieldRefs {
   readonly classroomId: Prisma.FieldRef<"Membership", 'String'>
   readonly studentId: Prisma.FieldRef<"Membership", 'String'>
+  readonly archivedAt: Prisma.FieldRef<"Membership", 'DateTime'>
 }
     
 

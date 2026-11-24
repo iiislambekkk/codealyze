@@ -9,7 +9,48 @@
 * 🟢 You can import this file directly.
 */
 
+export const UserRole = {
+  TEACHER: 'TEACHER',
+  STUDENT: 'STUDENT'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const ExecutionStatus = {
+  QUEUED: 'QUEUED',
+  RUNNING: 'RUNNING',
+  GRADED: 'GRADED',
+  PRACTICE: 'PRACTICE',
+  ERROR: 'ERROR'
+} as const
+
+export type ExecutionStatus = (typeof ExecutionStatus)[keyof typeof ExecutionStatus]
+
+
+export const AttemptKind = {
+  PRACTICE: 'PRACTICE',
+  SUBMISSION: 'SUBMISSION'
+} as const
+
+export type AttemptKind = (typeof AttemptKind)[keyof typeof AttemptKind]
+
+
+export const SubmissionOrigin = {
+  ORIGINAL: 'ORIGINAL',
+  RECHECK: 'RECHECK',
+  REEVALUATION: 'REEVALUATION',
+  LEGACY_UNKNOWN: 'LEGACY_UNKNOWN'
+} as const
+
+export type SubmissionOrigin = (typeof SubmissionOrigin)[keyof typeof SubmissionOrigin]
+
+
+export const AiStatus = {
+  PROCESSING: 'PROCESSING',
+  PENDING: 'PENDING',
+  READY: 'READY',
+  UNAVAILABLE: 'UNAVAILABLE'
+} as const
+
+export type AiStatus = (typeof AiStatus)[keyof typeof AiStatus]

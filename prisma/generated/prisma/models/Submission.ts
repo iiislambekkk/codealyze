@@ -28,10 +28,14 @@ export type AggregateSubmission = {
 
 export type SubmissionAvgAggregateOutputType = {
   score: number | null
+  aiAttempts: number | null
+  retryCount: number | null
 }
 
 export type SubmissionSumAggregateOutputType = {
   score: number | null
+  aiAttempts: number | null
+  retryCount: number | null
 }
 
 export type SubmissionMinAggregateOutputType = {
@@ -39,10 +43,29 @@ export type SubmissionMinAggregateOutputType = {
   assignmentId: string | null
   studentId: string | null
   code: string | null
-  status: string | null
+  kind: $Enums.AttemptKind | null
+  origin: $Enums.SubmissionOrigin | null
+  sourceSubmissionId: string | null
+  versionId: string | null
+  status: $Enums.ExecutionStatus | null
+  aiStatus: $Enums.AiStatus | null
+  startedAt: Date | null
+  completedAt: Date | null
+  lastActivityAt: Date | null
   score: number | null
   feedback: string | null
+  aiAttempts: number | null
+  aiStartedAt: Date | null
+  aiPromptVersion: string | null
+  aiModel: string | null
+  requestKey: string | null
+  leaseToken: string | null
+  leaseExpiresAt: Date | null
+  failureKind: string | null
+  retryCount: number | null
   createdAt: Date | null
+  teacherComment: string | null
+  reviewedAt: Date | null
 }
 
 export type SubmissionMaxAggregateOutputType = {
@@ -50,10 +73,29 @@ export type SubmissionMaxAggregateOutputType = {
   assignmentId: string | null
   studentId: string | null
   code: string | null
-  status: string | null
+  kind: $Enums.AttemptKind | null
+  origin: $Enums.SubmissionOrigin | null
+  sourceSubmissionId: string | null
+  versionId: string | null
+  status: $Enums.ExecutionStatus | null
+  aiStatus: $Enums.AiStatus | null
+  startedAt: Date | null
+  completedAt: Date | null
+  lastActivityAt: Date | null
   score: number | null
   feedback: string | null
+  aiAttempts: number | null
+  aiStartedAt: Date | null
+  aiPromptVersion: string | null
+  aiModel: string | null
+  requestKey: string | null
+  leaseToken: string | null
+  leaseExpiresAt: Date | null
+  failureKind: string | null
+  retryCount: number | null
   createdAt: Date | null
+  teacherComment: string | null
+  reviewedAt: Date | null
 }
 
 export type SubmissionCountAggregateOutputType = {
@@ -61,21 +103,44 @@ export type SubmissionCountAggregateOutputType = {
   assignmentId: number
   studentId: number
   code: number
+  kind: number
+  origin: number
+  sourceSubmissionId: number
+  versionId: number
   status: number
+  aiStatus: number
+  startedAt: number
+  completedAt: number
+  lastActivityAt: number
   score: number
   results: number
   feedback: number
+  aiAttempts: number
+  aiStartedAt: number
+  aiPromptVersion: number
+  aiModel: number
+  requestKey: number
+  leaseToken: number
+  leaseExpiresAt: number
+  failureKind: number
+  retryCount: number
   createdAt: number
+  teacherComment: number
+  reviewedAt: number
   _all: number
 }
 
 
 export type SubmissionAvgAggregateInputType = {
   score?: true
+  aiAttempts?: true
+  retryCount?: true
 }
 
 export type SubmissionSumAggregateInputType = {
   score?: true
+  aiAttempts?: true
+  retryCount?: true
 }
 
 export type SubmissionMinAggregateInputType = {
@@ -83,10 +148,29 @@ export type SubmissionMinAggregateInputType = {
   assignmentId?: true
   studentId?: true
   code?: true
+  kind?: true
+  origin?: true
+  sourceSubmissionId?: true
+  versionId?: true
   status?: true
+  aiStatus?: true
+  startedAt?: true
+  completedAt?: true
+  lastActivityAt?: true
   score?: true
   feedback?: true
+  aiAttempts?: true
+  aiStartedAt?: true
+  aiPromptVersion?: true
+  aiModel?: true
+  requestKey?: true
+  leaseToken?: true
+  leaseExpiresAt?: true
+  failureKind?: true
+  retryCount?: true
   createdAt?: true
+  teacherComment?: true
+  reviewedAt?: true
 }
 
 export type SubmissionMaxAggregateInputType = {
@@ -94,10 +178,29 @@ export type SubmissionMaxAggregateInputType = {
   assignmentId?: true
   studentId?: true
   code?: true
+  kind?: true
+  origin?: true
+  sourceSubmissionId?: true
+  versionId?: true
   status?: true
+  aiStatus?: true
+  startedAt?: true
+  completedAt?: true
+  lastActivityAt?: true
   score?: true
   feedback?: true
+  aiAttempts?: true
+  aiStartedAt?: true
+  aiPromptVersion?: true
+  aiModel?: true
+  requestKey?: true
+  leaseToken?: true
+  leaseExpiresAt?: true
+  failureKind?: true
+  retryCount?: true
   createdAt?: true
+  teacherComment?: true
+  reviewedAt?: true
 }
 
 export type SubmissionCountAggregateInputType = {
@@ -105,11 +208,30 @@ export type SubmissionCountAggregateInputType = {
   assignmentId?: true
   studentId?: true
   code?: true
+  kind?: true
+  origin?: true
+  sourceSubmissionId?: true
+  versionId?: true
   status?: true
+  aiStatus?: true
+  startedAt?: true
+  completedAt?: true
+  lastActivityAt?: true
   score?: true
   results?: true
   feedback?: true
+  aiAttempts?: true
+  aiStartedAt?: true
+  aiPromptVersion?: true
+  aiModel?: true
+  requestKey?: true
+  leaseToken?: true
+  leaseExpiresAt?: true
+  failureKind?: true
+  retryCount?: true
   createdAt?: true
+  teacherComment?: true
+  reviewedAt?: true
   _all?: true
 }
 
@@ -204,11 +326,30 @@ export type SubmissionGroupByOutputType = {
   assignmentId: string
   studentId: string
   code: string
-  status: string
+  kind: $Enums.AttemptKind
+  origin: $Enums.SubmissionOrigin
+  sourceSubmissionId: string | null
+  versionId: string | null
+  status: $Enums.ExecutionStatus
+  aiStatus: $Enums.AiStatus
+  startedAt: Date
+  completedAt: Date | null
+  lastActivityAt: Date
   score: number | null
   results: runtime.JsonValue | null
   feedback: string | null
+  aiAttempts: number
+  aiStartedAt: Date | null
+  aiPromptVersion: string | null
+  aiModel: string | null
+  requestKey: string | null
+  leaseToken: string | null
+  leaseExpiresAt: Date | null
+  failureKind: string | null
+  retryCount: number
   createdAt: Date
+  teacherComment: string | null
+  reviewedAt: Date | null
   _count: SubmissionCountAggregateOutputType | null
   _avg: SubmissionAvgAggregateOutputType | null
   _sum: SubmissionSumAggregateOutputType | null
@@ -239,13 +380,35 @@ export type SubmissionWhereInput = {
   assignmentId?: Prisma.StringFilter<"Submission"> | string
   studentId?: Prisma.StringFilter<"Submission"> | string
   code?: Prisma.StringFilter<"Submission"> | string
-  status?: Prisma.StringFilter<"Submission"> | string
+  kind?: Prisma.EnumAttemptKindFilter<"Submission"> | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFilter<"Submission"> | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.StringNullableFilter<"Submission"> | string | null
+  versionId?: Prisma.StringNullableFilter<"Submission"> | string | null
+  status?: Prisma.EnumExecutionStatusFilter<"Submission"> | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFilter<"Submission"> | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
+  completedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
   score?: Prisma.IntNullableFilter<"Submission"> | number | null
   results?: Prisma.JsonNullableFilter<"Submission">
   feedback?: Prisma.StringNullableFilter<"Submission"> | string | null
+  aiAttempts?: Prisma.IntFilter<"Submission"> | number
+  aiStartedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  aiPromptVersion?: Prisma.StringNullableFilter<"Submission"> | string | null
+  aiModel?: Prisma.StringNullableFilter<"Submission"> | string | null
+  requestKey?: Prisma.StringNullableFilter<"Submission"> | string | null
+  leaseToken?: Prisma.StringNullableFilter<"Submission"> | string | null
+  leaseExpiresAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  failureKind?: Prisma.StringNullableFilter<"Submission"> | string | null
+  retryCount?: Prisma.IntFilter<"Submission"> | number
   createdAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
+  teacherComment?: Prisma.StringNullableFilter<"Submission"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
   assignment?: Prisma.XOR<Prisma.AssignmentScalarRelationFilter, Prisma.AssignmentWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  sourceSubmission?: Prisma.XOR<Prisma.SubmissionNullableScalarRelationFilter, Prisma.SubmissionWhereInput> | null
+  rechecks?: Prisma.SubmissionListRelationFilter
+  version?: Prisma.XOR<Prisma.AssignmentVersionNullableScalarRelationFilter, Prisma.AssignmentVersionWhereInput> | null
 }
 
 export type SubmissionOrderByWithRelationInput = {
@@ -253,42 +416,105 @@ export type SubmissionOrderByWithRelationInput = {
   assignmentId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  sourceSubmissionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  versionId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  aiStatus?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastActivityAt?: Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
   results?: Prisma.SortOrderInput | Prisma.SortOrder
   feedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  aiStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiPromptVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiModel?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  leaseToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  leaseExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  failureKind?: Prisma.SortOrderInput | Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  teacherComment?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   assignment?: Prisma.AssignmentOrderByWithRelationInput
   student?: Prisma.UserOrderByWithRelationInput
+  sourceSubmission?: Prisma.SubmissionOrderByWithRelationInput
+  rechecks?: Prisma.SubmissionOrderByRelationAggregateInput
+  version?: Prisma.AssignmentVersionOrderByWithRelationInput
 }
 
 export type SubmissionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  requestKey?: string
   AND?: Prisma.SubmissionWhereInput | Prisma.SubmissionWhereInput[]
   OR?: Prisma.SubmissionWhereInput[]
   NOT?: Prisma.SubmissionWhereInput | Prisma.SubmissionWhereInput[]
   assignmentId?: Prisma.StringFilter<"Submission"> | string
   studentId?: Prisma.StringFilter<"Submission"> | string
   code?: Prisma.StringFilter<"Submission"> | string
-  status?: Prisma.StringFilter<"Submission"> | string
+  kind?: Prisma.EnumAttemptKindFilter<"Submission"> | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFilter<"Submission"> | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.StringNullableFilter<"Submission"> | string | null
+  versionId?: Prisma.StringNullableFilter<"Submission"> | string | null
+  status?: Prisma.EnumExecutionStatusFilter<"Submission"> | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFilter<"Submission"> | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
+  completedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
   score?: Prisma.IntNullableFilter<"Submission"> | number | null
   results?: Prisma.JsonNullableFilter<"Submission">
   feedback?: Prisma.StringNullableFilter<"Submission"> | string | null
+  aiAttempts?: Prisma.IntFilter<"Submission"> | number
+  aiStartedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  aiPromptVersion?: Prisma.StringNullableFilter<"Submission"> | string | null
+  aiModel?: Prisma.StringNullableFilter<"Submission"> | string | null
+  leaseToken?: Prisma.StringNullableFilter<"Submission"> | string | null
+  leaseExpiresAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  failureKind?: Prisma.StringNullableFilter<"Submission"> | string | null
+  retryCount?: Prisma.IntFilter<"Submission"> | number
   createdAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
+  teacherComment?: Prisma.StringNullableFilter<"Submission"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
   assignment?: Prisma.XOR<Prisma.AssignmentScalarRelationFilter, Prisma.AssignmentWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+  sourceSubmission?: Prisma.XOR<Prisma.SubmissionNullableScalarRelationFilter, Prisma.SubmissionWhereInput> | null
+  rechecks?: Prisma.SubmissionListRelationFilter
+  version?: Prisma.XOR<Prisma.AssignmentVersionNullableScalarRelationFilter, Prisma.AssignmentVersionWhereInput> | null
+}, "id" | "requestKey">
 
 export type SubmissionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  sourceSubmissionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  versionId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  aiStatus?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastActivityAt?: Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
   results?: Prisma.SortOrderInput | Prisma.SortOrder
   feedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  aiStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiPromptVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiModel?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  leaseToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  leaseExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  failureKind?: Prisma.SortOrderInput | Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  teacherComment?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SubmissionCountOrderByAggregateInput
   _avg?: Prisma.SubmissionAvgOrderByAggregateInput
   _max?: Prisma.SubmissionMaxOrderByAggregateInput
@@ -304,23 +530,62 @@ export type SubmissionScalarWhereWithAggregatesInput = {
   assignmentId?: Prisma.StringWithAggregatesFilter<"Submission"> | string
   studentId?: Prisma.StringWithAggregatesFilter<"Submission"> | string
   code?: Prisma.StringWithAggregatesFilter<"Submission"> | string
-  status?: Prisma.StringWithAggregatesFilter<"Submission"> | string
+  kind?: Prisma.EnumAttemptKindWithAggregatesFilter<"Submission"> | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginWithAggregatesFilter<"Submission"> | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  versionId?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  status?: Prisma.EnumExecutionStatusWithAggregatesFilter<"Submission"> | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusWithAggregatesFilter<"Submission"> | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeWithAggregatesFilter<"Submission"> | Date | string
+  completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Submission"> | Date | string | null
+  lastActivityAt?: Prisma.DateTimeWithAggregatesFilter<"Submission"> | Date | string
   score?: Prisma.IntNullableWithAggregatesFilter<"Submission"> | number | null
   results?: Prisma.JsonNullableWithAggregatesFilter<"Submission">
   feedback?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  aiAttempts?: Prisma.IntWithAggregatesFilter<"Submission"> | number
+  aiStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Submission"> | Date | string | null
+  aiPromptVersion?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  aiModel?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  requestKey?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  leaseToken?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  leaseExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Submission"> | Date | string | null
+  failureKind?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  retryCount?: Prisma.IntWithAggregatesFilter<"Submission"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Submission"> | Date | string
+  teacherComment?: Prisma.StringNullableWithAggregatesFilter<"Submission"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Submission"> | Date | string | null
 }
 
 export type SubmissionCreateInput = {
   id?: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
   assignment: Prisma.AssignmentCreateNestedOneWithoutSubmissionsInput
   student: Prisma.UserCreateNestedOneWithoutSubmissionsInput
+  sourceSubmission?: Prisma.SubmissionCreateNestedOneWithoutRechecksInput
+  rechecks?: Prisma.SubmissionCreateNestedManyWithoutSourceSubmissionInput
+  version?: Prisma.AssignmentVersionCreateNestedOneWithoutSubmissionsInput
 }
 
 export type SubmissionUncheckedCreateInput = {
@@ -328,23 +593,63 @@ export type SubmissionUncheckedCreateInput = {
   assignmentId: string
   studentId: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedCreateNestedManyWithoutSourceSubmissionInput
 }
 
 export type SubmissionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignment?: Prisma.AssignmentUpdateOneRequiredWithoutSubmissionsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutSubmissionsNestedInput
+  sourceSubmission?: Prisma.SubmissionUpdateOneWithoutRechecksNestedInput
+  rechecks?: Prisma.SubmissionUpdateManyWithoutSourceSubmissionNestedInput
+  version?: Prisma.AssignmentVersionUpdateOneWithoutSubmissionsNestedInput
 }
 
 export type SubmissionUncheckedUpdateInput = {
@@ -352,11 +657,31 @@ export type SubmissionUncheckedUpdateInput = {
   assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedUpdateManyWithoutSourceSubmissionNestedInput
 }
 
 export type SubmissionCreateManyInput = {
@@ -364,21 +689,57 @@ export type SubmissionCreateManyInput = {
   assignmentId: string
   studentId: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
 }
 
 export type SubmissionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SubmissionUncheckedUpdateManyInput = {
@@ -386,11 +747,30 @@ export type SubmissionUncheckedUpdateManyInput = {
   assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SubmissionListRelationFilter = {
@@ -403,20 +783,46 @@ export type SubmissionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type SubmissionNullableScalarRelationFilter = {
+  is?: Prisma.SubmissionWhereInput | null
+  isNot?: Prisma.SubmissionWhereInput | null
+}
+
 export type SubmissionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  sourceSubmissionId?: Prisma.SortOrder
+  versionId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  aiStatus?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  lastActivityAt?: Prisma.SortOrder
   score?: Prisma.SortOrder
   results?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  aiStartedAt?: Prisma.SortOrder
+  aiPromptVersion?: Prisma.SortOrder
+  aiModel?: Prisma.SortOrder
+  requestKey?: Prisma.SortOrder
+  leaseToken?: Prisma.SortOrder
+  leaseExpiresAt?: Prisma.SortOrder
+  failureKind?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  teacherComment?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
 }
 
 export type SubmissionAvgOrderByAggregateInput = {
   score?: Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
 }
 
 export type SubmissionMaxOrderByAggregateInput = {
@@ -424,10 +830,29 @@ export type SubmissionMaxOrderByAggregateInput = {
   assignmentId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  sourceSubmissionId?: Prisma.SortOrder
+  versionId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  aiStatus?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  lastActivityAt?: Prisma.SortOrder
   score?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  aiStartedAt?: Prisma.SortOrder
+  aiPromptVersion?: Prisma.SortOrder
+  aiModel?: Prisma.SortOrder
+  requestKey?: Prisma.SortOrder
+  leaseToken?: Prisma.SortOrder
+  leaseExpiresAt?: Prisma.SortOrder
+  failureKind?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  teacherComment?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
 }
 
 export type SubmissionMinOrderByAggregateInput = {
@@ -435,14 +860,35 @@ export type SubmissionMinOrderByAggregateInput = {
   assignmentId?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  origin?: Prisma.SortOrder
+  sourceSubmissionId?: Prisma.SortOrder
+  versionId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  aiStatus?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  lastActivityAt?: Prisma.SortOrder
   score?: Prisma.SortOrder
   feedback?: Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  aiStartedAt?: Prisma.SortOrder
+  aiPromptVersion?: Prisma.SortOrder
+  aiModel?: Prisma.SortOrder
+  requestKey?: Prisma.SortOrder
+  leaseToken?: Prisma.SortOrder
+  leaseExpiresAt?: Prisma.SortOrder
+  failureKind?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  teacherComment?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
 }
 
 export type SubmissionSumOrderByAggregateInput = {
   score?: Prisma.SortOrder
+  aiAttempts?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
 }
 
 export type SubmissionCreateNestedManyWithoutStudentInput = {
@@ -529,6 +975,84 @@ export type SubmissionUncheckedUpdateManyWithoutAssignmentNestedInput = {
   deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
 }
 
+export type SubmissionCreateNestedManyWithoutVersionInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutVersionInput, Prisma.SubmissionUncheckedCreateWithoutVersionInput> | Prisma.SubmissionCreateWithoutVersionInput[] | Prisma.SubmissionUncheckedCreateWithoutVersionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutVersionInput | Prisma.SubmissionCreateOrConnectWithoutVersionInput[]
+  createMany?: Prisma.SubmissionCreateManyVersionInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUncheckedCreateNestedManyWithoutVersionInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutVersionInput, Prisma.SubmissionUncheckedCreateWithoutVersionInput> | Prisma.SubmissionCreateWithoutVersionInput[] | Prisma.SubmissionUncheckedCreateWithoutVersionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutVersionInput | Prisma.SubmissionCreateOrConnectWithoutVersionInput[]
+  createMany?: Prisma.SubmissionCreateManyVersionInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUpdateManyWithoutVersionNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutVersionInput, Prisma.SubmissionUncheckedCreateWithoutVersionInput> | Prisma.SubmissionCreateWithoutVersionInput[] | Prisma.SubmissionUncheckedCreateWithoutVersionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutVersionInput | Prisma.SubmissionCreateOrConnectWithoutVersionInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutVersionInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutVersionInput[]
+  createMany?: Prisma.SubmissionCreateManyVersionInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutVersionInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutVersionInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutVersionInput | Prisma.SubmissionUpdateManyWithWhereWithoutVersionInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type SubmissionUncheckedUpdateManyWithoutVersionNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutVersionInput, Prisma.SubmissionUncheckedCreateWithoutVersionInput> | Prisma.SubmissionCreateWithoutVersionInput[] | Prisma.SubmissionUncheckedCreateWithoutVersionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutVersionInput | Prisma.SubmissionCreateOrConnectWithoutVersionInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutVersionInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutVersionInput[]
+  createMany?: Prisma.SubmissionCreateManyVersionInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutVersionInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutVersionInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutVersionInput | Prisma.SubmissionUpdateManyWithWhereWithoutVersionInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type SubmissionCreateNestedOneWithoutRechecksInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutRechecksInput, Prisma.SubmissionUncheckedCreateWithoutRechecksInput>
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutRechecksInput
+  connect?: Prisma.SubmissionWhereUniqueInput
+}
+
+export type SubmissionCreateNestedManyWithoutSourceSubmissionInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput> | Prisma.SubmissionCreateWithoutSourceSubmissionInput[] | Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput | Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput[]
+  createMany?: Prisma.SubmissionCreateManySourceSubmissionInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUncheckedCreateNestedManyWithoutSourceSubmissionInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput> | Prisma.SubmissionCreateWithoutSourceSubmissionInput[] | Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput | Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput[]
+  createMany?: Prisma.SubmissionCreateManySourceSubmissionInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type EnumAttemptKindFieldUpdateOperationsInput = {
+  set?: $Enums.AttemptKind
+}
+
+export type EnumSubmissionOriginFieldUpdateOperationsInput = {
+  set?: $Enums.SubmissionOrigin
+}
+
+export type EnumExecutionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ExecutionStatus
+}
+
+export type EnumAiStatusFieldUpdateOperationsInput = {
+  set?: $Enums.AiStatus
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -537,26 +1061,104 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type SubmissionUpdateOneWithoutRechecksNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutRechecksInput, Prisma.SubmissionUncheckedCreateWithoutRechecksInput>
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutRechecksInput
+  upsert?: Prisma.SubmissionUpsertWithoutRechecksInput
+  disconnect?: Prisma.SubmissionWhereInput | boolean
+  delete?: Prisma.SubmissionWhereInput | boolean
+  connect?: Prisma.SubmissionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SubmissionUpdateToOneWithWhereWithoutRechecksInput, Prisma.SubmissionUpdateWithoutRechecksInput>, Prisma.SubmissionUncheckedUpdateWithoutRechecksInput>
+}
+
+export type SubmissionUpdateManyWithoutSourceSubmissionNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput> | Prisma.SubmissionCreateWithoutSourceSubmissionInput[] | Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput | Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutSourceSubmissionInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutSourceSubmissionInput[]
+  createMany?: Prisma.SubmissionCreateManySourceSubmissionInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutSourceSubmissionInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutSourceSubmissionInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutSourceSubmissionInput | Prisma.SubmissionUpdateManyWithWhereWithoutSourceSubmissionInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type SubmissionUncheckedUpdateManyWithoutSourceSubmissionNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput> | Prisma.SubmissionCreateWithoutSourceSubmissionInput[] | Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput | Prisma.SubmissionCreateOrConnectWithoutSourceSubmissionInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutSourceSubmissionInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutSourceSubmissionInput[]
+  createMany?: Prisma.SubmissionCreateManySourceSubmissionInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutSourceSubmissionInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutSourceSubmissionInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutSourceSubmissionInput | Prisma.SubmissionUpdateManyWithWhereWithoutSourceSubmissionInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
 export type SubmissionCreateWithoutStudentInput = {
   id?: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
   assignment: Prisma.AssignmentCreateNestedOneWithoutSubmissionsInput
+  sourceSubmission?: Prisma.SubmissionCreateNestedOneWithoutRechecksInput
+  rechecks?: Prisma.SubmissionCreateNestedManyWithoutSourceSubmissionInput
+  version?: Prisma.AssignmentVersionCreateNestedOneWithoutSubmissionsInput
 }
 
 export type SubmissionUncheckedCreateWithoutStudentInput = {
   id?: string
   assignmentId: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedCreateNestedManyWithoutSourceSubmissionInput
 }
 
 export type SubmissionCreateOrConnectWithoutStudentInput = {
@@ -593,33 +1195,92 @@ export type SubmissionScalarWhereInput = {
   assignmentId?: Prisma.StringFilter<"Submission"> | string
   studentId?: Prisma.StringFilter<"Submission"> | string
   code?: Prisma.StringFilter<"Submission"> | string
-  status?: Prisma.StringFilter<"Submission"> | string
+  kind?: Prisma.EnumAttemptKindFilter<"Submission"> | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFilter<"Submission"> | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.StringNullableFilter<"Submission"> | string | null
+  versionId?: Prisma.StringNullableFilter<"Submission"> | string | null
+  status?: Prisma.EnumExecutionStatusFilter<"Submission"> | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFilter<"Submission"> | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
+  completedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
   score?: Prisma.IntNullableFilter<"Submission"> | number | null
   results?: Prisma.JsonNullableFilter<"Submission">
   feedback?: Prisma.StringNullableFilter<"Submission"> | string | null
+  aiAttempts?: Prisma.IntFilter<"Submission"> | number
+  aiStartedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  aiPromptVersion?: Prisma.StringNullableFilter<"Submission"> | string | null
+  aiModel?: Prisma.StringNullableFilter<"Submission"> | string | null
+  requestKey?: Prisma.StringNullableFilter<"Submission"> | string | null
+  leaseToken?: Prisma.StringNullableFilter<"Submission"> | string | null
+  leaseExpiresAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
+  failureKind?: Prisma.StringNullableFilter<"Submission"> | string | null
+  retryCount?: Prisma.IntFilter<"Submission"> | number
   createdAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
+  teacherComment?: Prisma.StringNullableFilter<"Submission"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Submission"> | Date | string | null
 }
 
 export type SubmissionCreateWithoutAssignmentInput = {
   id?: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
   student: Prisma.UserCreateNestedOneWithoutSubmissionsInput
+  sourceSubmission?: Prisma.SubmissionCreateNestedOneWithoutRechecksInput
+  rechecks?: Prisma.SubmissionCreateNestedManyWithoutSourceSubmissionInput
+  version?: Prisma.AssignmentVersionCreateNestedOneWithoutSubmissionsInput
 }
 
 export type SubmissionUncheckedCreateWithoutAssignmentInput = {
   id?: string
   studentId: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedCreateNestedManyWithoutSourceSubmissionInput
 }
 
 export type SubmissionCreateOrConnectWithoutAssignmentInput = {
@@ -648,94 +1309,839 @@ export type SubmissionUpdateManyWithWhereWithoutAssignmentInput = {
   data: Prisma.XOR<Prisma.SubmissionUpdateManyMutationInput, Prisma.SubmissionUncheckedUpdateManyWithoutAssignmentInput>
 }
 
+export type SubmissionCreateWithoutVersionInput = {
+  id?: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  assignment: Prisma.AssignmentCreateNestedOneWithoutSubmissionsInput
+  student: Prisma.UserCreateNestedOneWithoutSubmissionsInput
+  sourceSubmission?: Prisma.SubmissionCreateNestedOneWithoutRechecksInput
+  rechecks?: Prisma.SubmissionCreateNestedManyWithoutSourceSubmissionInput
+}
+
+export type SubmissionUncheckedCreateWithoutVersionInput = {
+  id?: string
+  assignmentId: string
+  studentId: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedCreateNestedManyWithoutSourceSubmissionInput
+}
+
+export type SubmissionCreateOrConnectWithoutVersionInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutVersionInput, Prisma.SubmissionUncheckedCreateWithoutVersionInput>
+}
+
+export type SubmissionCreateManyVersionInputEnvelope = {
+  data: Prisma.SubmissionCreateManyVersionInput | Prisma.SubmissionCreateManyVersionInput[]
+  skipDuplicates?: boolean
+}
+
+export type SubmissionUpsertWithWhereUniqueWithoutVersionInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  update: Prisma.XOR<Prisma.SubmissionUpdateWithoutVersionInput, Prisma.SubmissionUncheckedUpdateWithoutVersionInput>
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutVersionInput, Prisma.SubmissionUncheckedCreateWithoutVersionInput>
+}
+
+export type SubmissionUpdateWithWhereUniqueWithoutVersionInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateWithoutVersionInput, Prisma.SubmissionUncheckedUpdateWithoutVersionInput>
+}
+
+export type SubmissionUpdateManyWithWhereWithoutVersionInput = {
+  where: Prisma.SubmissionScalarWhereInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateManyMutationInput, Prisma.SubmissionUncheckedUpdateManyWithoutVersionInput>
+}
+
+export type SubmissionCreateWithoutRechecksInput = {
+  id?: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  assignment: Prisma.AssignmentCreateNestedOneWithoutSubmissionsInput
+  student: Prisma.UserCreateNestedOneWithoutSubmissionsInput
+  sourceSubmission?: Prisma.SubmissionCreateNestedOneWithoutRechecksInput
+  version?: Prisma.AssignmentVersionCreateNestedOneWithoutSubmissionsInput
+}
+
+export type SubmissionUncheckedCreateWithoutRechecksInput = {
+  id?: string
+  assignmentId: string
+  studentId: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type SubmissionCreateOrConnectWithoutRechecksInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutRechecksInput, Prisma.SubmissionUncheckedCreateWithoutRechecksInput>
+}
+
+export type SubmissionCreateWithoutSourceSubmissionInput = {
+  id?: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  assignment: Prisma.AssignmentCreateNestedOneWithoutSubmissionsInput
+  student: Prisma.UserCreateNestedOneWithoutSubmissionsInput
+  rechecks?: Prisma.SubmissionCreateNestedManyWithoutSourceSubmissionInput
+  version?: Prisma.AssignmentVersionCreateNestedOneWithoutSubmissionsInput
+}
+
+export type SubmissionUncheckedCreateWithoutSourceSubmissionInput = {
+  id?: string
+  assignmentId: string
+  studentId: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedCreateNestedManyWithoutSourceSubmissionInput
+}
+
+export type SubmissionCreateOrConnectWithoutSourceSubmissionInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput>
+}
+
+export type SubmissionCreateManySourceSubmissionInputEnvelope = {
+  data: Prisma.SubmissionCreateManySourceSubmissionInput | Prisma.SubmissionCreateManySourceSubmissionInput[]
+  skipDuplicates?: boolean
+}
+
+export type SubmissionUpsertWithoutRechecksInput = {
+  update: Prisma.XOR<Prisma.SubmissionUpdateWithoutRechecksInput, Prisma.SubmissionUncheckedUpdateWithoutRechecksInput>
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutRechecksInput, Prisma.SubmissionUncheckedCreateWithoutRechecksInput>
+  where?: Prisma.SubmissionWhereInput
+}
+
+export type SubmissionUpdateToOneWithWhereWithoutRechecksInput = {
+  where?: Prisma.SubmissionWhereInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateWithoutRechecksInput, Prisma.SubmissionUncheckedUpdateWithoutRechecksInput>
+}
+
+export type SubmissionUpdateWithoutRechecksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignment?: Prisma.AssignmentUpdateOneRequiredWithoutSubmissionsNestedInput
+  student?: Prisma.UserUpdateOneRequiredWithoutSubmissionsNestedInput
+  sourceSubmission?: Prisma.SubmissionUpdateOneWithoutRechecksNestedInput
+  version?: Prisma.AssignmentVersionUpdateOneWithoutSubmissionsNestedInput
+}
+
+export type SubmissionUncheckedUpdateWithoutRechecksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type SubmissionUpsertWithWhereUniqueWithoutSourceSubmissionInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  update: Prisma.XOR<Prisma.SubmissionUpdateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedUpdateWithoutSourceSubmissionInput>
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedCreateWithoutSourceSubmissionInput>
+}
+
+export type SubmissionUpdateWithWhereUniqueWithoutSourceSubmissionInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateWithoutSourceSubmissionInput, Prisma.SubmissionUncheckedUpdateWithoutSourceSubmissionInput>
+}
+
+export type SubmissionUpdateManyWithWhereWithoutSourceSubmissionInput = {
+  where: Prisma.SubmissionScalarWhereInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateManyMutationInput, Prisma.SubmissionUncheckedUpdateManyWithoutSourceSubmissionInput>
+}
+
 export type SubmissionCreateManyStudentInput = {
   id?: string
   assignmentId: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
 }
 
 export type SubmissionUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   assignment?: Prisma.AssignmentUpdateOneRequiredWithoutSubmissionsNestedInput
+  sourceSubmission?: Prisma.SubmissionUpdateOneWithoutRechecksNestedInput
+  rechecks?: Prisma.SubmissionUpdateManyWithoutSourceSubmissionNestedInput
+  version?: Prisma.AssignmentVersionUpdateOneWithoutSubmissionsNestedInput
 }
 
 export type SubmissionUncheckedUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedUpdateManyWithoutSourceSubmissionNestedInput
 }
 
 export type SubmissionUncheckedUpdateManyWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SubmissionCreateManyAssignmentInput = {
   id?: string
   studentId: string
   code: string
-  status?: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
   score?: number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
   createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
 }
 
 export type SubmissionUpdateWithoutAssignmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   student?: Prisma.UserUpdateOneRequiredWithoutSubmissionsNestedInput
+  sourceSubmission?: Prisma.SubmissionUpdateOneWithoutRechecksNestedInput
+  rechecks?: Prisma.SubmissionUpdateManyWithoutSourceSubmissionNestedInput
+  version?: Prisma.AssignmentVersionUpdateOneWithoutSubmissionsNestedInput
 }
 
 export type SubmissionUncheckedUpdateWithoutAssignmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedUpdateManyWithoutSourceSubmissionNestedInput
 }
 
 export type SubmissionUncheckedUpdateManyWithoutAssignmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+export type SubmissionCreateManyVersionInput = {
+  id?: string
+  assignmentId: string
+  studentId: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  sourceSubmissionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type SubmissionUpdateWithoutVersionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignment?: Prisma.AssignmentUpdateOneRequiredWithoutSubmissionsNestedInput
+  student?: Prisma.UserUpdateOneRequiredWithoutSubmissionsNestedInput
+  sourceSubmission?: Prisma.SubmissionUpdateOneWithoutRechecksNestedInput
+  rechecks?: Prisma.SubmissionUpdateManyWithoutSourceSubmissionNestedInput
+}
+
+export type SubmissionUncheckedUpdateWithoutVersionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedUpdateManyWithoutSourceSubmissionNestedInput
+}
+
+export type SubmissionUncheckedUpdateManyWithoutVersionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  sourceSubmissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type SubmissionCreateManySourceSubmissionInput = {
+  id?: string
+  assignmentId: string
+  studentId: string
+  code: string
+  kind?: $Enums.AttemptKind
+  origin?: $Enums.SubmissionOrigin
+  versionId?: string | null
+  status?: $Enums.ExecutionStatus
+  aiStatus?: $Enums.AiStatus
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  lastActivityAt?: Date | string
+  score?: number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: string | null
+  aiAttempts?: number
+  aiStartedAt?: Date | string | null
+  aiPromptVersion?: string | null
+  aiModel?: string | null
+  requestKey?: string | null
+  leaseToken?: string | null
+  leaseExpiresAt?: Date | string | null
+  failureKind?: string | null
+  retryCount?: number
+  createdAt?: Date | string
+  teacherComment?: string | null
+  reviewedAt?: Date | string | null
+}
+
+export type SubmissionUpdateWithoutSourceSubmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignment?: Prisma.AssignmentUpdateOneRequiredWithoutSubmissionsNestedInput
+  student?: Prisma.UserUpdateOneRequiredWithoutSubmissionsNestedInput
+  rechecks?: Prisma.SubmissionUpdateManyWithoutSourceSubmissionNestedInput
+  version?: Prisma.AssignmentVersionUpdateOneWithoutSubmissionsNestedInput
+}
+
+export type SubmissionUncheckedUpdateWithoutSourceSubmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rechecks?: Prisma.SubmissionUncheckedUpdateManyWithoutSourceSubmissionNestedInput
+}
+
+export type SubmissionUncheckedUpdateManyWithoutSourceSubmissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumAttemptKindFieldUpdateOperationsInput | $Enums.AttemptKind
+  origin?: Prisma.EnumSubmissionOriginFieldUpdateOperationsInput | $Enums.SubmissionOrigin
+  versionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  aiStatus?: Prisma.EnumAiStatusFieldUpdateOperationsInput | $Enums.AiStatus
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  results?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  aiStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiPromptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  aiModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+
+/**
+ * Count Type SubmissionCountOutputType
+ */
+
+export type SubmissionCountOutputType = {
+  rechecks: number
+}
+
+export type SubmissionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  rechecks?: boolean | SubmissionCountOutputTypeCountRechecksArgs
+}
+
+/**
+ * SubmissionCountOutputType without action
+ */
+export type SubmissionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SubmissionCountOutputType
+   */
+  select?: Prisma.SubmissionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SubmissionCountOutputType without action
+ */
+export type SubmissionCountOutputTypeCountRechecksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubmissionWhereInput
+}
 
 
 export type SubmissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -743,13 +2149,36 @@ export type SubmissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   assignmentId?: boolean
   studentId?: boolean
   code?: boolean
+  kind?: boolean
+  origin?: boolean
+  sourceSubmissionId?: boolean
+  versionId?: boolean
   status?: boolean
+  aiStatus?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
+  lastActivityAt?: boolean
   score?: boolean
   results?: boolean
   feedback?: boolean
+  aiAttempts?: boolean
+  aiStartedAt?: boolean
+  aiPromptVersion?: boolean
+  aiModel?: boolean
+  requestKey?: boolean
+  leaseToken?: boolean
+  leaseExpiresAt?: boolean
+  failureKind?: boolean
+  retryCount?: boolean
   createdAt?: boolean
+  teacherComment?: boolean
+  reviewedAt?: boolean
   assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sourceSubmission?: boolean | Prisma.Submission$sourceSubmissionArgs<ExtArgs>
+  rechecks?: boolean | Prisma.Submission$rechecksArgs<ExtArgs>
+  version?: boolean | Prisma.Submission$versionArgs<ExtArgs>
+  _count?: boolean | Prisma.SubmissionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["submission"]>
 
 export type SubmissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -757,13 +2186,34 @@ export type SubmissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   assignmentId?: boolean
   studentId?: boolean
   code?: boolean
+  kind?: boolean
+  origin?: boolean
+  sourceSubmissionId?: boolean
+  versionId?: boolean
   status?: boolean
+  aiStatus?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
+  lastActivityAt?: boolean
   score?: boolean
   results?: boolean
   feedback?: boolean
+  aiAttempts?: boolean
+  aiStartedAt?: boolean
+  aiPromptVersion?: boolean
+  aiModel?: boolean
+  requestKey?: boolean
+  leaseToken?: boolean
+  leaseExpiresAt?: boolean
+  failureKind?: boolean
+  retryCount?: boolean
   createdAt?: boolean
+  teacherComment?: boolean
+  reviewedAt?: boolean
   assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sourceSubmission?: boolean | Prisma.Submission$sourceSubmissionArgs<ExtArgs>
+  version?: boolean | Prisma.Submission$versionArgs<ExtArgs>
 }, ExtArgs["result"]["submission"]>
 
 export type SubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -771,13 +2221,34 @@ export type SubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   assignmentId?: boolean
   studentId?: boolean
   code?: boolean
+  kind?: boolean
+  origin?: boolean
+  sourceSubmissionId?: boolean
+  versionId?: boolean
   status?: boolean
+  aiStatus?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
+  lastActivityAt?: boolean
   score?: boolean
   results?: boolean
   feedback?: boolean
+  aiAttempts?: boolean
+  aiStartedAt?: boolean
+  aiPromptVersion?: boolean
+  aiModel?: boolean
+  requestKey?: boolean
+  leaseToken?: boolean
+  leaseExpiresAt?: boolean
+  failureKind?: boolean
+  retryCount?: boolean
   createdAt?: boolean
+  teacherComment?: boolean
+  reviewedAt?: boolean
   assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sourceSubmission?: boolean | Prisma.Submission$sourceSubmissionArgs<ExtArgs>
+  version?: boolean | Prisma.Submission$versionArgs<ExtArgs>
 }, ExtArgs["result"]["submission"]>
 
 export type SubmissionSelectScalar = {
@@ -785,25 +2256,52 @@ export type SubmissionSelectScalar = {
   assignmentId?: boolean
   studentId?: boolean
   code?: boolean
+  kind?: boolean
+  origin?: boolean
+  sourceSubmissionId?: boolean
+  versionId?: boolean
   status?: boolean
+  aiStatus?: boolean
+  startedAt?: boolean
+  completedAt?: boolean
+  lastActivityAt?: boolean
   score?: boolean
   results?: boolean
   feedback?: boolean
+  aiAttempts?: boolean
+  aiStartedAt?: boolean
+  aiPromptVersion?: boolean
+  aiModel?: boolean
+  requestKey?: boolean
+  leaseToken?: boolean
+  leaseExpiresAt?: boolean
+  failureKind?: boolean
+  retryCount?: boolean
   createdAt?: boolean
+  teacherComment?: boolean
+  reviewedAt?: boolean
 }
 
-export type SubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assignmentId" | "studentId" | "code" | "status" | "score" | "results" | "feedback" | "createdAt", ExtArgs["result"]["submission"]>
+export type SubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assignmentId" | "studentId" | "code" | "kind" | "origin" | "sourceSubmissionId" | "versionId" | "status" | "aiStatus" | "startedAt" | "completedAt" | "lastActivityAt" | "score" | "results" | "feedback" | "aiAttempts" | "aiStartedAt" | "aiPromptVersion" | "aiModel" | "requestKey" | "leaseToken" | "leaseExpiresAt" | "failureKind" | "retryCount" | "createdAt" | "teacherComment" | "reviewedAt", ExtArgs["result"]["submission"]>
 export type SubmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sourceSubmission?: boolean | Prisma.Submission$sourceSubmissionArgs<ExtArgs>
+  rechecks?: boolean | Prisma.Submission$rechecksArgs<ExtArgs>
+  version?: boolean | Prisma.Submission$versionArgs<ExtArgs>
+  _count?: boolean | Prisma.SubmissionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SubmissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sourceSubmission?: boolean | Prisma.Submission$sourceSubmissionArgs<ExtArgs>
+  version?: boolean | Prisma.Submission$versionArgs<ExtArgs>
 }
 export type SubmissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  sourceSubmission?: boolean | Prisma.Submission$sourceSubmissionArgs<ExtArgs>
+  version?: boolean | Prisma.Submission$versionArgs<ExtArgs>
 }
 
 export type $SubmissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -811,17 +2309,39 @@ export type $SubmissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     assignment: Prisma.$AssignmentPayload<ExtArgs>
     student: Prisma.$UserPayload<ExtArgs>
+    sourceSubmission: Prisma.$SubmissionPayload<ExtArgs> | null
+    rechecks: Prisma.$SubmissionPayload<ExtArgs>[]
+    version: Prisma.$AssignmentVersionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     assignmentId: string
     studentId: string
     code: string
-    status: string
+    kind: $Enums.AttemptKind
+    origin: $Enums.SubmissionOrigin
+    sourceSubmissionId: string | null
+    versionId: string | null
+    status: $Enums.ExecutionStatus
+    aiStatus: $Enums.AiStatus
+    startedAt: Date
+    completedAt: Date | null
+    lastActivityAt: Date
     score: number | null
     results: runtime.JsonValue | null
     feedback: string | null
+    aiAttempts: number
+    aiStartedAt: Date | null
+    aiPromptVersion: string | null
+    aiModel: string | null
+    requestKey: string | null
+    leaseToken: string | null
+    leaseExpiresAt: Date | null
+    failureKind: string | null
+    retryCount: number
     createdAt: Date
+    teacherComment: string | null
+    reviewedAt: Date | null
   }, ExtArgs["result"]["submission"]>
   composites: {}
 }
@@ -1218,6 +2738,9 @@ export interface Prisma__SubmissionClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assignment<T extends Prisma.AssignmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AssignmentDefaultArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sourceSubmission<T extends Prisma.Submission$sourceSubmissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Submission$sourceSubmissionArgs<ExtArgs>>): Prisma.Prisma__SubmissionClient<runtime.Types.Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  rechecks<T extends Prisma.Submission$rechecksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Submission$rechecksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  version<T extends Prisma.Submission$versionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Submission$versionArgs<ExtArgs>>): Prisma.Prisma__AssignmentVersionClient<runtime.Types.Result.GetResult<Prisma.$AssignmentVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1251,11 +2774,30 @@ export interface SubmissionFieldRefs {
   readonly assignmentId: Prisma.FieldRef<"Submission", 'String'>
   readonly studentId: Prisma.FieldRef<"Submission", 'String'>
   readonly code: Prisma.FieldRef<"Submission", 'String'>
-  readonly status: Prisma.FieldRef<"Submission", 'String'>
+  readonly kind: Prisma.FieldRef<"Submission", 'AttemptKind'>
+  readonly origin: Prisma.FieldRef<"Submission", 'SubmissionOrigin'>
+  readonly sourceSubmissionId: Prisma.FieldRef<"Submission", 'String'>
+  readonly versionId: Prisma.FieldRef<"Submission", 'String'>
+  readonly status: Prisma.FieldRef<"Submission", 'ExecutionStatus'>
+  readonly aiStatus: Prisma.FieldRef<"Submission", 'AiStatus'>
+  readonly startedAt: Prisma.FieldRef<"Submission", 'DateTime'>
+  readonly completedAt: Prisma.FieldRef<"Submission", 'DateTime'>
+  readonly lastActivityAt: Prisma.FieldRef<"Submission", 'DateTime'>
   readonly score: Prisma.FieldRef<"Submission", 'Int'>
   readonly results: Prisma.FieldRef<"Submission", 'Json'>
   readonly feedback: Prisma.FieldRef<"Submission", 'String'>
+  readonly aiAttempts: Prisma.FieldRef<"Submission", 'Int'>
+  readonly aiStartedAt: Prisma.FieldRef<"Submission", 'DateTime'>
+  readonly aiPromptVersion: Prisma.FieldRef<"Submission", 'String'>
+  readonly aiModel: Prisma.FieldRef<"Submission", 'String'>
+  readonly requestKey: Prisma.FieldRef<"Submission", 'String'>
+  readonly leaseToken: Prisma.FieldRef<"Submission", 'String'>
+  readonly leaseExpiresAt: Prisma.FieldRef<"Submission", 'DateTime'>
+  readonly failureKind: Prisma.FieldRef<"Submission", 'String'>
+  readonly retryCount: Prisma.FieldRef<"Submission", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Submission", 'DateTime'>
+  readonly teacherComment: Prisma.FieldRef<"Submission", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"Submission", 'DateTime'>
 }
     
 
@@ -1654,6 +3196,68 @@ export type SubmissionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Submissions to delete.
    */
   limit?: number
+}
+
+/**
+ * Submission.sourceSubmission
+ */
+export type Submission$sourceSubmissionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Submission
+   */
+  select?: Prisma.SubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Submission
+   */
+  omit?: Prisma.SubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubmissionInclude<ExtArgs> | null
+  where?: Prisma.SubmissionWhereInput
+}
+
+/**
+ * Submission.rechecks
+ */
+export type Submission$rechecksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Submission
+   */
+  select?: Prisma.SubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Submission
+   */
+  omit?: Prisma.SubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubmissionInclude<ExtArgs> | null
+  where?: Prisma.SubmissionWhereInput
+  orderBy?: Prisma.SubmissionOrderByWithRelationInput | Prisma.SubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.SubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubmissionScalarFieldEnum | Prisma.SubmissionScalarFieldEnum[]
+}
+
+/**
+ * Submission.version
+ */
+export type Submission$versionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AssignmentVersion
+   */
+  select?: Prisma.AssignmentVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AssignmentVersion
+   */
+  omit?: Prisma.AssignmentVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentVersionInclude<ExtArgs> | null
+  where?: Prisma.AssignmentVersionWhereInput
 }
 
 /**

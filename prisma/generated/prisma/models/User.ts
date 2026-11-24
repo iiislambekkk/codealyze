@@ -30,7 +30,9 @@ export type UserMinAggregateOutputType = {
   email: string | null
   emailVerified: boolean | null
   image: string | null
-  role: string | null
+  role: $Enums.UserRole | null
+  mustChangePassword: boolean | null
+  avatarKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,7 +43,9 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   emailVerified: boolean | null
   image: string | null
-  role: string | null
+  role: $Enums.UserRole | null
+  mustChangePassword: boolean | null
+  avatarKey: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +57,8 @@ export type UserCountAggregateOutputType = {
   emailVerified: number
   image: number
   role: number
+  mustChangePassword: number
+  avatarKey: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +72,8 @@ export type UserMinAggregateInputType = {
   emailVerified?: true
   image?: true
   role?: true
+  mustChangePassword?: true
+  avatarKey?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +85,8 @@ export type UserMaxAggregateInputType = {
   emailVerified?: true
   image?: true
   role?: true
+  mustChangePassword?: true
+  avatarKey?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +98,8 @@ export type UserCountAggregateInputType = {
   emailVerified?: true
   image?: true
   role?: true
+  mustChangePassword?: true
+  avatarKey?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -171,7 +183,9 @@ export type UserGroupByOutputType = {
   email: string
   emailVerified: boolean
   image: string | null
-  role: string
+  role: $Enums.UserRole
+  mustChangePassword: boolean
+  avatarKey: string | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -203,7 +217,9 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
   image?: Prisma.StringNullableFilter<"User"> | string | null
-  role?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
+  avatarKey?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
@@ -211,6 +227,12 @@ export type UserWhereInput = {
   classrooms?: Prisma.ClassroomListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   submissions?: Prisma.SubmissionListRelationFilter
+  drafts?: Prisma.StudentDraftListRelationFilter
+  customTests?: Prisma.CustomTestListRelationFilter
+  customTestRuns?: Prisma.CustomTestRunListRelationFilter
+  auditEvents?: Prisma.AuditEventListRelationFilter
+  gradeChanges?: Prisma.GradeChangeListRelationFilter
+  acceptedInvitations?: Prisma.ClassInvitationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -220,6 +242,8 @@ export type UserOrderByWithRelationInput = {
   emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
+  avatarKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
@@ -227,6 +251,12 @@ export type UserOrderByWithRelationInput = {
   classrooms?: Prisma.ClassroomOrderByRelationAggregateInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   submissions?: Prisma.SubmissionOrderByRelationAggregateInput
+  drafts?: Prisma.StudentDraftOrderByRelationAggregateInput
+  customTests?: Prisma.CustomTestOrderByRelationAggregateInput
+  customTestRuns?: Prisma.CustomTestRunOrderByRelationAggregateInput
+  auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
+  gradeChanges?: Prisma.GradeChangeOrderByRelationAggregateInput
+  acceptedInvitations?: Prisma.ClassInvitationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -238,7 +268,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
   image?: Prisma.StringNullableFilter<"User"> | string | null
-  role?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
+  avatarKey?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
@@ -246,6 +278,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   classrooms?: Prisma.ClassroomListRelationFilter
   memberships?: Prisma.MembershipListRelationFilter
   submissions?: Prisma.SubmissionListRelationFilter
+  drafts?: Prisma.StudentDraftListRelationFilter
+  customTests?: Prisma.CustomTestListRelationFilter
+  customTestRuns?: Prisma.CustomTestRunListRelationFilter
+  auditEvents?: Prisma.AuditEventListRelationFilter
+  gradeChanges?: Prisma.GradeChangeListRelationFilter
+  acceptedInvitations?: Prisma.ClassInvitationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -255,6 +293,8 @@ export type UserOrderByWithAggregationInput = {
   emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
+  avatarKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -271,7 +311,9 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   image?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  role?: Prisma.StringWithAggregatesFilter<"User"> | string
+  role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  avatarKey?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -282,7 +324,9 @@ export type UserCreateInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -290,6 +334,12 @@ export type UserCreateInput = {
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -298,7 +348,9 @@ export type UserUncheckedCreateInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -306,6 +358,12 @@ export type UserUncheckedCreateInput = {
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUpdateInput = {
@@ -314,7 +372,9 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -322,6 +382,12 @@ export type UserUpdateInput = {
   classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -330,7 +396,9 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -338,6 +406,12 @@ export type UserUncheckedUpdateInput = {
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -346,7 +420,9 @@ export type UserCreateManyInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -357,7 +433,9 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -368,7 +446,9 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -380,6 +460,8 @@ export type UserCountOrderByAggregateInput = {
   emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
+  avatarKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -391,6 +473,8 @@ export type UserMaxOrderByAggregateInput = {
   emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
+  avatarKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -402,6 +486,8 @@ export type UserMinOrderByAggregateInput = {
   emailVerified?: Prisma.SortOrder
   image?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
+  avatarKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -409,6 +495,11 @@ export type UserMinOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -421,6 +512,10 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type EnumUserRoleFieldUpdateOperationsInput = {
+  set?: $Enums.UserRole
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -455,6 +550,22 @@ export type UserUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipsInput, Prisma.UserUpdateWithoutMembershipsInput>, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type UserCreateNestedOneWithoutAcceptedInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAcceptedInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAcceptedInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAcceptedInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAcceptedInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAcceptedInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutAcceptedInvitationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcceptedInvitationsInput, Prisma.UserUpdateWithoutAcceptedInvitationsInput>, Prisma.UserUncheckedUpdateWithoutAcceptedInvitationsInput>
+}
+
 export type UserCreateNestedOneWithoutSubmissionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutSubmissionsInput, Prisma.UserUncheckedCreateWithoutSubmissionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubmissionsInput
@@ -467,6 +578,48 @@ export type UserUpdateOneRequiredWithoutSubmissionsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutSubmissionsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSubmissionsInput, Prisma.UserUpdateWithoutSubmissionsInput>, Prisma.UserUncheckedUpdateWithoutSubmissionsInput>
+}
+
+export type UserCreateNestedOneWithoutDraftsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDraftsInput, Prisma.UserUncheckedCreateWithoutDraftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDraftsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDraftsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDraftsInput, Prisma.UserUncheckedCreateWithoutDraftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDraftsInput
+  upsert?: Prisma.UserUpsertWithoutDraftsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDraftsInput, Prisma.UserUpdateWithoutDraftsInput>, Prisma.UserUncheckedUpdateWithoutDraftsInput>
+}
+
+export type UserCreateNestedOneWithoutCustomTestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomTestsInput, Prisma.UserUncheckedCreateWithoutCustomTestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomTestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCustomTestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomTestsInput, Prisma.UserUncheckedCreateWithoutCustomTestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomTestsInput
+  upsert?: Prisma.UserUpsertWithoutCustomTestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCustomTestsInput, Prisma.UserUpdateWithoutCustomTestsInput>, Prisma.UserUncheckedUpdateWithoutCustomTestsInput>
+}
+
+export type UserCreateNestedOneWithoutCustomTestRunsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomTestRunsInput, Prisma.UserUncheckedCreateWithoutCustomTestRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomTestRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCustomTestRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCustomTestRunsInput, Prisma.UserUncheckedCreateWithoutCustomTestRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCustomTestRunsInput
+  upsert?: Prisma.UserUpsertWithoutCustomTestRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCustomTestRunsInput, Prisma.UserUpdateWithoutCustomTestRunsInput>, Prisma.UserUncheckedUpdateWithoutCustomTestRunsInput>
 }
 
 export type UserCreateNestedOneWithoutSessionsInput = {
@@ -497,19 +650,57 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateNestedOneWithoutAuditEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAuditEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsInput
+  upsert?: Prisma.UserUpsertWithoutAuditEventsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditEventsInput, Prisma.UserUpdateWithoutAuditEventsInput>, Prisma.UserUncheckedUpdateWithoutAuditEventsInput>
+}
+
+export type UserCreateNestedOneWithoutGradeChangesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGradeChangesInput, Prisma.UserUncheckedCreateWithoutGradeChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGradeChangesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutGradeChangesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGradeChangesInput, Prisma.UserUncheckedCreateWithoutGradeChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGradeChangesInput
+  upsert?: Prisma.UserUpsertWithoutGradeChangesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGradeChangesInput, Prisma.UserUpdateWithoutGradeChangesInput>, Prisma.UserUncheckedUpdateWithoutGradeChangesInput>
+}
+
 export type UserCreateWithoutClassroomsInput = {
   id: string
   name: string
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutClassroomsInput = {
@@ -518,13 +709,21 @@ export type UserUncheckedCreateWithoutClassroomsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutClassroomsInput = {
@@ -549,13 +748,21 @@ export type UserUpdateWithoutClassroomsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClassroomsInput = {
@@ -564,13 +771,21 @@ export type UserUncheckedUpdateWithoutClassroomsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -579,13 +794,21 @@ export type UserCreateWithoutMembershipsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -594,13 +817,21 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -625,13 +856,21 @@ export type UserUpdateWithoutMembershipsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -640,13 +879,129 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutAcceptedInvitationsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutAcceptedInvitationsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutAcceptedInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAcceptedInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedInvitationsInput>
+}
+
+export type UserUpsertWithoutAcceptedInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAcceptedInvitationsInput, Prisma.UserUncheckedUpdateWithoutAcceptedInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAcceptedInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAcceptedInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAcceptedInvitationsInput, Prisma.UserUncheckedUpdateWithoutAcceptedInvitationsInput>
+}
+
+export type UserUpdateWithoutAcceptedInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAcceptedInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSubmissionsInput = {
@@ -655,13 +1010,21 @@ export type UserCreateWithoutSubmissionsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutSubmissionsInput = {
@@ -670,13 +1033,21 @@ export type UserUncheckedCreateWithoutSubmissionsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutSubmissionsInput = {
@@ -701,13 +1072,21 @@ export type UserUpdateWithoutSubmissionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmissionsInput = {
@@ -716,13 +1095,345 @@ export type UserUncheckedUpdateWithoutSubmissionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutDraftsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutDraftsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutDraftsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDraftsInput, Prisma.UserUncheckedCreateWithoutDraftsInput>
+}
+
+export type UserUpsertWithoutDraftsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDraftsInput, Prisma.UserUncheckedUpdateWithoutDraftsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDraftsInput, Prisma.UserUncheckedCreateWithoutDraftsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDraftsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDraftsInput, Prisma.UserUncheckedUpdateWithoutDraftsInput>
+}
+
+export type UserUpdateWithoutDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutCustomTestsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutCustomTestsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutCustomTestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomTestsInput, Prisma.UserUncheckedCreateWithoutCustomTestsInput>
+}
+
+export type UserUpsertWithoutCustomTestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCustomTestsInput, Prisma.UserUncheckedUpdateWithoutCustomTestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomTestsInput, Prisma.UserUncheckedCreateWithoutCustomTestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCustomTestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCustomTestsInput, Prisma.UserUncheckedUpdateWithoutCustomTestsInput>
+}
+
+export type UserUpdateWithoutCustomTestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCustomTestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutCustomTestRunsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutCustomTestRunsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutCustomTestRunsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomTestRunsInput, Prisma.UserUncheckedCreateWithoutCustomTestRunsInput>
+}
+
+export type UserUpsertWithoutCustomTestRunsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCustomTestRunsInput, Prisma.UserUncheckedUpdateWithoutCustomTestRunsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCustomTestRunsInput, Prisma.UserUncheckedCreateWithoutCustomTestRunsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCustomTestRunsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCustomTestRunsInput, Prisma.UserUncheckedUpdateWithoutCustomTestRunsInput>
+}
+
+export type UserUpdateWithoutCustomTestRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCustomTestRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -731,13 +1442,21 @@ export type UserCreateWithoutSessionsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -746,13 +1465,21 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -777,13 +1504,21 @@ export type UserUpdateWithoutSessionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -792,13 +1527,21 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -807,13 +1550,21 @@ export type UserCreateWithoutAccountsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -822,13 +1573,21 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   email: string
   emailVerified?: boolean
   image?: string | null
-  role?: string
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -853,13 +1612,21 @@ export type UserUpdateWithoutAccountsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -868,13 +1635,237 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutAuditEventsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutAuditEventsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutAuditEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+}
+
+export type UserUpsertWithoutAuditEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsInput, Prisma.UserUncheckedUpdateWithoutAuditEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsInput, Prisma.UserUncheckedUpdateWithoutAuditEventsInput>
+}
+
+export type UserUpdateWithoutAuditEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutGradeChangesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutGradeChangesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutGradeChangesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGradeChangesInput, Prisma.UserUncheckedCreateWithoutGradeChangesInput>
+}
+
+export type UserUpsertWithoutGradeChangesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGradeChangesInput, Prisma.UserUncheckedUpdateWithoutGradeChangesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGradeChangesInput, Prisma.UserUncheckedCreateWithoutGradeChangesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGradeChangesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGradeChangesInput, Prisma.UserUncheckedUpdateWithoutGradeChangesInput>
+}
+
+export type UserUpdateWithoutGradeChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGradeChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 
@@ -888,6 +1879,12 @@ export type UserCountOutputType = {
   classrooms: number
   memberships: number
   submissions: number
+  drafts: number
+  customTests: number
+  customTestRuns: number
+  auditEvents: number
+  gradeChanges: number
+  acceptedInvitations: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -896,6 +1893,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   classrooms?: boolean | UserCountOutputTypeCountClassroomsArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   submissions?: boolean | UserCountOutputTypeCountSubmissionsArgs
+  drafts?: boolean | UserCountOutputTypeCountDraftsArgs
+  customTests?: boolean | UserCountOutputTypeCountCustomTestsArgs
+  customTestRuns?: boolean | UserCountOutputTypeCountCustomTestRunsArgs
+  auditEvents?: boolean | UserCountOutputTypeCountAuditEventsArgs
+  gradeChanges?: boolean | UserCountOutputTypeCountGradeChangesArgs
+  acceptedInvitations?: boolean | UserCountOutputTypeCountAcceptedInvitationsArgs
 }
 
 /**
@@ -943,6 +1946,48 @@ export type UserCountOutputTypeCountSubmissionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.SubmissionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentDraftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCustomTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomTestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCustomTestRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomTestRunWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountGradeChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GradeChangeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAcceptedInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassInvitationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -951,6 +1996,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emailVerified?: boolean
   image?: boolean
   role?: boolean
+  mustChangePassword?: boolean
+  avatarKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -958,6 +2005,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   classrooms?: boolean | Prisma.User$classroomsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   submissions?: boolean | Prisma.User$submissionsArgs<ExtArgs>
+  drafts?: boolean | Prisma.User$draftsArgs<ExtArgs>
+  customTests?: boolean | Prisma.User$customTestsArgs<ExtArgs>
+  customTestRuns?: boolean | Prisma.User$customTestRunsArgs<ExtArgs>
+  auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  gradeChanges?: boolean | Prisma.User$gradeChangesArgs<ExtArgs>
+  acceptedInvitations?: boolean | Prisma.User$acceptedInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -968,6 +2021,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   emailVerified?: boolean
   image?: boolean
   role?: boolean
+  mustChangePassword?: boolean
+  avatarKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -979,6 +2034,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   emailVerified?: boolean
   image?: boolean
   role?: boolean
+  mustChangePassword?: boolean
+  avatarKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -990,17 +2047,25 @@ export type UserSelectScalar = {
   emailVerified?: boolean
   image?: boolean
   role?: boolean
+  mustChangePassword?: boolean
+  avatarKey?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "role" | "mustChangePassword" | "avatarKey" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   classrooms?: boolean | Prisma.User$classroomsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   submissions?: boolean | Prisma.User$submissionsArgs<ExtArgs>
+  drafts?: boolean | Prisma.User$draftsArgs<ExtArgs>
+  customTests?: boolean | Prisma.User$customTestsArgs<ExtArgs>
+  customTestRuns?: boolean | Prisma.User$customTestRunsArgs<ExtArgs>
+  auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  gradeChanges?: boolean | Prisma.User$gradeChangesArgs<ExtArgs>
+  acceptedInvitations?: boolean | Prisma.User$acceptedInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1014,6 +2079,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     classrooms: Prisma.$ClassroomPayload<ExtArgs>[]
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     submissions: Prisma.$SubmissionPayload<ExtArgs>[]
+    drafts: Prisma.$StudentDraftPayload<ExtArgs>[]
+    customTests: Prisma.$CustomTestPayload<ExtArgs>[]
+    customTestRuns: Prisma.$CustomTestRunPayload<ExtArgs>[]
+    auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
+    gradeChanges: Prisma.$GradeChangePayload<ExtArgs>[]
+    acceptedInvitations: Prisma.$ClassInvitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1021,7 +2092,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     emailVerified: boolean
     image: string | null
-    role: string
+    role: $Enums.UserRole
+    mustChangePassword: boolean
+    avatarKey: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1423,6 +2496,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   classrooms<T extends Prisma.User$classroomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$classroomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   submissions<T extends Prisma.User$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  drafts<T extends Prisma.User$draftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$draftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customTests<T extends Prisma.User$customTestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customTestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customTestRuns<T extends Prisma.User$customTestRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customTestRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomTestRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditEvents<T extends Prisma.User$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  gradeChanges<T extends Prisma.User$gradeChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$gradeChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradeChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  acceptedInvitations<T extends Prisma.User$acceptedInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1457,7 +2536,9 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly emailVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly image: Prisma.FieldRef<"User", 'String'>
-  readonly role: Prisma.FieldRef<"User", 'String'>
+  readonly role: Prisma.FieldRef<"User", 'UserRole'>
+  readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>
+  readonly avatarKey: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -1970,6 +3051,150 @@ export type User$submissionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.SubmissionScalarFieldEnum | Prisma.SubmissionScalarFieldEnum[]
+}
+
+/**
+ * User.drafts
+ */
+export type User$draftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentDraft
+   */
+  select?: Prisma.StudentDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentDraft
+   */
+  omit?: Prisma.StudentDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentDraftInclude<ExtArgs> | null
+  where?: Prisma.StudentDraftWhereInput
+  orderBy?: Prisma.StudentDraftOrderByWithRelationInput | Prisma.StudentDraftOrderByWithRelationInput[]
+  cursor?: Prisma.StudentDraftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentDraftScalarFieldEnum | Prisma.StudentDraftScalarFieldEnum[]
+}
+
+/**
+ * User.customTests
+ */
+export type User$customTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomTest
+   */
+  select?: Prisma.CustomTestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomTest
+   */
+  omit?: Prisma.CustomTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomTestInclude<ExtArgs> | null
+  where?: Prisma.CustomTestWhereInput
+  orderBy?: Prisma.CustomTestOrderByWithRelationInput | Prisma.CustomTestOrderByWithRelationInput[]
+  cursor?: Prisma.CustomTestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomTestScalarFieldEnum | Prisma.CustomTestScalarFieldEnum[]
+}
+
+/**
+ * User.customTestRuns
+ */
+export type User$customTestRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomTestRun
+   */
+  select?: Prisma.CustomTestRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomTestRun
+   */
+  omit?: Prisma.CustomTestRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomTestRunInclude<ExtArgs> | null
+  where?: Prisma.CustomTestRunWhereInput
+  orderBy?: Prisma.CustomTestRunOrderByWithRelationInput | Prisma.CustomTestRunOrderByWithRelationInput[]
+  cursor?: Prisma.CustomTestRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomTestRunScalarFieldEnum | Prisma.CustomTestRunScalarFieldEnum[]
+}
+
+/**
+ * User.auditEvents
+ */
+export type User$auditEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditEvent
+   */
+  select?: Prisma.AuditEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditEvent
+   */
+  omit?: Prisma.AuditEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditEventInclude<ExtArgs> | null
+  where?: Prisma.AuditEventWhereInput
+  orderBy?: Prisma.AuditEventOrderByWithRelationInput | Prisma.AuditEventOrderByWithRelationInput[]
+  cursor?: Prisma.AuditEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditEventScalarFieldEnum | Prisma.AuditEventScalarFieldEnum[]
+}
+
+/**
+ * User.gradeChanges
+ */
+export type User$gradeChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GradeChange
+   */
+  select?: Prisma.GradeChangeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GradeChange
+   */
+  omit?: Prisma.GradeChangeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GradeChangeInclude<ExtArgs> | null
+  where?: Prisma.GradeChangeWhereInput
+  orderBy?: Prisma.GradeChangeOrderByWithRelationInput | Prisma.GradeChangeOrderByWithRelationInput[]
+  cursor?: Prisma.GradeChangeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GradeChangeScalarFieldEnum | Prisma.GradeChangeScalarFieldEnum[]
+}
+
+/**
+ * User.acceptedInvitations
+ */
+export type User$acceptedInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassInvitation
+   */
+  select?: Prisma.ClassInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassInvitation
+   */
+  omit?: Prisma.ClassInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassInvitationInclude<ExtArgs> | null
+  where?: Prisma.ClassInvitationWhereInput
+  orderBy?: Prisma.ClassInvitationOrderByWithRelationInput | Prisma.ClassInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.ClassInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassInvitationScalarFieldEnum | Prisma.ClassInvitationScalarFieldEnum[]
 }
 
 /**

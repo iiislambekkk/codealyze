@@ -1,3 +1,31 @@
+enum UserRole {
+  TEACHER
+  STUDENT
+}
+enum ExecutionStatus {
+  QUEUED
+  RUNNING
+  GRADED
+  PRACTICE
+  ERROR
+}
+enum AttemptKind {
+  PRACTICE
+  SUBMISSION
+}
+enum SubmissionOrigin {
+  ORIGINAL
+  RECHECK
+  REEVALUATION
+  LEGACY_UNKNOWN
+}
+enum AiStatus {
+  PROCESSING
+  PENDING
+  READY
+  UNAVAILABLE
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../prisma/generated/prisma"
@@ -13,7 +41,9 @@ model User {
   email         String
   emailVerified Boolean   @default(false)
   image         String?
-  role          String    @default("TEACHER")
+  role          UserRole  @default(TEACHER)
+  mustChangePassword Boolean @default(false)
+  avatarKey String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
@@ -21,6 +51,12 @@ model User {
   classrooms Classroom[]
   memberships Membership[]
   submissions Submission[]
+  drafts StudentDraft[]
+  customTests CustomTest[]
+  customTestRuns CustomTestRun[]
+  auditEvents AuditEvent[]
+  gradeChanges GradeChange[]
+  acceptedInvitations ClassInvitation[] @relation("InvitationAcceptor")
 
   @@unique([email])
   @@map("user")
@@ -32,8 +68,10 @@ model Classroom {
   teacherId String
   teacher User @relation(fields: [teacherId], references: [id], onDelete: Cascade)
   members Membership[]
+  invitations ClassInvitation[]
   assignments Assignment[]
   createdAt DateTime @default(now())
+  archivedAt DateTime?
   @@index([teacherId])
 }
 
@@ -42,8 +80,23 @@ model Membership {
   studentId String
   classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
   student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  archivedAt DateTime?
   @@id([classroomId, studentId])
   @@index([studentId])
+}
+
+model ClassInvitation {
+  id String @id @default(cuid())
+  classroomId String
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  codeHash String @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  acceptedAt DateTime?
+  acceptedById String?
+  acceptedBy User? @relation("InvitationAcceptor", fields: [acceptedById], references: [id], onDelete: SetNull)
+  revokedAt DateTime?
+  @@index([classroomId, createdAt])
 }
 
 model Assignment {
@@ -54,10 +107,20 @@ model Assignment {
   description String
   starterCode String @default("")
   published Boolean @default(false)
+  publishedVersionId String?
+  draftRevision Int @default(0)
+  referenceCode String @default("")
   dueAt DateTime?
   createdAt DateTime @default(now())
   tests TestCase[]
+  versions AssignmentVersion[]
   submissions Submission[]
+  drafts StudentDraft[]
+  customTests CustomTest[]
+  attachments AssignmentAttachment[]
+  gradeEntries GradeEntry[]
+  extensions DeadlineExtension[]
+  archivedAt DateTime?
   @@index([classroomId])
 }
 
@@ -72,6 +135,22 @@ model TestCase {
   @@index([assignmentId])
 }
 
+model AssignmentVersion {
+  id String @id @default(cuid())
+  assignmentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  number Int
+  title String
+  description String
+  starterCode String
+  dueAt DateTime?
+  tests Json
+  publishedAt DateTime?
+  createdAt DateTime @default(now())
+  submissions Submission[]
+  @@unique([assignmentId, number])
+}
+
 model Submission {
   id String @id @default(cuid())
   assignmentId String
@@ -79,13 +158,72 @@ model Submission {
   studentId String
   student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
   code String
-  status String @default("RUNNING")
+  kind AttemptKind @default(SUBMISSION)
+  origin SubmissionOrigin @default(ORIGINAL)
+  sourceSubmissionId String?
+  sourceSubmission Submission? @relation("SubmissionRechecks", fields: [sourceSubmissionId], references: [id], onDelete: Restrict)
+  rechecks Submission[] @relation("SubmissionRechecks")
+  versionId String?
+  version AssignmentVersion? @relation(fields: [versionId], references: [id], onDelete: Restrict)
+  status ExecutionStatus @default(RUNNING)
+  aiStatus AiStatus @default(PENDING)
+  startedAt DateTime @default(now())
+  completedAt DateTime?
+  lastActivityAt DateTime @default(now())
   score Int?
   results Json?
   feedback String?
+  aiAttempts Int @default(0)
+  aiStartedAt DateTime?
+  aiPromptVersion String?
+  aiModel String?
+  requestKey String? @unique
+  leaseToken String?
+  leaseExpiresAt DateTime?
+  failureKind String?
+  retryCount Int @default(0)
   createdAt DateTime @default(now())
-  @@index([studentId, assignmentId, createdAt])
+  @@index([status, leaseExpiresAt])
+  @@index([studentId, assignmentId, kind, status, score])
+  teacherComment String?
+  reviewedAt DateTime?
+  @@index([assignmentId, studentId, kind, createdAt])
+  @@index([sourceSubmissionId])
   @@index([assignmentId])
+}
+
+model StudentDraft {
+  assignmentId String
+  studentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  code String
+  revision Int @default(1)
+  updatedAt DateTime @updatedAt
+  @@id([assignmentId, studentId])
+  @@index([studentId])
+}
+
+model CustomTest {
+  id String @id @default(cuid())
+  assignmentId String
+  studentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  input String
+  expected String
+  position Int
+  createdAt DateTime @default(now())
+  @@unique([assignmentId, studentId, position])
+  @@index([studentId])
+}
+
+model CustomTestRun {
+  id String @id @default(cuid())
+  studentId String
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@index([studentId, createdAt])
 }
 
 model Session {
@@ -134,4 +272,64 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model AuditEvent {
+  id String @id @default(cuid())
+  actorId String?
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  resourceType String
+  resourceId String
+  action String
+  details Json?
+  createdAt DateTime @default(now())
+  @@index([resourceType, resourceId, createdAt])
+}
+
+model AssignmentAttachment {
+  id String @id @default(cuid())
+  assignmentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  name String
+  key String @unique
+  contentType String
+  size Int
+  createdAt DateTime @default(now())
+  @@index([assignmentId])
+}
+
+
+model GradeEntry {
+  assignmentId String
+  studentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  overrideScore Int?
+  overrideVersion Int?
+  changes GradeChange[]
+  @@id([assignmentId, studentId])
+}
+
+model GradeChange {
+  id String @id @default(cuid())
+  assignmentId String
+  studentId String
+  entry GradeEntry @relation(fields: [assignmentId, studentId], references: [assignmentId, studentId], onDelete: Cascade)
+  actorId String
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  oldScore Int?
+  newScore Int?
+  versionNumber Int?
+  reason String
+  createdAt DateTime @default(now())
+  @@index([assignmentId, studentId, createdAt])
+}
+
+model DeadlineExtension {
+  assignmentId String
+  studentId String
+  assignment Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  dueAt DateTime
+  reason String
+  updatedAt DateTime @updatedAt
+  @@id([assignmentId, studentId])
 }

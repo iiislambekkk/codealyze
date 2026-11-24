@@ -54,12 +54,22 @@ export const ModelName = {
   User: 'User',
   Classroom: 'Classroom',
   Membership: 'Membership',
+  ClassInvitation: 'ClassInvitation',
   Assignment: 'Assignment',
   TestCase: 'TestCase',
+  AssignmentVersion: 'AssignmentVersion',
   Submission: 'Submission',
+  StudentDraft: 'StudentDraft',
+  CustomTest: 'CustomTest',
+  CustomTestRun: 'CustomTestRun',
   Session: 'Session',
   Account: 'Account',
-  Verification: 'Verification'
+  Verification: 'Verification',
+  AuditEvent: 'AuditEvent',
+  AssignmentAttachment: 'AssignmentAttachment',
+  GradeEntry: 'GradeEntry',
+  GradeChange: 'GradeChange',
+  DeadlineExtension: 'DeadlineExtension'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -85,6 +95,8 @@ export const UserScalarFieldEnum = {
   emailVerified: 'emailVerified',
   image: 'image',
   role: 'role',
+  mustChangePassword: 'mustChangePassword',
+  avatarKey: 'avatarKey',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -96,7 +108,8 @@ export const ClassroomScalarFieldEnum = {
   id: 'id',
   name: 'name',
   teacherId: 'teacherId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  archivedAt: 'archivedAt'
 } as const
 
 export type ClassroomScalarFieldEnum = (typeof ClassroomScalarFieldEnum)[keyof typeof ClassroomScalarFieldEnum]
@@ -104,10 +117,25 @@ export type ClassroomScalarFieldEnum = (typeof ClassroomScalarFieldEnum)[keyof t
 
 export const MembershipScalarFieldEnum = {
   classroomId: 'classroomId',
-  studentId: 'studentId'
+  studentId: 'studentId',
+  archivedAt: 'archivedAt'
 } as const
 
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const ClassInvitationScalarFieldEnum = {
+  id: 'id',
+  classroomId: 'classroomId',
+  codeHash: 'codeHash',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  acceptedById: 'acceptedById',
+  revokedAt: 'revokedAt'
+} as const
+
+export type ClassInvitationScalarFieldEnum = (typeof ClassInvitationScalarFieldEnum)[keyof typeof ClassInvitationScalarFieldEnum]
 
 
 export const AssignmentScalarFieldEnum = {
@@ -117,8 +145,12 @@ export const AssignmentScalarFieldEnum = {
   description: 'description',
   starterCode: 'starterCode',
   published: 'published',
+  publishedVersionId: 'publishedVersionId',
+  draftRevision: 'draftRevision',
+  referenceCode: 'referenceCode',
   dueAt: 'dueAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  archivedAt: 'archivedAt'
 } as const
 
 export type AssignmentScalarFieldEnum = (typeof AssignmentScalarFieldEnum)[keyof typeof AssignmentScalarFieldEnum]
@@ -136,19 +168,87 @@ export const TestCaseScalarFieldEnum = {
 export type TestCaseScalarFieldEnum = (typeof TestCaseScalarFieldEnum)[keyof typeof TestCaseScalarFieldEnum]
 
 
+export const AssignmentVersionScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  number: 'number',
+  title: 'title',
+  description: 'description',
+  starterCode: 'starterCode',
+  dueAt: 'dueAt',
+  tests: 'tests',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AssignmentVersionScalarFieldEnum = (typeof AssignmentVersionScalarFieldEnum)[keyof typeof AssignmentVersionScalarFieldEnum]
+
+
 export const SubmissionScalarFieldEnum = {
   id: 'id',
   assignmentId: 'assignmentId',
   studentId: 'studentId',
   code: 'code',
+  kind: 'kind',
+  origin: 'origin',
+  sourceSubmissionId: 'sourceSubmissionId',
+  versionId: 'versionId',
   status: 'status',
+  aiStatus: 'aiStatus',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  lastActivityAt: 'lastActivityAt',
   score: 'score',
   results: 'results',
   feedback: 'feedback',
-  createdAt: 'createdAt'
+  aiAttempts: 'aiAttempts',
+  aiStartedAt: 'aiStartedAt',
+  aiPromptVersion: 'aiPromptVersion',
+  aiModel: 'aiModel',
+  requestKey: 'requestKey',
+  leaseToken: 'leaseToken',
+  leaseExpiresAt: 'leaseExpiresAt',
+  failureKind: 'failureKind',
+  retryCount: 'retryCount',
+  createdAt: 'createdAt',
+  teacherComment: 'teacherComment',
+  reviewedAt: 'reviewedAt'
 } as const
 
 export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof typeof SubmissionScalarFieldEnum]
+
+
+export const StudentDraftScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  code: 'code',
+  revision: 'revision',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentDraftScalarFieldEnum = (typeof StudentDraftScalarFieldEnum)[keyof typeof StudentDraftScalarFieldEnum]
+
+
+export const CustomTestScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  input: 'input',
+  expected: 'expected',
+  position: 'position',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomTestScalarFieldEnum = (typeof CustomTestScalarFieldEnum)[keyof typeof CustomTestScalarFieldEnum]
+
+
+export const CustomTestRunScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomTestRunScalarFieldEnum = (typeof CustomTestRunScalarFieldEnum)[keyof typeof CustomTestRunScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -196,12 +296,81 @@ export const VerificationScalarFieldEnum = {
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+export const AuditEventScalarFieldEnum = {
+  id: 'id',
+  actorId: 'actorId',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  action: 'action',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditEventScalarFieldEnum = (typeof AuditEventScalarFieldEnum)[keyof typeof AuditEventScalarFieldEnum]
+
+
+export const AssignmentAttachmentScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  name: 'name',
+  key: 'key',
+  contentType: 'contentType',
+  size: 'size',
+  createdAt: 'createdAt'
+} as const
+
+export type AssignmentAttachmentScalarFieldEnum = (typeof AssignmentAttachmentScalarFieldEnum)[keyof typeof AssignmentAttachmentScalarFieldEnum]
+
+
+export const GradeEntryScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  overrideScore: 'overrideScore',
+  overrideVersion: 'overrideVersion'
+} as const
+
+export type GradeEntryScalarFieldEnum = (typeof GradeEntryScalarFieldEnum)[keyof typeof GradeEntryScalarFieldEnum]
+
+
+export const GradeChangeScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  actorId: 'actorId',
+  oldScore: 'oldScore',
+  newScore: 'newScore',
+  versionNumber: 'versionNumber',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type GradeChangeScalarFieldEnum = (typeof GradeChangeScalarFieldEnum)[keyof typeof GradeChangeScalarFieldEnum]
+
+
+export const DeadlineExtensionScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  dueAt: 'dueAt',
+  reason: 'reason',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeadlineExtensionScalarFieldEnum = (typeof DeadlineExtensionScalarFieldEnum)[keyof typeof DeadlineExtensionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

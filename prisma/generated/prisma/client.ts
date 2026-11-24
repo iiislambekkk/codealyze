@@ -57,6 +57,11 @@ export type Classroom = Prisma.ClassroomModel
  */
 export type Membership = Prisma.MembershipModel
 /**
+ * Model ClassInvitation
+ * 
+ */
+export type ClassInvitation = Prisma.ClassInvitationModel
+/**
  * Model Assignment
  * 
  */
@@ -67,10 +72,30 @@ export type Assignment = Prisma.AssignmentModel
  */
 export type TestCase = Prisma.TestCaseModel
 /**
+ * Model AssignmentVersion
+ * 
+ */
+export type AssignmentVersion = Prisma.AssignmentVersionModel
+/**
  * Model Submission
  * 
  */
 export type Submission = Prisma.SubmissionModel
+/**
+ * Model StudentDraft
+ * 
+ */
+export type StudentDraft = Prisma.StudentDraftModel
+/**
+ * Model CustomTest
+ * 
+ */
+export type CustomTest = Prisma.CustomTestModel
+/**
+ * Model CustomTestRun
+ * 
+ */
+export type CustomTestRun = Prisma.CustomTestRunModel
 /**
  * Model Session
  * 
@@ -86,3 +111,28 @@ export type Account = Prisma.AccountModel
  * 
  */
 export type Verification = Prisma.VerificationModel
+/**
+ * Model AuditEvent
+ * 
+ */
+export type AuditEvent = Prisma.AuditEventModel
+/**
+ * Model AssignmentAttachment
+ * 
+ */
+export type AssignmentAttachment = Prisma.AssignmentAttachmentModel
+/**
+ * Model GradeEntry
+ * 
+ */
+export type GradeEntry = Prisma.GradeEntryModel
+/**
+ * Model GradeChange
+ * 
+ */
+export type GradeChange = Prisma.GradeChangeModel
+/**
+ * Model DeadlineExtension
+ * 
+ */
+export type DeadlineExtension = Prisma.DeadlineExtensionModel

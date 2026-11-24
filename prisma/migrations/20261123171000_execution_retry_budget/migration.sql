@@ -1,0 +1,1 @@
+ALTER TABLE "Submission" ADD COLUMN "retryCount" INTEGER NOT NULL DEFAULT 0;
