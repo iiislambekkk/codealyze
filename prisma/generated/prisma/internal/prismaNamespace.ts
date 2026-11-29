@@ -405,6 +405,8 @@ export const ModelName = {
   TestCase: 'TestCase',
   AssignmentVersion: 'AssignmentVersion',
   Submission: 'Submission',
+  StudentChatMessage: 'StudentChatMessage',
+  StudentHint: 'StudentHint',
   StudentDraft: 'StudentDraft',
   CustomTest: 'CustomTest',
   CustomTestRun: 'CustomTestRun',
@@ -431,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "classroom" | "membership" | "classInvitation" | "assignment" | "testCase" | "assignmentVersion" | "submission" | "studentDraft" | "customTest" | "customTestRun" | "session" | "account" | "verification" | "auditEvent" | "assignmentAttachment" | "gradeEntry" | "gradeChange" | "deadlineExtension"
+    modelProps: "user" | "classroom" | "membership" | "classInvitation" | "assignment" | "testCase" | "assignmentVersion" | "submission" | "studentChatMessage" | "studentHint" | "studentDraft" | "customTest" | "customTestRun" | "session" | "account" | "verification" | "auditEvent" | "assignmentAttachment" | "gradeEntry" | "gradeChange" | "deadlineExtension"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1024,6 +1026,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SubmissionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    StudentChatMessage: {
+      payload: Prisma.$StudentChatMessagePayload<ExtArgs>
+      fields: Prisma.StudentChatMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudentChatMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudentChatMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.StudentChatMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudentChatMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>
+        }
+        findMany: {
+          args: Prisma.StudentChatMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>[]
+        }
+        create: {
+          args: Prisma.StudentChatMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>
+        }
+        createMany: {
+          args: Prisma.StudentChatMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudentChatMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.StudentChatMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>
+        }
+        update: {
+          args: Prisma.StudentChatMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.StudentChatMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudentChatMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudentChatMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.StudentChatMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentChatMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.StudentChatMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudentChatMessage>
+        }
+        groupBy: {
+          args: Prisma.StudentChatMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentChatMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudentChatMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentChatMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    StudentHint: {
+      payload: Prisma.$StudentHintPayload<ExtArgs>
+      fields: Prisma.StudentHintFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudentHintFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudentHintFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>
+        }
+        findFirst: {
+          args: Prisma.StudentHintFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudentHintFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>
+        }
+        findMany: {
+          args: Prisma.StudentHintFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>[]
+        }
+        create: {
+          args: Prisma.StudentHintCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>
+        }
+        createMany: {
+          args: Prisma.StudentHintCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudentHintCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>[]
+        }
+        delete: {
+          args: Prisma.StudentHintDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>
+        }
+        update: {
+          args: Prisma.StudentHintUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>
+        }
+        deleteMany: {
+          args: Prisma.StudentHintDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudentHintUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudentHintUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>[]
+        }
+        upsert: {
+          args: Prisma.StudentHintUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentHintPayload>
+        }
+        aggregate: {
+          args: Prisma.StudentHintAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudentHint>
+        }
+        groupBy: {
+          args: Prisma.StudentHintGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentHintGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudentHintCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentHintCountAggregateOutputType> | number
         }
       }
     }
@@ -2010,6 +2160,31 @@ export const SubmissionScalarFieldEnum = {
 export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof typeof SubmissionScalarFieldEnum]
 
 
+export const StudentChatMessageScalarFieldEnum = {
+  attemptId: 'attemptId',
+  id: 'id',
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type StudentChatMessageScalarFieldEnum = (typeof StudentChatMessageScalarFieldEnum)[keyof typeof StudentChatMessageScalarFieldEnum]
+
+
+export const StudentHintScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  level: 'level',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type StudentHintScalarFieldEnum = (typeof StudentHintScalarFieldEnum)[keyof typeof StudentHintScalarFieldEnum]
+
+
 export const StudentDraftScalarFieldEnum = {
   assignmentId: 'assignmentId',
   studentId: 'studentId',
@@ -2509,6 +2684,8 @@ export type GlobalOmitConfig = {
   testCase?: Prisma.TestCaseOmit
   assignmentVersion?: Prisma.AssignmentVersionOmit
   submission?: Prisma.SubmissionOmit
+  studentChatMessage?: Prisma.StudentChatMessageOmit
+  studentHint?: Prisma.StudentHintOmit
   studentDraft?: Prisma.StudentDraftOmit
   customTest?: Prisma.CustomTestOmit
   customTestRun?: Prisma.CustomTestRunOmit

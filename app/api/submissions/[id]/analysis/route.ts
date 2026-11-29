@@ -10,16 +10,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!session || session.user.role !== "STUDENT") return Response.json({ error: "??? ???????" }, { status: 403 });
   const s = await prisma.submission.findFirst({ where: { id: (await params).id, studentId: session.user.id }, include: { version: true } });
   if (!s) return Response.json({ error: "??????? ??????????" }, { status: 404 });
-  if (s.status !== "GRADED" || s.kind !== "SUBMISSION" || s.score === null) {
-    console.warn("[submission analysis] ineligible submission", {
-      submissionId: s.id,
-      status: s.status,
-      kind: s.kind,
-      hasScore: s.score !== null,
-      aiStatus: s.aiStatus,
-    });
-    return Response.json({ error: "Анализ доступен только для проверенной сдачи с оценкой" }, { status: 409 });
-  }
+  if (s.status !== "GRADED" && s.status !== "PRACTICE") return Response.json({ error: "???????? ??? ?? ?????????" }, { status: 409 });
   if (s.aiStatus === "READY") return Response.json({ aiStatus: "READY", feedback: s.feedback });
   if (s.aiStatus === "PROCESSING" && s.aiStartedAt && s.aiStartedAt > new Date(Date.now() - 30000)) return Response.json({ aiStatus: "PROCESSING" }, { status: 202 });
   if (s.aiAttempts >= 2) return Response.json({ aiStatus: "UNAVAILABLE", error: "????? ???????? ??????? ????????" }, { status: 429 });

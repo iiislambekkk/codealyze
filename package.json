@@ -6,6 +6,7 @@
     "dev": "next dev -p 3666",
     "build": "prisma generate --config prisma7.config.ts && next build",
     "test": "node --test tests/*.test.cjs",
+    "metrics:sandbox": "node scripts/sandbox-metrics.cjs",
     "db:migrate": "prisma migrate deploy --config prisma7.config.ts",
     "start": "next start",
     "lint": "eslint"
@@ -31,6 +32,7 @@
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "pg": "^8.23.1",
+    "pino": "^10.4.0",
     "react": "19.3.0",
     "react-day-picker": "^10.0.2",
     "react-dom": "19.3.0",

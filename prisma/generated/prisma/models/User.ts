@@ -230,6 +230,8 @@ export type UserWhereInput = {
   drafts?: Prisma.StudentDraftListRelationFilter
   customTests?: Prisma.CustomTestListRelationFilter
   customTestRuns?: Prisma.CustomTestRunListRelationFilter
+  chatMessages?: Prisma.StudentChatMessageListRelationFilter
+  hints?: Prisma.StudentHintListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
   gradeChanges?: Prisma.GradeChangeListRelationFilter
   acceptedInvitations?: Prisma.ClassInvitationListRelationFilter
@@ -254,6 +256,8 @@ export type UserOrderByWithRelationInput = {
   drafts?: Prisma.StudentDraftOrderByRelationAggregateInput
   customTests?: Prisma.CustomTestOrderByRelationAggregateInput
   customTestRuns?: Prisma.CustomTestRunOrderByRelationAggregateInput
+  chatMessages?: Prisma.StudentChatMessageOrderByRelationAggregateInput
+  hints?: Prisma.StudentHintOrderByRelationAggregateInput
   auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
   gradeChanges?: Prisma.GradeChangeOrderByRelationAggregateInput
   acceptedInvitations?: Prisma.ClassInvitationOrderByRelationAggregateInput
@@ -281,6 +285,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   drafts?: Prisma.StudentDraftListRelationFilter
   customTests?: Prisma.CustomTestListRelationFilter
   customTestRuns?: Prisma.CustomTestRunListRelationFilter
+  chatMessages?: Prisma.StudentChatMessageListRelationFilter
+  hints?: Prisma.StudentHintListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
   gradeChanges?: Prisma.GradeChangeListRelationFilter
   acceptedInvitations?: Prisma.ClassInvitationListRelationFilter
@@ -337,6 +343,8 @@ export type UserCreateInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -361,6 +369,8 @@ export type UserUncheckedCreateInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -385,6 +395,8 @@ export type UserUpdateInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -409,6 +421,8 @@ export type UserUncheckedUpdateInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -580,6 +594,34 @@ export type UserUpdateOneRequiredWithoutSubmissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSubmissionsInput, Prisma.UserUpdateWithoutSubmissionsInput>, Prisma.UserUncheckedUpdateWithoutSubmissionsInput>
 }
 
+export type UserCreateNestedOneWithoutChatMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesInput, Prisma.UserUncheckedCreateWithoutChatMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChatMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesInput, Prisma.UserUncheckedCreateWithoutChatMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatMessagesInput
+  upsert?: Prisma.UserUpsertWithoutChatMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChatMessagesInput, Prisma.UserUpdateWithoutChatMessagesInput>, Prisma.UserUncheckedUpdateWithoutChatMessagesInput>
+}
+
+export type UserCreateNestedOneWithoutHintsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHintsInput, Prisma.UserUncheckedCreateWithoutHintsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHintsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutHintsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHintsInput, Prisma.UserUncheckedCreateWithoutHintsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHintsInput
+  upsert?: Prisma.UserUpsertWithoutHintsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHintsInput, Prisma.UserUpdateWithoutHintsInput>, Prisma.UserUncheckedUpdateWithoutHintsInput>
+}
+
 export type UserCreateNestedOneWithoutDraftsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutDraftsInput, Prisma.UserUncheckedCreateWithoutDraftsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutDraftsInput
@@ -698,6 +740,8 @@ export type UserCreateWithoutClassroomsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -721,6 +765,8 @@ export type UserUncheckedCreateWithoutClassroomsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -760,6 +806,8 @@ export type UserUpdateWithoutClassroomsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -783,6 +831,8 @@ export type UserUncheckedUpdateWithoutClassroomsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -806,6 +856,8 @@ export type UserCreateWithoutMembershipsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -829,6 +881,8 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -868,6 +922,8 @@ export type UserUpdateWithoutMembershipsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -891,6 +947,8 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -915,6 +973,8 @@ export type UserCreateWithoutAcceptedInvitationsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
 }
@@ -938,6 +998,8 @@ export type UserUncheckedCreateWithoutAcceptedInvitationsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
 }
@@ -977,6 +1039,8 @@ export type UserUpdateWithoutAcceptedInvitationsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
 }
@@ -1000,6 +1064,8 @@ export type UserUncheckedUpdateWithoutAcceptedInvitationsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -1022,6 +1088,8 @@ export type UserCreateWithoutSubmissionsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -1045,6 +1113,8 @@ export type UserUncheckedCreateWithoutSubmissionsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -1084,6 +1154,8 @@ export type UserUpdateWithoutSubmissionsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -1107,6 +1179,240 @@ export type UserUncheckedUpdateWithoutSubmissionsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutChatMessagesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutChatMessagesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutChatMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesInput, Prisma.UserUncheckedCreateWithoutChatMessagesInput>
+}
+
+export type UserUpsertWithoutChatMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChatMessagesInput, Prisma.UserUncheckedUpdateWithoutChatMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesInput, Prisma.UserUncheckedCreateWithoutChatMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChatMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChatMessagesInput, Prisma.UserUncheckedUpdateWithoutChatMessagesInput>
+}
+
+export type UserUpdateWithoutChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutHintsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutHintsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  mustChangePassword?: boolean
+  avatarKey?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutTeacherInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutStudentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
+  acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutHintsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHintsInput, Prisma.UserUncheckedCreateWithoutHintsInput>
+}
+
+export type UserUpsertWithoutHintsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHintsInput, Prisma.UserUncheckedUpdateWithoutHintsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHintsInput, Prisma.UserUncheckedCreateWithoutHintsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutHintsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHintsInput, Prisma.UserUncheckedUpdateWithoutHintsInput>
+}
+
+export type UserUpdateWithoutHintsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
+  acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHintsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutTeacherNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutStudentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -1130,6 +1436,8 @@ export type UserCreateWithoutDraftsInput = {
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -1153,6 +1461,8 @@ export type UserUncheckedCreateWithoutDraftsInput = {
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -1192,6 +1502,8 @@ export type UserUpdateWithoutDraftsInput = {
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -1215,6 +1527,8 @@ export type UserUncheckedUpdateWithoutDraftsInput = {
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -1238,6 +1552,8 @@ export type UserCreateWithoutCustomTestsInput = {
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -1261,6 +1577,8 @@ export type UserUncheckedCreateWithoutCustomTestsInput = {
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -1300,6 +1618,8 @@ export type UserUpdateWithoutCustomTestsInput = {
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -1323,6 +1643,8 @@ export type UserUncheckedUpdateWithoutCustomTestsInput = {
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -1346,6 +1668,8 @@ export type UserCreateWithoutCustomTestRunsInput = {
   submissions?: Prisma.SubmissionCreateNestedManyWithoutStudentInput
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -1369,6 +1693,8 @@ export type UserUncheckedCreateWithoutCustomTestRunsInput = {
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutStudentInput
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -1408,6 +1734,8 @@ export type UserUpdateWithoutCustomTestRunsInput = {
   submissions?: Prisma.SubmissionUpdateManyWithoutStudentNestedInput
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -1431,6 +1759,8 @@ export type UserUncheckedUpdateWithoutCustomTestRunsInput = {
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutStudentNestedInput
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -1454,6 +1784,8 @@ export type UserCreateWithoutSessionsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -1477,6 +1809,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -1516,6 +1850,8 @@ export type UserUpdateWithoutSessionsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -1539,6 +1875,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -1562,6 +1900,8 @@ export type UserCreateWithoutAccountsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
@@ -1585,6 +1925,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
@@ -1624,6 +1966,8 @@ export type UserUpdateWithoutAccountsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
@@ -1647,6 +1991,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
@@ -1671,6 +2017,8 @@ export type UserCreateWithoutAuditEventsInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   gradeChanges?: Prisma.GradeChangeCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -1694,6 +2042,8 @@ export type UserUncheckedCreateWithoutAuditEventsInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   gradeChanges?: Prisma.GradeChangeUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -1733,6 +2083,8 @@ export type UserUpdateWithoutAuditEventsInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   gradeChanges?: Prisma.GradeChangeUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -1756,6 +2108,8 @@ export type UserUncheckedUpdateWithoutAuditEventsInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   gradeChanges?: Prisma.GradeChangeUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -1779,6 +2133,8 @@ export type UserCreateWithoutGradeChangesInput = {
   drafts?: Prisma.StudentDraftCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationCreateNestedManyWithoutAcceptedByInput
 }
@@ -1802,6 +2158,8 @@ export type UserUncheckedCreateWithoutGradeChangesInput = {
   drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutStudentInput
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutStudentInput
   customTestRuns?: Prisma.CustomTestRunUncheckedCreateNestedManyWithoutStudentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutStudentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutStudentInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
@@ -1841,6 +2199,8 @@ export type UserUpdateWithoutGradeChangesInput = {
   drafts?: Prisma.StudentDraftUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUpdateManyWithoutAcceptedByNestedInput
 }
@@ -1864,6 +2224,8 @@ export type UserUncheckedUpdateWithoutGradeChangesInput = {
   drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutStudentNestedInput
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutStudentNestedInput
   customTestRuns?: Prisma.CustomTestRunUncheckedUpdateManyWithoutStudentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutStudentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutStudentNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
   acceptedInvitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
@@ -1882,6 +2244,8 @@ export type UserCountOutputType = {
   drafts: number
   customTests: number
   customTestRuns: number
+  chatMessages: number
+  hints: number
   auditEvents: number
   gradeChanges: number
   acceptedInvitations: number
@@ -1896,6 +2260,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   drafts?: boolean | UserCountOutputTypeCountDraftsArgs
   customTests?: boolean | UserCountOutputTypeCountCustomTestsArgs
   customTestRuns?: boolean | UserCountOutputTypeCountCustomTestRunsArgs
+  chatMessages?: boolean | UserCountOutputTypeCountChatMessagesArgs
+  hints?: boolean | UserCountOutputTypeCountHintsArgs
   auditEvents?: boolean | UserCountOutputTypeCountAuditEventsArgs
   gradeChanges?: boolean | UserCountOutputTypeCountGradeChangesArgs
   acceptedInvitations?: boolean | UserCountOutputTypeCountAcceptedInvitationsArgs
@@ -1970,6 +2336,20 @@ export type UserCountOutputTypeCountCustomTestRunsArgs<ExtArgs extends runtime.T
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountChatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentChatMessageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentHintWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountAuditEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuditEventWhereInput
 }
@@ -2008,6 +2388,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   drafts?: boolean | Prisma.User$draftsArgs<ExtArgs>
   customTests?: boolean | Prisma.User$customTestsArgs<ExtArgs>
   customTestRuns?: boolean | Prisma.User$customTestRunsArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
+  hints?: boolean | Prisma.User$hintsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
   gradeChanges?: boolean | Prisma.User$gradeChangesArgs<ExtArgs>
   acceptedInvitations?: boolean | Prisma.User$acceptedInvitationsArgs<ExtArgs>
@@ -2063,6 +2445,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   drafts?: boolean | Prisma.User$draftsArgs<ExtArgs>
   customTests?: boolean | Prisma.User$customTestsArgs<ExtArgs>
   customTestRuns?: boolean | Prisma.User$customTestRunsArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
+  hints?: boolean | Prisma.User$hintsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
   gradeChanges?: boolean | Prisma.User$gradeChangesArgs<ExtArgs>
   acceptedInvitations?: boolean | Prisma.User$acceptedInvitationsArgs<ExtArgs>
@@ -2082,6 +2466,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     drafts: Prisma.$StudentDraftPayload<ExtArgs>[]
     customTests: Prisma.$CustomTestPayload<ExtArgs>[]
     customTestRuns: Prisma.$CustomTestRunPayload<ExtArgs>[]
+    chatMessages: Prisma.$StudentChatMessagePayload<ExtArgs>[]
+    hints: Prisma.$StudentHintPayload<ExtArgs>[]
     auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
     gradeChanges: Prisma.$GradeChangePayload<ExtArgs>[]
     acceptedInvitations: Prisma.$ClassInvitationPayload<ExtArgs>[]
@@ -2499,6 +2885,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   drafts<T extends Prisma.User$draftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$draftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customTests<T extends Prisma.User$customTestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customTestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customTestRuns<T extends Prisma.User$customTestRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customTestRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomTestRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatMessages<T extends Prisma.User$chatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hints<T extends Prisma.User$hintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$hintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentHintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEvents<T extends Prisma.User$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gradeChanges<T extends Prisma.User$gradeChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$gradeChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradeChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   acceptedInvitations<T extends Prisma.User$acceptedInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3123,6 +3511,54 @@ export type User$customTestRunsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.CustomTestRunScalarFieldEnum | Prisma.CustomTestRunScalarFieldEnum[]
+}
+
+/**
+ * User.chatMessages
+ */
+export type User$chatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentChatMessage
+   */
+  select?: Prisma.StudentChatMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentChatMessage
+   */
+  omit?: Prisma.StudentChatMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentChatMessageInclude<ExtArgs> | null
+  where?: Prisma.StudentChatMessageWhereInput
+  orderBy?: Prisma.StudentChatMessageOrderByWithRelationInput | Prisma.StudentChatMessageOrderByWithRelationInput[]
+  cursor?: Prisma.StudentChatMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentChatMessageScalarFieldEnum | Prisma.StudentChatMessageScalarFieldEnum[]
+}
+
+/**
+ * User.hints
+ */
+export type User$hintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentHint
+   */
+  select?: Prisma.StudentHintSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentHint
+   */
+  omit?: Prisma.StudentHintOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentHintInclude<ExtArgs> | null
+  where?: Prisma.StudentHintWhereInput
+  orderBy?: Prisma.StudentHintOrderByWithRelationInput | Prisma.StudentHintOrderByWithRelationInput[]
+  cursor?: Prisma.StudentHintWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentHintScalarFieldEnum | Prisma.StudentHintScalarFieldEnum[]
 }
 
 /**

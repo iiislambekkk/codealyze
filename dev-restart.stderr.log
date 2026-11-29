@@ -1,0 +1,28 @@
+$ next dev -p 3666
+Error: Route "/student/assignments/[id]": Could not validate `instant` because the target segment was prevented from rendering, likely due to the following error.
+    at ignore-listed frames
+Error: An error occurred while attempting to validate instant UI. This error may be preventing the validation from completing.
+    at StudentLayout (app\(protected)\student\layout.tsx:8:10)
+   6 |
+   7 | export default function StudentLayout({ children }: { children: ReactNode }) {
+>  8 |   return <Suspense fallback={<div className="p-8 text-muted-foreground">Загрузка кабинета…</div>}><AuthenticatedLayout>{children}</AuthenticatedLayout></Suspense>;
+     |          ^
+   9 | }
+  10 |
+  11 | async function AuthenticatedLayout({ children }: { children: ReactNode }) { {
+  [cause]: Error: NEXT_REDIRECT
+      at requireUser (lib\auth-session.ts:11:27)
+      at requireRole (lib\auth-session.ts:16:21)
+      at AuthenticatedLayout (app\(protected)\student\layout.tsx:12:19)
+     9 | export async function requireUser() {
+    10 |     const session = await auth.api.getSession({ headers: await headers() });
+  > 11 |     if (!session) redirect("/login");
+       |                           ^
+    12 |     return session as NonNullable<typeof session> & { user: { role: string; name: string } };
+    13 | }
+    14 | {
+    environmentName: 'Prefetch',
+    digest: 'NEXT_REDIRECT;replace;/login;307;'
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

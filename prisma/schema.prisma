@@ -54,6 +54,8 @@ model User {
   drafts StudentDraft[]
   customTests CustomTest[]
   customTestRuns CustomTestRun[]
+  chatMessages StudentChatMessage[]
+  hints StudentHint[]
   auditEvents AuditEvent[]
   gradeChanges GradeChange[]
   acceptedInvitations ClassInvitation[] @relation("InvitationAcceptor")
@@ -120,6 +122,8 @@ model Assignment {
   attachments AssignmentAttachment[]
   gradeEntries GradeEntry[]
   extensions DeadlineExtension[]
+  chatMessages StudentChatMessage[]
+  hints StudentHint[]
   archivedAt DateTime?
   @@index([classroomId])
 }
@@ -190,6 +194,35 @@ model Submission {
   @@index([assignmentId, studentId, kind, createdAt])
   @@index([sourceSubmissionId])
   @@index([assignmentId])
+}
+
+model StudentChatMessage {
+  attemptId String?
+  id           String     @id @default(cuid())
+  assignmentId String
+  studentId    String
+  role         String
+  content      String     @db.Text
+  createdAt    DateTime   @default(now())
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([assignmentId, studentId, createdAt])
+  @@index([assignmentId, studentId, attemptId, createdAt])
+}
+
+model StudentHint {
+  id           String     @id @default(cuid())
+  assignmentId String
+  studentId    String
+  level        Int
+  content      String     @db.Text
+  createdAt    DateTime   @default(now())
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, studentId, level])
+  @@index([studentId])
 }
 
 model StudentDraft {
@@ -333,3 +366,4 @@ model DeadlineExtension {
   updatedAt DateTime @updatedAt
   @@id([assignmentId, studentId])
 }
+

@@ -59,6 +59,8 @@ export const ModelName = {
   TestCase: 'TestCase',
   AssignmentVersion: 'AssignmentVersion',
   Submission: 'Submission',
+  StudentChatMessage: 'StudentChatMessage',
+  StudentHint: 'StudentHint',
   StudentDraft: 'StudentDraft',
   CustomTest: 'CustomTest',
   CustomTestRun: 'CustomTestRun',
@@ -216,6 +218,31 @@ export const SubmissionScalarFieldEnum = {
 } as const
 
 export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof typeof SubmissionScalarFieldEnum]
+
+
+export const StudentChatMessageScalarFieldEnum = {
+  attemptId: 'attemptId',
+  id: 'id',
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type StudentChatMessageScalarFieldEnum = (typeof StudentChatMessageScalarFieldEnum)[keyof typeof StudentChatMessageScalarFieldEnum]
+
+
+export const StudentHintScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  studentId: 'studentId',
+  level: 'level',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type StudentHintScalarFieldEnum = (typeof StudentHintScalarFieldEnum)[keyof typeof StudentHintScalarFieldEnum]
 
 
 export const StudentDraftScalarFieldEnum = {

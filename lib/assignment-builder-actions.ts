@@ -3,7 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/auth-session";
 import { revalidatePath } from "next/cache";
-import { runPython } from "@/lib/python-runner";
+import { runPythonBatch } from "@/lib/python-runner";
 
 export type DraftState = { errors?: Record<string,string>; message?: string; id?: string; success?: string; revision?: number };
 const testSchema = z.array(z.object({input:z.string().max(5000),expected:z.string().max(5000),hidden:z.boolean()})).min(1).max(30);
@@ -46,9 +46,12 @@ export async function publishAssignment(_previous:DraftState,form:FormData):Prom
  if(a.published)return {message:"Задание уже опубликовано"};
  if(!a.title.trim()||!a.description.trim()||!a.tests.length||!a.tests.some(t=>!t.hidden))return {message:"Заполните название, условие и хотя бы один открытый тест"};
  if(!a.referenceCode.trim())return {message:"Добавьте эталонное решение и сохраните черновик"};
+ let outputs;
+ try { outputs = await runPythonBatch(a.referenceCode, a.tests.map(t => t.input)); }
+ catch { return {message:"Sandbox недоступен. Публикация отменена."}; }
+ if (outputs.length !== a.tests.length) return {message:"Sandbox вернул неполные результаты. Публикация отменена."};
  for(let i=0;i<a.tests.length;i++){
-  const t=a.tests[i];let result;
-  try{result=await runPython(a.referenceCode,t.input);}catch{return {message:`Тест ${i+1}: Sandbox недоступен. Публикация отменена.`};}
+  const t=a.tests[i];const result=outputs[i];
   if(result.exitCode!==0||result.outputLimitExceeded)return {message:`Тест ${i+1}: эталон завершился с ошибкой: ${result.stderr.slice(0,300)||`код ${result.exitCode}`}`};
   if(result.stdout.replace(/\r\n/g,"\n").trimEnd()!==t.expected.replace(/\r\n/g,"\n").trimEnd())return {message:`Тест ${i+1}: вывод эталона не совпадает с ожидаемым`};
  }

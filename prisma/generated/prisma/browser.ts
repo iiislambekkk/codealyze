@@ -58,6 +58,16 @@ export type AssignmentVersion = Prisma.AssignmentVersionModel
  */
 export type Submission = Prisma.SubmissionModel
 /**
+ * Model StudentChatMessage
+ * 
+ */
+export type StudentChatMessage = Prisma.StudentChatMessageModel
+/**
+ * Model StudentHint
+ * 
+ */
+export type StudentHint = Prisma.StudentHintModel
+/**
  * Model StudentDraft
  * 
  */

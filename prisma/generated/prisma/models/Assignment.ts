@@ -281,6 +281,8 @@ export type AssignmentWhereInput = {
   attachments?: Prisma.AssignmentAttachmentListRelationFilter
   gradeEntries?: Prisma.GradeEntryListRelationFilter
   extensions?: Prisma.DeadlineExtensionListRelationFilter
+  chatMessages?: Prisma.StudentChatMessageListRelationFilter
+  hints?: Prisma.StudentHintListRelationFilter
 }
 
 export type AssignmentOrderByWithRelationInput = {
@@ -305,6 +307,8 @@ export type AssignmentOrderByWithRelationInput = {
   attachments?: Prisma.AssignmentAttachmentOrderByRelationAggregateInput
   gradeEntries?: Prisma.GradeEntryOrderByRelationAggregateInput
   extensions?: Prisma.DeadlineExtensionOrderByRelationAggregateInput
+  chatMessages?: Prisma.StudentChatMessageOrderByRelationAggregateInput
+  hints?: Prisma.StudentHintOrderByRelationAggregateInput
 }
 
 export type AssignmentWhereUniqueInput = Prisma.AtLeast<{
@@ -332,6 +336,8 @@ export type AssignmentWhereUniqueInput = Prisma.AtLeast<{
   attachments?: Prisma.AssignmentAttachmentListRelationFilter
   gradeEntries?: Prisma.GradeEntryListRelationFilter
   extensions?: Prisma.DeadlineExtensionListRelationFilter
+  chatMessages?: Prisma.StudentChatMessageListRelationFilter
+  hints?: Prisma.StudentHintListRelationFilter
 }, "id">
 
 export type AssignmentOrderByWithAggregationInput = {
@@ -393,6 +399,8 @@ export type AssignmentCreateInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateInput = {
@@ -416,6 +424,8 @@ export type AssignmentUncheckedCreateInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUpdateInput = {
@@ -439,6 +449,8 @@ export type AssignmentUpdateInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateInput = {
@@ -462,6 +474,8 @@ export type AssignmentUncheckedUpdateInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateManyInput = {
@@ -668,6 +682,34 @@ export type AssignmentUpdateOneRequiredWithoutSubmissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AssignmentUpdateToOneWithWhereWithoutSubmissionsInput, Prisma.AssignmentUpdateWithoutSubmissionsInput>, Prisma.AssignmentUncheckedUpdateWithoutSubmissionsInput>
 }
 
+export type AssignmentCreateNestedOneWithoutChatMessagesInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutChatMessagesInput, Prisma.AssignmentUncheckedCreateWithoutChatMessagesInput>
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutChatMessagesInput
+  connect?: Prisma.AssignmentWhereUniqueInput
+}
+
+export type AssignmentUpdateOneRequiredWithoutChatMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutChatMessagesInput, Prisma.AssignmentUncheckedCreateWithoutChatMessagesInput>
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutChatMessagesInput
+  upsert?: Prisma.AssignmentUpsertWithoutChatMessagesInput
+  connect?: Prisma.AssignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AssignmentUpdateToOneWithWhereWithoutChatMessagesInput, Prisma.AssignmentUpdateWithoutChatMessagesInput>, Prisma.AssignmentUncheckedUpdateWithoutChatMessagesInput>
+}
+
+export type AssignmentCreateNestedOneWithoutHintsInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutHintsInput, Prisma.AssignmentUncheckedCreateWithoutHintsInput>
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutHintsInput
+  connect?: Prisma.AssignmentWhereUniqueInput
+}
+
+export type AssignmentUpdateOneRequiredWithoutHintsNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutHintsInput, Prisma.AssignmentUncheckedCreateWithoutHintsInput>
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutHintsInput
+  upsert?: Prisma.AssignmentUpsertWithoutHintsInput
+  connect?: Prisma.AssignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AssignmentUpdateToOneWithWhereWithoutHintsInput, Prisma.AssignmentUpdateWithoutHintsInput>, Prisma.AssignmentUncheckedUpdateWithoutHintsInput>
+}
+
 export type AssignmentCreateNestedOneWithoutDraftsInput = {
   create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDraftsInput, Prisma.AssignmentUncheckedCreateWithoutDraftsInput>
   connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDraftsInput
@@ -758,6 +800,8 @@ export type AssignmentCreateWithoutClassroomInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutClassroomInput = {
@@ -780,6 +824,8 @@ export type AssignmentUncheckedCreateWithoutClassroomInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutClassroomInput = {
@@ -846,6 +892,8 @@ export type AssignmentCreateWithoutTestsInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutTestsInput = {
@@ -868,6 +916,8 @@ export type AssignmentUncheckedCreateWithoutTestsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutTestsInput = {
@@ -906,6 +956,8 @@ export type AssignmentUpdateWithoutTestsInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutTestsInput = {
@@ -928,6 +980,8 @@ export type AssignmentUncheckedUpdateWithoutTestsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutVersionsInput = {
@@ -950,6 +1004,8 @@ export type AssignmentCreateWithoutVersionsInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutVersionsInput = {
@@ -972,6 +1028,8 @@ export type AssignmentUncheckedCreateWithoutVersionsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutVersionsInput = {
@@ -1010,6 +1068,8 @@ export type AssignmentUpdateWithoutVersionsInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutVersionsInput = {
@@ -1032,6 +1092,8 @@ export type AssignmentUncheckedUpdateWithoutVersionsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutSubmissionsInput = {
@@ -1054,6 +1116,8 @@ export type AssignmentCreateWithoutSubmissionsInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutSubmissionsInput = {
@@ -1076,6 +1140,8 @@ export type AssignmentUncheckedCreateWithoutSubmissionsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutSubmissionsInput = {
@@ -1114,6 +1180,8 @@ export type AssignmentUpdateWithoutSubmissionsInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutSubmissionsInput = {
@@ -1136,6 +1204,232 @@ export type AssignmentUncheckedUpdateWithoutSubmissionsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type AssignmentCreateWithoutChatMessagesInput = {
+  id?: string
+  title: string
+  description: string
+  starterCode?: string
+  published?: boolean
+  publishedVersionId?: string | null
+  draftRevision?: number
+  referenceCode?: string
+  dueAt?: Date | string | null
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  classroom: Prisma.ClassroomCreateNestedOneWithoutAssignmentsInput
+  tests?: Prisma.TestCaseCreateNestedManyWithoutAssignmentInput
+  versions?: Prisma.AssignmentVersionCreateNestedManyWithoutAssignmentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutAssignmentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutAssignmentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutAssignmentInput
+  attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
+  gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
+  extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutChatMessagesInput = {
+  id?: string
+  classroomId: string
+  title: string
+  description: string
+  starterCode?: string
+  published?: boolean
+  publishedVersionId?: string | null
+  draftRevision?: number
+  referenceCode?: string
+  dueAt?: Date | string | null
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  tests?: Prisma.TestCaseUncheckedCreateNestedManyWithoutAssignmentInput
+  versions?: Prisma.AssignmentVersionUncheckedCreateNestedManyWithoutAssignmentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutAssignmentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutAssignmentInput
+  attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
+  gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
+  extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type AssignmentCreateOrConnectWithoutChatMessagesInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutChatMessagesInput, Prisma.AssignmentUncheckedCreateWithoutChatMessagesInput>
+}
+
+export type AssignmentUpsertWithoutChatMessagesInput = {
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutChatMessagesInput, Prisma.AssignmentUncheckedUpdateWithoutChatMessagesInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutChatMessagesInput, Prisma.AssignmentUncheckedCreateWithoutChatMessagesInput>
+  where?: Prisma.AssignmentWhereInput
+}
+
+export type AssignmentUpdateToOneWithWhereWithoutChatMessagesInput = {
+  where?: Prisma.AssignmentWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutChatMessagesInput, Prisma.AssignmentUncheckedUpdateWithoutChatMessagesInput>
+}
+
+export type AssignmentUpdateWithoutChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  starterCode?: Prisma.StringFieldUpdateOperationsInput | string
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  classroom?: Prisma.ClassroomUpdateOneRequiredWithoutAssignmentsNestedInput
+  tests?: Prisma.TestCaseUpdateManyWithoutAssignmentNestedInput
+  versions?: Prisma.AssignmentVersionUpdateManyWithoutAssignmentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutAssignmentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutAssignmentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutAssignmentNestedInput
+  attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
+  gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
+  extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  classroomId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  starterCode?: Prisma.StringFieldUpdateOperationsInput | string
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tests?: Prisma.TestCaseUncheckedUpdateManyWithoutAssignmentNestedInput
+  versions?: Prisma.AssignmentVersionUncheckedUpdateManyWithoutAssignmentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutAssignmentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutAssignmentNestedInput
+  attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
+  gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
+  extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type AssignmentCreateWithoutHintsInput = {
+  id?: string
+  title: string
+  description: string
+  starterCode?: string
+  published?: boolean
+  publishedVersionId?: string | null
+  draftRevision?: number
+  referenceCode?: string
+  dueAt?: Date | string | null
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  classroom: Prisma.ClassroomCreateNestedOneWithoutAssignmentsInput
+  tests?: Prisma.TestCaseCreateNestedManyWithoutAssignmentInput
+  versions?: Prisma.AssignmentVersionCreateNestedManyWithoutAssignmentInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutAssignmentInput
+  drafts?: Prisma.StudentDraftCreateNestedManyWithoutAssignmentInput
+  customTests?: Prisma.CustomTestCreateNestedManyWithoutAssignmentInput
+  attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
+  gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
+  extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutHintsInput = {
+  id?: string
+  classroomId: string
+  title: string
+  description: string
+  starterCode?: string
+  published?: boolean
+  publishedVersionId?: string | null
+  draftRevision?: number
+  referenceCode?: string
+  dueAt?: Date | string | null
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  tests?: Prisma.TestCaseUncheckedCreateNestedManyWithoutAssignmentInput
+  versions?: Prisma.AssignmentVersionUncheckedCreateNestedManyWithoutAssignmentInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  drafts?: Prisma.StudentDraftUncheckedCreateNestedManyWithoutAssignmentInput
+  customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutAssignmentInput
+  attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
+  gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
+  extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type AssignmentCreateOrConnectWithoutHintsInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutHintsInput, Prisma.AssignmentUncheckedCreateWithoutHintsInput>
+}
+
+export type AssignmentUpsertWithoutHintsInput = {
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutHintsInput, Prisma.AssignmentUncheckedUpdateWithoutHintsInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutHintsInput, Prisma.AssignmentUncheckedCreateWithoutHintsInput>
+  where?: Prisma.AssignmentWhereInput
+}
+
+export type AssignmentUpdateToOneWithWhereWithoutHintsInput = {
+  where?: Prisma.AssignmentWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutHintsInput, Prisma.AssignmentUncheckedUpdateWithoutHintsInput>
+}
+
+export type AssignmentUpdateWithoutHintsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  starterCode?: Prisma.StringFieldUpdateOperationsInput | string
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  classroom?: Prisma.ClassroomUpdateOneRequiredWithoutAssignmentsNestedInput
+  tests?: Prisma.TestCaseUpdateManyWithoutAssignmentNestedInput
+  versions?: Prisma.AssignmentVersionUpdateManyWithoutAssignmentNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutAssignmentNestedInput
+  drafts?: Prisma.StudentDraftUpdateManyWithoutAssignmentNestedInput
+  customTests?: Prisma.CustomTestUpdateManyWithoutAssignmentNestedInput
+  attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
+  gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
+  extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutHintsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  classroomId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  starterCode?: Prisma.StringFieldUpdateOperationsInput | string
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tests?: Prisma.TestCaseUncheckedUpdateManyWithoutAssignmentNestedInput
+  versions?: Prisma.AssignmentVersionUncheckedUpdateManyWithoutAssignmentNestedInput
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  drafts?: Prisma.StudentDraftUncheckedUpdateManyWithoutAssignmentNestedInput
+  customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutAssignmentNestedInput
+  attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
+  gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
+  extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutDraftsInput = {
@@ -1158,6 +1452,8 @@ export type AssignmentCreateWithoutDraftsInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutDraftsInput = {
@@ -1180,6 +1476,8 @@ export type AssignmentUncheckedCreateWithoutDraftsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutDraftsInput = {
@@ -1218,6 +1516,8 @@ export type AssignmentUpdateWithoutDraftsInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutDraftsInput = {
@@ -1240,6 +1540,8 @@ export type AssignmentUncheckedUpdateWithoutDraftsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutCustomTestsInput = {
@@ -1262,6 +1564,8 @@ export type AssignmentCreateWithoutCustomTestsInput = {
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutCustomTestsInput = {
@@ -1284,6 +1588,8 @@ export type AssignmentUncheckedCreateWithoutCustomTestsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutCustomTestsInput = {
@@ -1322,6 +1628,8 @@ export type AssignmentUpdateWithoutCustomTestsInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutCustomTestsInput = {
@@ -1344,6 +1652,8 @@ export type AssignmentUncheckedUpdateWithoutCustomTestsInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutAttachmentsInput = {
@@ -1366,6 +1676,8 @@ export type AssignmentCreateWithoutAttachmentsInput = {
   customTests?: Prisma.CustomTestCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutAttachmentsInput = {
@@ -1388,6 +1700,8 @@ export type AssignmentUncheckedCreateWithoutAttachmentsInput = {
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutAttachmentsInput = {
@@ -1426,6 +1740,8 @@ export type AssignmentUpdateWithoutAttachmentsInput = {
   customTests?: Prisma.CustomTestUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutAttachmentsInput = {
@@ -1448,6 +1764,8 @@ export type AssignmentUncheckedUpdateWithoutAttachmentsInput = {
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutGradeEntriesInput = {
@@ -1470,6 +1788,8 @@ export type AssignmentCreateWithoutGradeEntriesInput = {
   customTests?: Prisma.CustomTestCreateNestedManyWithoutAssignmentInput
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutGradeEntriesInput = {
@@ -1492,6 +1812,8 @@ export type AssignmentUncheckedCreateWithoutGradeEntriesInput = {
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutAssignmentInput
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   extensions?: Prisma.DeadlineExtensionUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutGradeEntriesInput = {
@@ -1530,6 +1852,8 @@ export type AssignmentUpdateWithoutGradeEntriesInput = {
   customTests?: Prisma.CustomTestUpdateManyWithoutAssignmentNestedInput
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutGradeEntriesInput = {
@@ -1552,6 +1876,8 @@ export type AssignmentUncheckedUpdateWithoutGradeEntriesInput = {
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutAssignmentNestedInput
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateWithoutExtensionsInput = {
@@ -1574,6 +1900,8 @@ export type AssignmentCreateWithoutExtensionsInput = {
   customTests?: Prisma.CustomTestCreateNestedManyWithoutAssignmentInput
   attachments?: Prisma.AssignmentAttachmentCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateWithoutExtensionsInput = {
@@ -1596,6 +1924,8 @@ export type AssignmentUncheckedCreateWithoutExtensionsInput = {
   customTests?: Prisma.CustomTestUncheckedCreateNestedManyWithoutAssignmentInput
   attachments?: Prisma.AssignmentAttachmentUncheckedCreateNestedManyWithoutAssignmentInput
   gradeEntries?: Prisma.GradeEntryUncheckedCreateNestedManyWithoutAssignmentInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedCreateNestedManyWithoutAssignmentInput
+  hints?: Prisma.StudentHintUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type AssignmentCreateOrConnectWithoutExtensionsInput = {
@@ -1634,6 +1964,8 @@ export type AssignmentUpdateWithoutExtensionsInput = {
   customTests?: Prisma.CustomTestUpdateManyWithoutAssignmentNestedInput
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutExtensionsInput = {
@@ -1656,6 +1988,8 @@ export type AssignmentUncheckedUpdateWithoutExtensionsInput = {
   customTests?: Prisma.CustomTestUncheckedUpdateManyWithoutAssignmentNestedInput
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentCreateManyClassroomInput = {
@@ -1692,6 +2026,8 @@ export type AssignmentUpdateWithoutClassroomInput = {
   attachments?: Prisma.AssignmentAttachmentUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateWithoutClassroomInput = {
@@ -1714,6 +2050,8 @@ export type AssignmentUncheckedUpdateWithoutClassroomInput = {
   attachments?: Prisma.AssignmentAttachmentUncheckedUpdateManyWithoutAssignmentNestedInput
   gradeEntries?: Prisma.GradeEntryUncheckedUpdateManyWithoutAssignmentNestedInput
   extensions?: Prisma.DeadlineExtensionUncheckedUpdateManyWithoutAssignmentNestedInput
+  chatMessages?: Prisma.StudentChatMessageUncheckedUpdateManyWithoutAssignmentNestedInput
+  hints?: Prisma.StudentHintUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateManyWithoutClassroomInput = {
@@ -1744,6 +2082,8 @@ export type AssignmentCountOutputType = {
   attachments: number
   gradeEntries: number
   extensions: number
+  chatMessages: number
+  hints: number
 }
 
 export type AssignmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1755,6 +2095,8 @@ export type AssignmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   attachments?: boolean | AssignmentCountOutputTypeCountAttachmentsArgs
   gradeEntries?: boolean | AssignmentCountOutputTypeCountGradeEntriesArgs
   extensions?: boolean | AssignmentCountOutputTypeCountExtensionsArgs
+  chatMessages?: boolean | AssignmentCountOutputTypeCountChatMessagesArgs
+  hints?: boolean | AssignmentCountOutputTypeCountHintsArgs
 }
 
 /**
@@ -1823,6 +2165,20 @@ export type AssignmentCountOutputTypeCountExtensionsArgs<ExtArgs extends runtime
   where?: Prisma.DeadlineExtensionWhereInput
 }
 
+/**
+ * AssignmentCountOutputType without action
+ */
+export type AssignmentCountOutputTypeCountChatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentChatMessageWhereInput
+}
+
+/**
+ * AssignmentCountOutputType without action
+ */
+export type AssignmentCountOutputTypeCountHintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentHintWhereInput
+}
+
 
 export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1846,6 +2202,8 @@ export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   attachments?: boolean | Prisma.Assignment$attachmentsArgs<ExtArgs>
   gradeEntries?: boolean | Prisma.Assignment$gradeEntriesArgs<ExtArgs>
   extensions?: boolean | Prisma.Assignment$extensionsArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.Assignment$chatMessagesArgs<ExtArgs>
+  hints?: boolean | Prisma.Assignment$hintsArgs<ExtArgs>
   _count?: boolean | Prisma.AssignmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
@@ -1907,6 +2265,8 @@ export type AssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   attachments?: boolean | Prisma.Assignment$attachmentsArgs<ExtArgs>
   gradeEntries?: boolean | Prisma.Assignment$gradeEntriesArgs<ExtArgs>
   extensions?: boolean | Prisma.Assignment$extensionsArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.Assignment$chatMessagesArgs<ExtArgs>
+  hints?: boolean | Prisma.Assignment$hintsArgs<ExtArgs>
   _count?: boolean | Prisma.AssignmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1928,6 +2288,8 @@ export type $AssignmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     attachments: Prisma.$AssignmentAttachmentPayload<ExtArgs>[]
     gradeEntries: Prisma.$GradeEntryPayload<ExtArgs>[]
     extensions: Prisma.$DeadlineExtensionPayload<ExtArgs>[]
+    chatMessages: Prisma.$StudentChatMessagePayload<ExtArgs>[]
+    hints: Prisma.$StudentHintPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2345,6 +2707,8 @@ export interface Prisma__AssignmentClient<T, Null = never, ExtArgs extends runti
   attachments<T extends Prisma.Assignment$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gradeEntries<T extends Prisma.Assignment$gradeEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$gradeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   extensions<T extends Prisma.Assignment$extensionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$extensionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeadlineExtensionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatMessages<T extends Prisma.Assignment$chatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hints<T extends Prisma.Assignment$hintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$hintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentHintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2976,6 +3340,54 @@ export type Assignment$extensionsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.DeadlineExtensionScalarFieldEnum | Prisma.DeadlineExtensionScalarFieldEnum[]
+}
+
+/**
+ * Assignment.chatMessages
+ */
+export type Assignment$chatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentChatMessage
+   */
+  select?: Prisma.StudentChatMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentChatMessage
+   */
+  omit?: Prisma.StudentChatMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentChatMessageInclude<ExtArgs> | null
+  where?: Prisma.StudentChatMessageWhereInput
+  orderBy?: Prisma.StudentChatMessageOrderByWithRelationInput | Prisma.StudentChatMessageOrderByWithRelationInput[]
+  cursor?: Prisma.StudentChatMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentChatMessageScalarFieldEnum | Prisma.StudentChatMessageScalarFieldEnum[]
+}
+
+/**
+ * Assignment.hints
+ */
+export type Assignment$hintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentHint
+   */
+  select?: Prisma.StudentHintSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentHint
+   */
+  omit?: Prisma.StudentHintOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentHintInclude<ExtArgs> | null
+  where?: Prisma.StudentHintWhereInput
+  orderBy?: Prisma.StudentHintOrderByWithRelationInput | Prisma.StudentHintOrderByWithRelationInput[]
+  cursor?: Prisma.StudentHintWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentHintScalarFieldEnum | Prisma.StudentHintScalarFieldEnum[]
 }
 
 /**

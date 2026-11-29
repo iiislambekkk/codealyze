@@ -3,7 +3,7 @@ import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import {requireRole} from "@/lib/auth-session";
 import {prisma} from "@/lib/prisma";
-import {runPython} from "@/lib/python-runner";
+import {runPythonBatch} from "@/lib/python-runner";
 import {grade,normalizeOutput} from "@/lib/grading";
 import {gradeState} from "@/lib/gradebook";
 
@@ -62,7 +62,9 @@ export async function regrade(form:FormData) {
  try {
  const tests=version.tests as {input:string;expected:string;hidden:boolean}[];
  const results: {hidden:boolean;passed:boolean;input?:string;expected?:string;stdout?:string;stderr?:string}[]=[];
- for(const test of tests){const output=await runPython(s.code,test.input);const passed=output.exitCode===0&&!output.outputLimitExceeded&&normalizeOutput(output.stdout)===normalizeOutput(test.expected);results.push(test.hidden?{hidden:true,passed}:{hidden:false,passed,input:test.input,expected:test.expected,stdout:output.stdout,stderr:output.stderr});}
+ const outputs=await runPythonBatch(s.code,tests.map(test=>test.input));
+ if(outputs.length!==tests.length)throw new Error("Sandbox returned incomplete results");
+ for(const [index,test] of tests.entries()){const output=outputs[index];const passed=output.exitCode===0&&!output.outputLimitExceeded&&normalizeOutput(output.stdout)===normalizeOutput(test.expected);results.push(test.hidden?{hidden:true,passed}:{hidden:false,passed,input:test.input,expected:test.expected,stdout:output.stdout,stderr:output.stderr});}
  await prisma.submission.update({where:{id:created.id},data:{status:"GRADED",score:grade(results),results,completedAt:new Date()}});
  }catch {await prisma.submission.update({where:{id:created.id},data:{status:"ERROR",failureKind:"infrastructure",completedAt:new Date()}});}
  revalidatePath(`/teacher/gradebook/${s.assignmentId}/${s.studentId}`);

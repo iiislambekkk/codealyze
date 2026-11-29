@@ -1,29 +1,132 @@
-﻿"use client";
+"use client";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AiFeedback } from "@/components/ai-feedback";
-import { ResultCards } from "@/components/student-workspace";
-import { CustomTests } from "@/components/custom-tests";
+import type { RunState } from "@/components/current-run";
+import { EditorSettings, defaultEditorPreferences, type EditorPreferences } from "@/components/editor-settings";
+
+
 const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false, loading: () => <p>Загрузка редактора…</p> });
-type State = { id?: string; status: string; score: number | null; results: unknown; feedback: string | null; failureKind?: string; aiStatus?: string };
-export function SolutionEditor({ id, userId, initialCode, closed, onResult }: { id: string; userId: string; initialCode: string; closed: boolean; onResult?: (result: State) => void }) {
+type State = RunState;
+export function SolutionEditor({ id, userId, initialCode, closed, onResult, onCodeChange }: { id: string; userId: string; initialCode: string; closed: boolean; onResult?: (result: State) => void; onCodeChange?: (code: string) => void }) {
  const router = useRouter(); const key = `codalyze:${userId}:${id}`; const pendingKey = `codalyze:pending:${userId}:${id}`;
- const [code,setCode]=useState(initialCode), [revision,setRevision]=useState(0), [save,setSave]=useState("Загрузка черновика…"), [conflict,setConflict]=useState<{code:string;revision:number}|null>(null), [busy,setBusy]=useState(false), [error,setError]=useState(""), [result,setResult]=useState<State|null>(null), [fontSize,setFontSize]=useState(14), [wordWrap,setWordWrap]=useState(false);
+ const [code,setCode]=useState(initialCode), [revision,setRevision]=useState(0), [busy,setBusy]=useState(false), [error,setError]=useState(""), [result,setResult]=useState<State|null>(null);
+ const [preferences,setPreferences]=useState<EditorPreferences>(defaultEditorPreferences);
  const codeRef=useRef(code), revisionRef=useRef(0), active=useRef(true), pollRef=useRef<AbortController|null>(null), initialized=useRef(false);
  useEffect(()=>{codeRef.current=code},[code]);
  useEffect(()=>{revisionRef.current=revision},[revision]);
- useEffect(()=>{active.current=true; const stored=localStorage.getItem(`codalyze:editor:${userId}`); if(stored){try{const p=JSON.parse(stored);setFontSize(p.fontSize??14);setWordWrap(Boolean(p.wordWrap));}catch{}}
-  const local=localStorage.getItem(key); fetch(`/api/assignments/${id}/draft`,{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Серверный черновик недоступен");return r.json()}).then(d=>{if(!active.current)return;const server=d?.code??initialCode;const latest=localStorage.getItem(key);const next=latest!==null&&latest!==server?latest:server;setCode(next);codeRef.current=next;setRevision(d?.revision??0);revisionRef.current=d?.revision??0;setSave(latest!==null&&latest!==server?"Локальная копия отличается от серверной":"Сохранено на сервере");if(latest!==null&&latest!==server)setConflict({code:server,revision:d?.revision??0});initialized.current=true}).catch(()=>{if(!active.current)return;const latest=localStorage.getItem(key)??local;if(latest!==null){setCode(latest);codeRef.current=latest}setSave("Только локальная копия");initialized.current=true});
+ useEffect(()=>{active.current=true; const stored=localStorage.getItem(`codalyze:editor:${userId}`); if(stored){try{const p=JSON.parse(stored);queueMicrotask(()=>{if(active.current)setPreferences({...defaultEditorPreferences,...p})});}catch{}}
+  const local=localStorage.getItem(key); fetch(`/api/assignments/${id}/draft`,{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Серверный черновик недоступен");return r.json()}).then(d=>{if(!active.current)return;const server=d?.code??initialCode;const latest=localStorage.getItem(key);const next=latest!==null&&latest!==server?latest:server;setCode(next);codeRef.current=next;onCodeChange?.(next);setRevision(d?.revision??0);revisionRef.current=d?.revision??0;initialized.current=true}).catch(()=>{if(!active.current)return;const latest=localStorage.getItem(key)??local;if(latest!==null){setCode(latest);codeRef.current=latest;onCodeChange?.(latest)}initialized.current=true});
   const pending=localStorage.getItem(pendingKey);if(pending)void continueCheck(pending);
   const online=()=>{const p=localStorage.getItem(pendingKey);if(p)void continueCheck(p);if(initialized.current)setCode(c=>{codeRef.current=c;return c})}; window.addEventListener("online",online);
   return()=>{active.current=false;pollRef.current?.abort();window.removeEventListener("online",online)};
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[id,userId]);
- useEffect(()=>{if(!initialized.current||conflict)return;const timer=setTimeout(async()=>{setSave("Сохраняем…");try{const response=await fetch(`/api/assignments/${id}/draft`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,revision:revisionRef.current})});const data=await response.json();if(response.status===409){setConflict(data.current);setSave("Конфликт между вкладками");return}if(!response.ok)throw Error(data.error);revisionRef.current=data.revision;setRevision(data.revision);setSave(codeRef.current===code?"Сохранено на сервере":"Есть изменения") }catch{setSave("Только локальная копия")}},900);return()=>clearTimeout(timer)},[code,id,conflict]);
- function edit(next:string){setCode(next);codeRef.current=next;setSave("Есть изменения");try{localStorage.setItem(key,next)}catch{}}
- async function continueCheck(submissionId:string){pollRef.current?.abort();const controller=new AbortController();pollRef.current=controller;setBusy(true);try{for(let step=0;step<50&&active.current;step++){const response=await fetch(`/api/submissions/${submissionId}`,{cache:"no-store",signal:controller.signal});if(!response.ok)throw Error("Проверка временно недоступна");const state=await response.json();if(["GRADED","PRACTICE","ERROR"].includes(state.status)){localStorage.removeItem(pendingKey);localStorage.setItem(`codalyze:last:${userId}:${id}`,submissionId);setResult(state);onResult?.(state);router.refresh();if(state.status==="GRADED")void fetch(`/api/submissions/${submissionId}/analysis`,{method:"POST"}).then(async r=>{const a=await r.json();if(a.aiStatus)setResult(current=>current?{...current,feedback:a.feedback??null,aiStatus:a.aiStatus}:current);router.refresh()});return}if(["QUEUED","RUNNING"].includes(state.status)){await fetch(`/api/submissions/${submissionId}`,{method:"POST",signal:controller.signal});await new Promise(resolve=>setTimeout(resolve,900))}else throw Error("Неизвестный статус проверки")}throw Error("Проверка продолжается. Обновите страницу для восстановления.")}catch(e){if(!controller.signal.aborted)setError(e instanceof Error?e.message:"Ошибка соединения")}finally{if(active.current)setBusy(false)}}
- async function execute(mode:"run"|"submit"){setBusy(true);setError("");setResult(null);try{const requestKey=crypto.randomUUID();const response=await fetch(`/api/assignments/${id}/execute`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,mode,requestKey})});const data=await response.json();if(!response.ok)throw Error(data.error||"Проверка недоступна");localStorage.setItem(pendingKey,data.id);await continueCheck(data.id)}catch(e){setError(e instanceof Error?e.message:"Ошибка соединения")}finally{setBusy(false)}}
+ useEffect(()=>{if(!initialized.current)return;const timer=setTimeout(async()=>{try{const response=await fetch(`/api/assignments/${id}/draft`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,revision:revisionRef.current})});const data=await response.json();if(response.status===409){revisionRef.current=data.current.revision;setRevision(data.current.revision);return}if(!response.ok)throw Error(data.error);revisionRef.current=data.revision;setRevision(data.revision)}catch{}},900);return()=>clearTimeout(timer)},[code,id,revision]);
+ function edit(next:string){setCode(next);codeRef.current=next;onCodeChange?.(next);try{localStorage.setItem(key,next)}catch{}}
+ async function continueCheck(submissionId:string, mode?:"run"|"submit"){
+  pollRef.current?.abort();
+  const controller=new AbortController();
+  pollRef.current=controller;
+  setBusy(true);
+  try {
+   for(let step=0;step<100&&active.current;step++){
+    const response=await fetch(`/api/submissions/${submissionId}`,{cache:"no-store",signal:controller.signal});
+    if(!response.ok)throw Error("Unable to check run status");
+    const state=await response.json() as State;
+    const progress={...state,mode:mode ?? state.mode};
+    setResult(progress);
+    onResult?.(progress);
+    if(["GRADED","PRACTICE","ERROR"].includes(state.status)){
+     localStorage.removeItem(pendingKey);
+     localStorage.setItem(`codalyze:last:${userId}:${id}`,submissionId);
+     router.refresh();
+     if(state.status==="GRADED"||state.status==="PRACTICE")void analyze(submissionId,progress);
+     return;
+    }
+    if(!["QUEUED","RUNNING"].includes(state.status))throw Error("Unknown run status");
+    const advance=await fetch(`/api/submissions/${submissionId}`,{method:"POST",signal:controller.signal});
+    const advanceState=await advance.json().catch(()=>({}));
+    if(!advance.ok){
+     const latest=await fetch(`/api/submissions/${submissionId}`,{cache:"no-store",signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null);
+     const message=advanceState.error||"Сервис проверки временно недоступен.";
+     const failed={...progress,...latest,status:"ERROR",error:message};
+     setResult(failed);onResult?.(failed);setError(message);
+     localStorage.removeItem(pendingKey);
+     return;
+    }
+    if(advanceState.busy)await new Promise(resolve=>setTimeout(resolve,200));
+   }
+   throw Error("Check is taking longer than expected. Refresh to resume.");
+  }catch(cause){
+   if(!controller.signal.aborted){
+    const message=cause instanceof Error?cause.message:"Connection error";
+    setError(message);
+    onResult?.({id:submissionId,status:"ERROR",score:null,results:null,feedback:null,error:message,mode});
+   }
+  }finally{if(active.current)setBusy(false)}
+ }
+ async function analyze(submissionId:string, state:State){
+  const processing={...state,aiStatus:"PROCESSING"};
+  setResult(processing);onResult?.(processing);
+  try{
+   const response=await fetch(`/api/submissions/${submissionId}/analysis`,{method:"POST"});
+   const data=await response.json();
+   if(response.ok&&data.aiStatus==="READY"){
+    const ready={...state,feedback:data.feedback??null,aiStatus:"READY"};
+    setResult(ready);onResult?.(ready);router.refresh();return;
+   }
+   if(response.status===202){
+    for(let attempt=0;attempt<20;attempt++){
+     await new Promise(resolve=>setTimeout(resolve,1000));
+     const check=await fetch(`/api/submissions/${submissionId}`,{cache:"no-store"});
+     if(!check.ok)break;
+     const latest=await check.json();
+     if(latest.aiStatus==="READY"||latest.aiStatus==="UNAVAILABLE"){
+      const updated={...state,feedback:latest.feedback??null,aiStatus:latest.aiStatus};
+      setResult(updated);onResult?.(updated);router.refresh();return;
+     }
+    }
+   }
+   const unavailable={...state,aiStatus:"UNAVAILABLE"};
+   setResult(unavailable);onResult?.(unavailable);
+  }catch{
+   const unavailable={...state,aiStatus:"UNAVAILABLE"};
+   setResult(unavailable);onResult?.(unavailable);
+  }
+ }
+ async function execute(mode:"run"|"submit"){
+  setBusy(true);setError("");setResult(null);
+  onResult?.({status:"QUEUED",score:null,results:[],feedback:null,mode});
+  try{
+   const requestKey=crypto.randomUUID();
+   const response=await fetch(`/api/assignments/${id}/execute`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,mode,requestKey})});
+   const data=await response.json();
+   if(!response.ok)throw Error(data.error||"Check unavailable");
+   localStorage.setItem(pendingKey,data.id);
+   onResult?.({id:data.id,status:data.status,score:null,results:[],feedback:null,mode});
+   await continueCheck(data.id,mode);
+  }catch(cause){
+   const message=cause instanceof Error?cause.message:"Connection error";
+   setError(message);
+   onResult?.({status:"ERROR",score:null,results:[],feedback:null,error:message,mode});
+  }finally{setBusy(false)}
+ }
  async function retry(){const last=localStorage.getItem(`codalyze:last:${userId}:${id}`);if(!last)return;const response=await fetch(`/api/submissions/${last}/retry`,{method:"POST"});const data=await response.json();if(!response.ok){setError(data.error);return}localStorage.setItem(pendingKey,last);await continueCheck(last)}
- return <section className="grid gap-3 p-4"><div className="flex flex-wrap items-center gap-3"><h2 className="font-semibold">Python</h2><label className="text-sm">Размер шрифта <select className="rounded border p-1" value={fontSize} onChange={e=>{const n=Number(e.target.value);setFontSize(n);localStorage.setItem(`codalyze:editor:${userId}`,JSON.stringify({fontSize:n,wordWrap}))}}>{[12,14,16,18,20].map(n=><option key={n}>{n}</option>)}</select></label><label className="text-sm"><input type="checkbox" checked={wordWrap} onChange={e=>{setWordWrap(e.target.checked);localStorage.setItem(`codalyze:editor:${userId}`,JSON.stringify({fontSize,wordWrap:e.target.checked}))}} /> Перенос строк</label></div><div className="overflow-hidden rounded border"><Editor height="min(55vh, 520px)" language="python" value={code} onChange={v=>edit(v??"")} options={{minimap:{enabled:false},fontSize,wordWrap:wordWrap?"on":"off",automaticLayout:true}} /></div><details><summary>Резервный текстовый редактор</summary><textarea aria-label="Python-код" className="min-h-60 w-full rounded border p-3 font-mono" value={code} onChange={e=>edit(e.target.value)} /></details><p role="status" className="text-sm">{save}</p>{conflict&&<div role="alert" className="rounded border p-3"><p>Черновик изменён в другой вкладке.</p><button className="mr-2 underline" onClick={()=>{edit(conflict.code);setRevision(conflict.revision);revisionRef.current=conflict.revision;setConflict(null)}}>Загрузить новую версию</button><button className="underline" onClick={()=>{setRevision(conflict.revision);revisionRef.current=conflict.revision;setConflict(null)}}>Сохранить мой код поверх</button></div>}<div className="flex flex-wrap gap-2"><button disabled={busy} onClick={()=>execute("run")} className="rounded border px-4 py-2 disabled:opacity-50">Запустить открытые тесты</button><button disabled={busy||closed} onClick={()=>execute("submit")} className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">Отправить решение</button></div><CustomTests assignmentId={id} code={code} disabled={busy} />{closed&&<p>Срок сдачи истёк. Пробные запуски доступны.</p>}{busy&&<p role="status">Выполняется проверка…</p>}{error&&<p role="alert" className="text-destructive">{error}</p>}{result&&<div className="rounded border p-4"><h2 className="text-lg font-semibold">{result.score===null?"Пробный запуск":`Оценка: ${result.score}/100`}</h2>{result.status==="ERROR"&&<p>Сервис проверки временно недоступен.</p>}<ResultCards results={result.results}/>{result.status === "GRADED" && <><h3 className="mt-3 font-medium">AI-обратная связь</h3><p className="whitespace-pre-wrap">{result.feedback||"Отзыв ещё готовится или недоступен."}</p></>}{result.failureKind&&<button onClick={retry} className="mt-2 rounded border px-3 py-2">Повторить проверку</button>}</div>}</section>;
+ function updatePreferences(next: EditorPreferences) { setPreferences(next); localStorage.setItem(`codalyze:editor:${userId}`, JSON.stringify(next)); }
+ function shortcut(event: React.KeyboardEvent<HTMLElement>) {
+  if (!event.ctrlKey || event.altKey || event.shiftKey || busy) return;
+  if (preferences.runShortcut && event.key === "`") { event.preventDefault(); void execute("run"); }
+  if (preferences.submitShortcut && event.key === "Enter" && !closed) { event.preventDefault(); void execute("submit"); }
+ }
+ return <section onKeyDownCapture={shortcut} className="flex h-full min-h-0 flex-col gap-3 p-4">
+  <div className="flex shrink-0 items-center gap-2 border-b bg-card py-2"><h2 className="mr-auto font-semibold">Python</h2><EditorSettings value={preferences} onChange={updatePreferences} /><button disabled={busy} onClick={() => execute("run")} className="rounded border px-4 py-2 disabled:opacity-50">▶ Run</button><button disabled={busy || closed} onClick={() => execute("submit")} className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">Submit</button></div>
+  <div className="min-h-0 flex-1 overflow-hidden rounded border"><Editor height="100%" language="python" theme={preferences.theme} value={code} onChange={value => edit(value ?? "")} options={{minimap:{enabled:false},fontSize:preferences.fontSize,fontFamily:preferences.fontFamily,fontLigatures:preferences.fontLigatures,tabSize:preferences.tabSize,insertSpaces:true,wordWrap:preferences.wordWrap ? "on" : "off",lineNumbers:preferences.relativeLineNumbers ? "relative" : "on",cursorBlinking:preferences.cursorBlinking ? "blink" : "solid",automaticLayout:true}} /></div>
+  {closed && <p>Срок сдачи истёк. Пробные запуски доступны.</p>}{busy && <p role="status">Выполняется проверка…</p>}{error && <p role="alert" className="text-destructive">{error}</p>}{result?.failureKind && <button onClick={retry} className="rounded border px-3 py-2">Повторить проверку</button>}
+ </section>;
 }
+
+
+
+
+

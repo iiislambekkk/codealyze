@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { runPython } from "@/lib/python-runner";
+import { runPythonBatch } from "@/lib/python-runner";
 import { normalizeOutput } from "@/lib/grading";
 
 export const maxDuration = 90;
@@ -72,9 +72,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (reservation === null) return Response.json({ error: "Достигнут лимит запусков. Повторите позже." }, { status: 429 });
   if (!reservation.length) return Response.json({ error: "Сначала сохраните хотя бы один тест" }, { status: 400 });
   try {
+    const outputs = await runPythonBatch(parsed.data.code, reservation.map(test => test.input));
+    if (outputs.length !== reservation.length) throw new Error("Sandbox returned incomplete results");
     const results = [];
-    for (const test of reservation) {
-      const output = await runPython(parsed.data.code, test.input);
+    for (const [index, test] of reservation.entries()) {
+      const output = outputs[index];
       const kind = output.outputLimitExceeded ? "output_limit" : output.exitCode === 124 ? "timeout" : output.exitCode === 0 ? "ok" : "runtime_error";
       results.push({ input: test.input, expected: test.expected, stdout: output.stdout, stderr: output.stderr, passed: kind === "ok" && normalizeOutput(output.stdout) === normalizeOutput(test.expected), kind });
     }

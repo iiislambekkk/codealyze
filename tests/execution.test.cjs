@@ -28,9 +28,9 @@ test('student execution stores only a public verdict for a hidden test', async (
  const updates = [];
  const submission = { id: 's', studentId: 'student', status: 'QUEUED', kind: 'SUBMISSION', code: 'print(1)', results: null, leaseExpiresAt: new Date(Date.now() + 120000), version: { tests: [{ input: 'private-input', expected: 'secret', hidden: true }] } };
  const prisma = { submission: { findFirst: async () => submission, updateMany: async args => { updates.push(args); return { count: 1 }; } } };
- const route = load('app/api/submissions/[id]/route.ts', { ...base, '@/lib/prisma': { prisma }, '@/lib/python-runner': { runPython: async () => ({ exitCode: 0, stdout: 'secret', stderr: '', outputLimitExceeded: false }) }, '@/lib/grading': { grade: () => 100, normalizeOutput: x => x } });
+ const route = load('app/api/submissions/[id]/route.ts', { ...base, '@/lib/prisma': { prisma }, '@/lib/python-runner': { runPythonBatch: async () => [{ exitCode: 0, stdout: 'secret', stderr: '', outputLimitExceeded: false }] }, '@/lib/grading': { grade: () => 100, normalizeOutput: x => x } });
  const response = await route.POST(new Request('https://codalyze.test/api/submissions/s', { method: 'POST', headers: { origin: 'https://codalyze.test' } }), { params: Promise.resolve({ id: 's' }) });
- assert.equal(response.status, 202);
+ assert.equal(response.status, 200);
  assert.deepEqual(updates[1].data.results, [{ hidden: true, passed: true }]);
  assert.equal(JSON.stringify(updates[1]).includes('private-input'), false);
 });
@@ -38,7 +38,7 @@ test('sandbox failure retains saved solution and no score', async () => {
  const updates = [];
  const s = { id: 's', studentId: 'student', status: 'QUEUED', kind: 'SUBMISSION', code: 'x', results: null, leaseExpiresAt: new Date(Date.now() + 120000), version: { tests: [{ input: '', expected: '', hidden: false }] } };
  const prisma = { submission: { findFirst: async () => s, updateMany: async args => { updates.push(args); return { count: 1 }; } } };
- const route = load('app/api/submissions/[id]/route.ts', { ...base, '@/lib/prisma': { prisma }, '@/lib/python-runner': { runPython: async () => { throw new Error('offline'); } }, '@/lib/grading': { grade: () => 0, normalizeOutput: x => x } });
+ const route = load('app/api/submissions/[id]/route.ts', { ...base, '@/lib/prisma': { prisma }, '@/lib/python-runner': { runPythonBatch: async () => { throw new Error('offline'); } }, '@/lib/grading': { grade: () => 0, normalizeOutput: x => x } });
  const response = await route.POST(new Request('https://codalyze.test/api/submissions/s', { method: 'POST', headers: { origin: 'https://codalyze.test' } }), { params: Promise.resolve({ id: 's' }) });
  assert.equal(response.status, 503); assert.equal(updates[1].data.failureKind, 'infrastructure'); assert.equal(updates[1].data.score, undefined);
 });

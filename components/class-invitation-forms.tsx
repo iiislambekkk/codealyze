@@ -19,10 +19,10 @@ export function CreateInvitationForm({ classroomId }: { classroomId: string }) {
 
 export function AcceptInvitationForm() {
   const [state, action, pending] = useActionState(acceptInvitationAction, {});
-  return <form action={action} className="grid gap-3 rounded-lg border bg-card p-5">
-    <h2 className="text-lg font-semibold">Вступить в класс</h2>
-    <label className="grid gap-1 text-sm">Код от преподавателя<input name="code" required autoComplete="off" className="rounded-md border bg-background px-3 py-2 font-mono" /></label>
-    <button disabled={pending} className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">Принять приглашение</button>
+  return <form action={action} className="grid gap-4 rounded-lg border bg-card p-5 shadow-sm">
+    <div><h2 className="font-semibold">Код приглашения</h2><p className="mt-1 text-sm text-muted-foreground">Введите код, который дал преподаватель.</p></div>
+    <label className="grid gap-1.5 text-sm font-medium">Код<input name="code" required autoComplete="off" className="rounded-md border bg-background px-3 py-2 font-mono font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" /></label>
+    <button disabled={pending} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50">Принять приглашение</button>
     {state.message && <p role="alert" className="text-destructive">{state.message}</p>}
     {state.success && <p role="status">{state.success}</p>}
   </form>;
