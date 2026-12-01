@@ -417,7 +417,14 @@ export const ModelName = {
   AssignmentAttachment: 'AssignmentAttachment',
   GradeEntry: 'GradeEntry',
   GradeChange: 'GradeChange',
-  DeadlineExtension: 'DeadlineExtension'
+  DeadlineExtension: 'DeadlineExtension',
+  LearningModule: 'LearningModule',
+  LearningLesson: 'LearningLesson',
+  LearningProgram: 'LearningProgram',
+  ClassroomLesson: 'ClassroomLesson',
+  ClassroomProgram: 'ClassroomProgram',
+  LessonProgress: 'LessonProgress',
+  LessonAnswer: 'LessonAnswer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -433,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "classroom" | "membership" | "classInvitation" | "assignment" | "testCase" | "assignmentVersion" | "submission" | "studentChatMessage" | "studentHint" | "studentDraft" | "customTest" | "customTestRun" | "session" | "account" | "verification" | "auditEvent" | "assignmentAttachment" | "gradeEntry" | "gradeChange" | "deadlineExtension"
+    modelProps: "user" | "classroom" | "membership" | "classInvitation" | "assignment" | "testCase" | "assignmentVersion" | "submission" | "studentChatMessage" | "studentHint" | "studentDraft" | "customTest" | "customTestRun" | "session" | "account" | "verification" | "auditEvent" | "assignmentAttachment" | "gradeEntry" | "gradeChange" | "deadlineExtension" | "learningModule" | "learningLesson" | "learningProgram" | "classroomLesson" | "classroomProgram" | "lessonProgress" | "lessonAnswer"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1991,6 +1998,524 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LearningModule: {
+      payload: Prisma.$LearningModulePayload<ExtArgs>
+      fields: Prisma.LearningModuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LearningModuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LearningModuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>
+        }
+        findFirst: {
+          args: Prisma.LearningModuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LearningModuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>
+        }
+        findMany: {
+          args: Prisma.LearningModuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>[]
+        }
+        create: {
+          args: Prisma.LearningModuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>
+        }
+        createMany: {
+          args: Prisma.LearningModuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LearningModuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>[]
+        }
+        delete: {
+          args: Prisma.LearningModuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>
+        }
+        update: {
+          args: Prisma.LearningModuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>
+        }
+        deleteMany: {
+          args: Prisma.LearningModuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LearningModuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LearningModuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>[]
+        }
+        upsert: {
+          args: Prisma.LearningModuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningModulePayload>
+        }
+        aggregate: {
+          args: Prisma.LearningModuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLearningModule>
+        }
+        groupBy: {
+          args: Prisma.LearningModuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningModuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LearningModuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningModuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    LearningLesson: {
+      payload: Prisma.$LearningLessonPayload<ExtArgs>
+      fields: Prisma.LearningLessonFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LearningLessonFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LearningLessonFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>
+        }
+        findFirst: {
+          args: Prisma.LearningLessonFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LearningLessonFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>
+        }
+        findMany: {
+          args: Prisma.LearningLessonFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>[]
+        }
+        create: {
+          args: Prisma.LearningLessonCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>
+        }
+        createMany: {
+          args: Prisma.LearningLessonCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LearningLessonCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>[]
+        }
+        delete: {
+          args: Prisma.LearningLessonDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>
+        }
+        update: {
+          args: Prisma.LearningLessonUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>
+        }
+        deleteMany: {
+          args: Prisma.LearningLessonDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LearningLessonUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LearningLessonUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>[]
+        }
+        upsert: {
+          args: Prisma.LearningLessonUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningLessonPayload>
+        }
+        aggregate: {
+          args: Prisma.LearningLessonAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLearningLesson>
+        }
+        groupBy: {
+          args: Prisma.LearningLessonGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningLessonGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LearningLessonCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningLessonCountAggregateOutputType> | number
+        }
+      }
+    }
+    LearningProgram: {
+      payload: Prisma.$LearningProgramPayload<ExtArgs>
+      fields: Prisma.LearningProgramFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LearningProgramFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LearningProgramFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>
+        }
+        findFirst: {
+          args: Prisma.LearningProgramFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LearningProgramFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>
+        }
+        findMany: {
+          args: Prisma.LearningProgramFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>[]
+        }
+        create: {
+          args: Prisma.LearningProgramCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>
+        }
+        createMany: {
+          args: Prisma.LearningProgramCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LearningProgramCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>[]
+        }
+        delete: {
+          args: Prisma.LearningProgramDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>
+        }
+        update: {
+          args: Prisma.LearningProgramUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>
+        }
+        deleteMany: {
+          args: Prisma.LearningProgramDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LearningProgramUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LearningProgramUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>[]
+        }
+        upsert: {
+          args: Prisma.LearningProgramUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningProgramPayload>
+        }
+        aggregate: {
+          args: Prisma.LearningProgramAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLearningProgram>
+        }
+        groupBy: {
+          args: Prisma.LearningProgramGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningProgramGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LearningProgramCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningProgramCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClassroomLesson: {
+      payload: Prisma.$ClassroomLessonPayload<ExtArgs>
+      fields: Prisma.ClassroomLessonFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClassroomLessonFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClassroomLessonFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>
+        }
+        findFirst: {
+          args: Prisma.ClassroomLessonFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClassroomLessonFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>
+        }
+        findMany: {
+          args: Prisma.ClassroomLessonFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>[]
+        }
+        create: {
+          args: Prisma.ClassroomLessonCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>
+        }
+        createMany: {
+          args: Prisma.ClassroomLessonCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClassroomLessonCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>[]
+        }
+        delete: {
+          args: Prisma.ClassroomLessonDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>
+        }
+        update: {
+          args: Prisma.ClassroomLessonUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClassroomLessonDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClassroomLessonUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClassroomLessonUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClassroomLessonUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomLessonPayload>
+        }
+        aggregate: {
+          args: Prisma.ClassroomLessonAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClassroomLesson>
+        }
+        groupBy: {
+          args: Prisma.ClassroomLessonGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClassroomLessonGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClassroomLessonCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClassroomLessonCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClassroomProgram: {
+      payload: Prisma.$ClassroomProgramPayload<ExtArgs>
+      fields: Prisma.ClassroomProgramFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClassroomProgramFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClassroomProgramFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>
+        }
+        findFirst: {
+          args: Prisma.ClassroomProgramFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClassroomProgramFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>
+        }
+        findMany: {
+          args: Prisma.ClassroomProgramFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>[]
+        }
+        create: {
+          args: Prisma.ClassroomProgramCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>
+        }
+        createMany: {
+          args: Prisma.ClassroomProgramCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClassroomProgramCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>[]
+        }
+        delete: {
+          args: Prisma.ClassroomProgramDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>
+        }
+        update: {
+          args: Prisma.ClassroomProgramUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClassroomProgramDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClassroomProgramUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClassroomProgramUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClassroomProgramUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassroomProgramPayload>
+        }
+        aggregate: {
+          args: Prisma.ClassroomProgramAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClassroomProgram>
+        }
+        groupBy: {
+          args: Prisma.ClassroomProgramGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClassroomProgramGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClassroomProgramCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClassroomProgramCountAggregateOutputType> | number
+        }
+      }
+    }
+    LessonProgress: {
+      payload: Prisma.$LessonProgressPayload<ExtArgs>
+      fields: Prisma.LessonProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LessonProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LessonProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.LessonProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LessonProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>
+        }
+        findMany: {
+          args: Prisma.LessonProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>[]
+        }
+        create: {
+          args: Prisma.LessonProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>
+        }
+        createMany: {
+          args: Prisma.LessonProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LessonProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.LessonProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>
+        }
+        update: {
+          args: Prisma.LessonProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.LessonProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LessonProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LessonProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.LessonProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.LessonProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLessonProgress>
+        }
+        groupBy: {
+          args: Prisma.LessonProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LessonProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonProgressCountAggregateOutputType> | number
+        }
+      }
+    }
+    LessonAnswer: {
+      payload: Prisma.$LessonAnswerPayload<ExtArgs>
+      fields: Prisma.LessonAnswerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LessonAnswerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LessonAnswerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>
+        }
+        findFirst: {
+          args: Prisma.LessonAnswerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LessonAnswerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>
+        }
+        findMany: {
+          args: Prisma.LessonAnswerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>[]
+        }
+        create: {
+          args: Prisma.LessonAnswerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>
+        }
+        createMany: {
+          args: Prisma.LessonAnswerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LessonAnswerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>[]
+        }
+        delete: {
+          args: Prisma.LessonAnswerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>
+        }
+        update: {
+          args: Prisma.LessonAnswerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>
+        }
+        deleteMany: {
+          args: Prisma.LessonAnswerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LessonAnswerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LessonAnswerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>[]
+        }
+        upsert: {
+          args: Prisma.LessonAnswerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonAnswerPayload>
+        }
+        aggregate: {
+          args: Prisma.LessonAnswerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLessonAnswer>
+        }
+        groupBy: {
+          args: Prisma.LessonAnswerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonAnswerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LessonAnswerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonAnswerCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2323,6 +2848,96 @@ export const DeadlineExtensionScalarFieldEnum = {
 } as const
 
 export type DeadlineExtensionScalarFieldEnum = (typeof DeadlineExtensionScalarFieldEnum)[keyof typeof DeadlineExtensionScalarFieldEnum]
+
+
+export const LearningModuleScalarFieldEnum = {
+  programId: 'programId',
+  position: 'position',
+  id: 'id',
+  teacherId: 'teacherId',
+  title: 'title',
+  createdAt: 'createdAt'
+} as const
+
+export type LearningModuleScalarFieldEnum = (typeof LearningModuleScalarFieldEnum)[keyof typeof LearningModuleScalarFieldEnum]
+
+
+export const LearningLessonScalarFieldEnum = {
+  chat: 'chat',
+  chatRevision: 'chatRevision',
+  blocks: 'blocks',
+  revision: 'revision',
+  id: 'id',
+  moduleId: 'moduleId',
+  title: 'title',
+  theory: 'theory',
+  position: 'position'
+} as const
+
+export type LearningLessonScalarFieldEnum = (typeof LearningLessonScalarFieldEnum)[keyof typeof LearningLessonScalarFieldEnum]
+
+
+export const LearningProgramScalarFieldEnum = {
+  description: 'description',
+  id: 'id',
+  teacherId: 'teacherId',
+  title: 'title',
+  createdAt: 'createdAt'
+} as const
+
+export type LearningProgramScalarFieldEnum = (typeof LearningProgramScalarFieldEnum)[keyof typeof LearningProgramScalarFieldEnum]
+
+
+export const ClassroomLessonScalarFieldEnum = {
+  assignedProgramId: 'assignedProgramId',
+  moduleKey: 'moduleKey',
+  blocks: 'blocks',
+  id: 'id',
+  classroomId: 'classroomId',
+  programTitle: 'programTitle',
+  moduleTitle: 'moduleTitle',
+  title: 'title',
+  theory: 'theory',
+  position: 'position',
+  openedAt: 'openedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassroomLessonScalarFieldEnum = (typeof ClassroomLessonScalarFieldEnum)[keyof typeof ClassroomLessonScalarFieldEnum]
+
+
+export const ClassroomProgramScalarFieldEnum = {
+  id: 'id',
+  classroomId: 'classroomId',
+  sourceProgramId: 'sourceProgramId',
+  title: 'title',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassroomProgramScalarFieldEnum = (typeof ClassroomProgramScalarFieldEnum)[keyof typeof ClassroomProgramScalarFieldEnum]
+
+
+export const LessonProgressScalarFieldEnum = {
+  lessonId: 'lessonId',
+  studentId: 'studentId',
+  completedAt: 'completedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LessonProgressScalarFieldEnum = (typeof LessonProgressScalarFieldEnum)[keyof typeof LessonProgressScalarFieldEnum]
+
+
+export const LessonAnswerScalarFieldEnum = {
+  lessonId: 'lessonId',
+  studentId: 'studentId',
+  blockId: 'blockId',
+  selected: 'selected',
+  correct: 'correct',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LessonAnswerScalarFieldEnum = (typeof LessonAnswerScalarFieldEnum)[keyof typeof LessonAnswerScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2697,6 +3312,13 @@ export type GlobalOmitConfig = {
   gradeEntry?: Prisma.GradeEntryOmit
   gradeChange?: Prisma.GradeChangeOmit
   deadlineExtension?: Prisma.DeadlineExtensionOmit
+  learningModule?: Prisma.LearningModuleOmit
+  learningLesson?: Prisma.LearningLessonOmit
+  learningProgram?: Prisma.LearningProgramOmit
+  classroomLesson?: Prisma.ClassroomLessonOmit
+  classroomProgram?: Prisma.ClassroomProgramOmit
+  lessonProgress?: Prisma.LessonProgressOmit
+  lessonAnswer?: Prisma.LessonAnswerOmit
 }
 
 /* Types for Logging */

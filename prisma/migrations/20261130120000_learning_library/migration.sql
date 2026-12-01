@@ -1,0 +1,12 @@
+CREATE TABLE "LearningModule" ("id" TEXT PRIMARY KEY, "teacherId" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE, "title" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "LearningModule_teacherId_idx" ON "LearningModule"("teacherId");
+CREATE TABLE "LearningLesson" ("id" TEXT PRIMARY KEY, "moduleId" TEXT NOT NULL REFERENCES "LearningModule"("id") ON DELETE CASCADE, "title" TEXT NOT NULL, "theory" TEXT NOT NULL, "position" INTEGER NOT NULL);
+CREATE INDEX "LearningLesson_moduleId_position_idx" ON "LearningLesson"("moduleId", "position");
+CREATE TABLE "LearningProgram" ("id" TEXT PRIMARY KEY, "teacherId" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE, "title" TEXT NOT NULL, "moduleIds" TEXT[] NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "LearningProgram_teacherId_idx" ON "LearningProgram"("teacherId");
+CREATE TABLE "ClassroomLesson" ("id" TEXT PRIMARY KEY, "classroomId" TEXT NOT NULL REFERENCES "Classroom"("id") ON DELETE CASCADE, "programTitle" TEXT NOT NULL, "moduleTitle" TEXT NOT NULL, "title" TEXT NOT NULL, "theory" TEXT NOT NULL, "position" INTEGER NOT NULL, "openedAt" TIMESTAMP(3), "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "ClassroomLesson_classroomId_position_idx" ON "ClassroomLesson"("classroomId", "position");
+ALTER TABLE "LearningModule" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LearningLesson" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "LearningProgram" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ClassroomLesson" ENABLE ROW LEVEL SECURITY;

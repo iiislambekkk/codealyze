@@ -71,7 +71,14 @@ export const ModelName = {
   AssignmentAttachment: 'AssignmentAttachment',
   GradeEntry: 'GradeEntry',
   GradeChange: 'GradeChange',
-  DeadlineExtension: 'DeadlineExtension'
+  DeadlineExtension: 'DeadlineExtension',
+  LearningModule: 'LearningModule',
+  LearningLesson: 'LearningLesson',
+  LearningProgram: 'LearningProgram',
+  ClassroomLesson: 'ClassroomLesson',
+  ClassroomProgram: 'ClassroomProgram',
+  LessonProgress: 'LessonProgress',
+  LessonAnswer: 'LessonAnswer'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -383,6 +390,96 @@ export const DeadlineExtensionScalarFieldEnum = {
 } as const
 
 export type DeadlineExtensionScalarFieldEnum = (typeof DeadlineExtensionScalarFieldEnum)[keyof typeof DeadlineExtensionScalarFieldEnum]
+
+
+export const LearningModuleScalarFieldEnum = {
+  programId: 'programId',
+  position: 'position',
+  id: 'id',
+  teacherId: 'teacherId',
+  title: 'title',
+  createdAt: 'createdAt'
+} as const
+
+export type LearningModuleScalarFieldEnum = (typeof LearningModuleScalarFieldEnum)[keyof typeof LearningModuleScalarFieldEnum]
+
+
+export const LearningLessonScalarFieldEnum = {
+  chat: 'chat',
+  chatRevision: 'chatRevision',
+  blocks: 'blocks',
+  revision: 'revision',
+  id: 'id',
+  moduleId: 'moduleId',
+  title: 'title',
+  theory: 'theory',
+  position: 'position'
+} as const
+
+export type LearningLessonScalarFieldEnum = (typeof LearningLessonScalarFieldEnum)[keyof typeof LearningLessonScalarFieldEnum]
+
+
+export const LearningProgramScalarFieldEnum = {
+  description: 'description',
+  id: 'id',
+  teacherId: 'teacherId',
+  title: 'title',
+  createdAt: 'createdAt'
+} as const
+
+export type LearningProgramScalarFieldEnum = (typeof LearningProgramScalarFieldEnum)[keyof typeof LearningProgramScalarFieldEnum]
+
+
+export const ClassroomLessonScalarFieldEnum = {
+  assignedProgramId: 'assignedProgramId',
+  moduleKey: 'moduleKey',
+  blocks: 'blocks',
+  id: 'id',
+  classroomId: 'classroomId',
+  programTitle: 'programTitle',
+  moduleTitle: 'moduleTitle',
+  title: 'title',
+  theory: 'theory',
+  position: 'position',
+  openedAt: 'openedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassroomLessonScalarFieldEnum = (typeof ClassroomLessonScalarFieldEnum)[keyof typeof ClassroomLessonScalarFieldEnum]
+
+
+export const ClassroomProgramScalarFieldEnum = {
+  id: 'id',
+  classroomId: 'classroomId',
+  sourceProgramId: 'sourceProgramId',
+  title: 'title',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassroomProgramScalarFieldEnum = (typeof ClassroomProgramScalarFieldEnum)[keyof typeof ClassroomProgramScalarFieldEnum]
+
+
+export const LessonProgressScalarFieldEnum = {
+  lessonId: 'lessonId',
+  studentId: 'studentId',
+  completedAt: 'completedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LessonProgressScalarFieldEnum = (typeof LessonProgressScalarFieldEnum)[keyof typeof LessonProgressScalarFieldEnum]
+
+
+export const LessonAnswerScalarFieldEnum = {
+  lessonId: 'lessonId',
+  studentId: 'studentId',
+  blockId: 'blockId',
+  selected: 'selected',
+  correct: 'correct',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LessonAnswerScalarFieldEnum = (typeof LessonAnswerScalarFieldEnum)[keyof typeof LessonAnswerScalarFieldEnum]
 
 
 export const SortOrder = {

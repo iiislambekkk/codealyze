@@ -1,16 +1,19 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState,useEffect } from "react";
+import {Loader2} from 'lucide-react';
+import {toast} from '@/components/ui/toast';
 import { acceptInvitationAction, createInvitationAction } from "@/lib/class-invitations";
 
 export function CreateInvitationForm({ classroomId }: { classroomId: string }) {
   const [state, action, pending] = useActionState(createInvitationAction, {});
+  useEffect(()=>{if(state.message)toast.add({title:state.message,type:"error"});},[state]);
   return <form action={action} className="grid gap-3 rounded-lg border bg-card p-5">
     <input type="hidden" name="classroomId" value={classroomId}/>
     <h3 className="font-semibold">Пригласить по коду</h3>
     <p className="text-sm text-muted-foreground">Создайте код и передайте его ученику лично. Ученик войдёт в аккаунт и примет приглашение.</p>
     <label className="grid gap-1 text-sm">Почта ученика (необязательно)<input type="email" name="email" className="rounded-md border bg-background px-3 py-2" placeholder="student@example.com"/></label>
-    <button disabled={pending} className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">Создать код</button>
+    <button disabled={pending} className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">{pending?<><Loader2 className="mr-2 inline size-4 animate-spin"/>Создание…</>:"Создать код"}</button>
     {state.message && <p role="alert" className="text-destructive">{state.message}</p>}
     {state.success && <p role="status">{state.success}</p>}
     {state.code && <output className="break-all rounded border p-3 font-mono select-all" aria-label="Код приглашения">{state.code}</output>}

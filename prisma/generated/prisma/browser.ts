@@ -122,3 +122,38 @@ export type GradeChange = Prisma.GradeChangeModel
  * 
  */
 export type DeadlineExtension = Prisma.DeadlineExtensionModel
+/**
+ * Model LearningModule
+ * 
+ */
+export type LearningModule = Prisma.LearningModuleModel
+/**
+ * Model LearningLesson
+ * 
+ */
+export type LearningLesson = Prisma.LearningLessonModel
+/**
+ * Model LearningProgram
+ * 
+ */
+export type LearningProgram = Prisma.LearningProgramModel
+/**
+ * Model ClassroomLesson
+ * 
+ */
+export type ClassroomLesson = Prisma.ClassroomLessonModel
+/**
+ * Model ClassroomProgram
+ * 
+ */
+export type ClassroomProgram = Prisma.ClassroomProgramModel
+/**
+ * Model LessonProgress
+ * 
+ */
+export type LessonProgress = Prisma.LessonProgressModel
+/**
+ * Model LessonAnswer
+ * 
+ */
+export type LessonAnswer = Prisma.LessonAnswerModel

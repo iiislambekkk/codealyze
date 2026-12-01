@@ -182,6 +182,8 @@ export type ClassroomWhereInput = {
   teacherId?: Prisma.StringFilter<"Classroom"> | string
   createdAt?: Prisma.DateTimeFilter<"Classroom"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Classroom"> | Date | string | null
+  programs?: Prisma.ClassroomProgramListRelationFilter
+  lessons?: Prisma.ClassroomLessonListRelationFilter
   teacher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.MembershipListRelationFilter
   invitations?: Prisma.ClassInvitationListRelationFilter
@@ -194,6 +196,8 @@ export type ClassroomOrderByWithRelationInput = {
   teacherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  programs?: Prisma.ClassroomProgramOrderByRelationAggregateInput
+  lessons?: Prisma.ClassroomLessonOrderByRelationAggregateInput
   teacher?: Prisma.UserOrderByWithRelationInput
   members?: Prisma.MembershipOrderByRelationAggregateInput
   invitations?: Prisma.ClassInvitationOrderByRelationAggregateInput
@@ -209,6 +213,8 @@ export type ClassroomWhereUniqueInput = Prisma.AtLeast<{
   teacherId?: Prisma.StringFilter<"Classroom"> | string
   createdAt?: Prisma.DateTimeFilter<"Classroom"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Classroom"> | Date | string | null
+  programs?: Prisma.ClassroomProgramListRelationFilter
+  lessons?: Prisma.ClassroomLessonListRelationFilter
   teacher?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   members?: Prisma.MembershipListRelationFilter
   invitations?: Prisma.ClassInvitationListRelationFilter
@@ -242,6 +248,8 @@ export type ClassroomCreateInput = {
   name: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonCreateNestedManyWithoutClassroomInput
   teacher: Prisma.UserCreateNestedOneWithoutClassroomsInput
   members?: Prisma.MembershipCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationCreateNestedManyWithoutClassroomInput
@@ -254,6 +262,8 @@ export type ClassroomUncheckedCreateInput = {
   teacherId: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonUncheckedCreateNestedManyWithoutClassroomInput
   members?: Prisma.MembershipUncheckedCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClassroomInput
@@ -264,6 +274,8 @@ export type ClassroomUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUpdateManyWithoutClassroomNestedInput
   teacher?: Prisma.UserUpdateOneRequiredWithoutClassroomsNestedInput
   members?: Prisma.MembershipUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUpdateManyWithoutClassroomNestedInput
@@ -276,6 +288,8 @@ export type ClassroomUncheckedUpdateInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUncheckedUpdateManyWithoutClassroomNestedInput
   members?: Prisma.MembershipUncheckedUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClassroomNestedInput
@@ -431,11 +445,41 @@ export type ClassroomUpdateOneRequiredWithoutAssignmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClassroomUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.ClassroomUpdateWithoutAssignmentsInput>, Prisma.ClassroomUncheckedUpdateWithoutAssignmentsInput>
 }
 
+export type ClassroomCreateNestedOneWithoutLessonsInput = {
+  create?: Prisma.XOR<Prisma.ClassroomCreateWithoutLessonsInput, Prisma.ClassroomUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.ClassroomCreateOrConnectWithoutLessonsInput
+  connect?: Prisma.ClassroomWhereUniqueInput
+}
+
+export type ClassroomUpdateOneRequiredWithoutLessonsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClassroomCreateWithoutLessonsInput, Prisma.ClassroomUncheckedCreateWithoutLessonsInput>
+  connectOrCreate?: Prisma.ClassroomCreateOrConnectWithoutLessonsInput
+  upsert?: Prisma.ClassroomUpsertWithoutLessonsInput
+  connect?: Prisma.ClassroomWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClassroomUpdateToOneWithWhereWithoutLessonsInput, Prisma.ClassroomUpdateWithoutLessonsInput>, Prisma.ClassroomUncheckedUpdateWithoutLessonsInput>
+}
+
+export type ClassroomCreateNestedOneWithoutProgramsInput = {
+  create?: Prisma.XOR<Prisma.ClassroomCreateWithoutProgramsInput, Prisma.ClassroomUncheckedCreateWithoutProgramsInput>
+  connectOrCreate?: Prisma.ClassroomCreateOrConnectWithoutProgramsInput
+  connect?: Prisma.ClassroomWhereUniqueInput
+}
+
+export type ClassroomUpdateOneRequiredWithoutProgramsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClassroomCreateWithoutProgramsInput, Prisma.ClassroomUncheckedCreateWithoutProgramsInput>
+  connectOrCreate?: Prisma.ClassroomCreateOrConnectWithoutProgramsInput
+  upsert?: Prisma.ClassroomUpsertWithoutProgramsInput
+  connect?: Prisma.ClassroomWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClassroomUpdateToOneWithWhereWithoutProgramsInput, Prisma.ClassroomUpdateWithoutProgramsInput>, Prisma.ClassroomUncheckedUpdateWithoutProgramsInput>
+}
+
 export type ClassroomCreateWithoutTeacherInput = {
   id?: string
   name: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonCreateNestedManyWithoutClassroomInput
   members?: Prisma.MembershipCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutClassroomInput
@@ -446,6 +490,8 @@ export type ClassroomUncheckedCreateWithoutTeacherInput = {
   name: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonUncheckedCreateNestedManyWithoutClassroomInput
   members?: Prisma.MembershipUncheckedCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClassroomInput
@@ -493,6 +539,8 @@ export type ClassroomCreateWithoutMembersInput = {
   name: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonCreateNestedManyWithoutClassroomInput
   teacher: Prisma.UserCreateNestedOneWithoutClassroomsInput
   invitations?: Prisma.ClassInvitationCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutClassroomInput
@@ -504,6 +552,8 @@ export type ClassroomUncheckedCreateWithoutMembersInput = {
   teacherId: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonUncheckedCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClassroomInput
 }
@@ -529,6 +579,8 @@ export type ClassroomUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUpdateManyWithoutClassroomNestedInput
   teacher?: Prisma.UserUpdateOneRequiredWithoutClassroomsNestedInput
   invitations?: Prisma.ClassInvitationUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutClassroomNestedInput
@@ -540,6 +592,8 @@ export type ClassroomUncheckedUpdateWithoutMembersInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUncheckedUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClassroomNestedInput
 }
@@ -549,6 +603,8 @@ export type ClassroomCreateWithoutInvitationsInput = {
   name: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonCreateNestedManyWithoutClassroomInput
   teacher: Prisma.UserCreateNestedOneWithoutClassroomsInput
   members?: Prisma.MembershipCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentCreateNestedManyWithoutClassroomInput
@@ -560,6 +616,8 @@ export type ClassroomUncheckedCreateWithoutInvitationsInput = {
   teacherId: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonUncheckedCreateNestedManyWithoutClassroomInput
   members?: Prisma.MembershipUncheckedCreateNestedManyWithoutClassroomInput
   assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClassroomInput
 }
@@ -585,6 +643,8 @@ export type ClassroomUpdateWithoutInvitationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUpdateManyWithoutClassroomNestedInput
   teacher?: Prisma.UserUpdateOneRequiredWithoutClassroomsNestedInput
   members?: Prisma.MembershipUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutClassroomNestedInput
@@ -596,6 +656,8 @@ export type ClassroomUncheckedUpdateWithoutInvitationsInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUncheckedUpdateManyWithoutClassroomNestedInput
   members?: Prisma.MembershipUncheckedUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClassroomNestedInput
 }
@@ -605,6 +667,8 @@ export type ClassroomCreateWithoutAssignmentsInput = {
   name: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonCreateNestedManyWithoutClassroomInput
   teacher: Prisma.UserCreateNestedOneWithoutClassroomsInput
   members?: Prisma.MembershipCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationCreateNestedManyWithoutClassroomInput
@@ -616,6 +680,8 @@ export type ClassroomUncheckedCreateWithoutAssignmentsInput = {
   teacherId: string
   createdAt?: Date | string
   archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedCreateNestedManyWithoutClassroomInput
+  lessons?: Prisma.ClassroomLessonUncheckedCreateNestedManyWithoutClassroomInput
   members?: Prisma.MembershipUncheckedCreateNestedManyWithoutClassroomInput
   invitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutClassroomInput
 }
@@ -641,6 +707,8 @@ export type ClassroomUpdateWithoutAssignmentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUpdateManyWithoutClassroomNestedInput
   teacher?: Prisma.UserUpdateOneRequiredWithoutClassroomsNestedInput
   members?: Prisma.MembershipUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUpdateManyWithoutClassroomNestedInput
@@ -652,8 +720,138 @@ export type ClassroomUncheckedUpdateWithoutAssignmentsInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUncheckedUpdateManyWithoutClassroomNestedInput
   members?: Prisma.MembershipUncheckedUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutClassroomNestedInput
+}
+
+export type ClassroomCreateWithoutLessonsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramCreateNestedManyWithoutClassroomInput
+  teacher: Prisma.UserCreateNestedOneWithoutClassroomsInput
+  members?: Prisma.MembershipCreateNestedManyWithoutClassroomInput
+  invitations?: Prisma.ClassInvitationCreateNestedManyWithoutClassroomInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutClassroomInput
+}
+
+export type ClassroomUncheckedCreateWithoutLessonsInput = {
+  id?: string
+  name: string
+  teacherId: string
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedCreateNestedManyWithoutClassroomInput
+  members?: Prisma.MembershipUncheckedCreateNestedManyWithoutClassroomInput
+  invitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutClassroomInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClassroomInput
+}
+
+export type ClassroomCreateOrConnectWithoutLessonsInput = {
+  where: Prisma.ClassroomWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClassroomCreateWithoutLessonsInput, Prisma.ClassroomUncheckedCreateWithoutLessonsInput>
+}
+
+export type ClassroomUpsertWithoutLessonsInput = {
+  update: Prisma.XOR<Prisma.ClassroomUpdateWithoutLessonsInput, Prisma.ClassroomUncheckedUpdateWithoutLessonsInput>
+  create: Prisma.XOR<Prisma.ClassroomCreateWithoutLessonsInput, Prisma.ClassroomUncheckedCreateWithoutLessonsInput>
+  where?: Prisma.ClassroomWhereInput
+}
+
+export type ClassroomUpdateToOneWithWhereWithoutLessonsInput = {
+  where?: Prisma.ClassroomWhereInput
+  data: Prisma.XOR<Prisma.ClassroomUpdateWithoutLessonsInput, Prisma.ClassroomUncheckedUpdateWithoutLessonsInput>
+}
+
+export type ClassroomUpdateWithoutLessonsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUpdateManyWithoutClassroomNestedInput
+  teacher?: Prisma.UserUpdateOneRequiredWithoutClassroomsNestedInput
+  members?: Prisma.MembershipUpdateManyWithoutClassroomNestedInput
+  invitations?: Prisma.ClassInvitationUpdateManyWithoutClassroomNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutClassroomNestedInput
+}
+
+export type ClassroomUncheckedUpdateWithoutLessonsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedUpdateManyWithoutClassroomNestedInput
+  members?: Prisma.MembershipUncheckedUpdateManyWithoutClassroomNestedInput
+  invitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutClassroomNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClassroomNestedInput
+}
+
+export type ClassroomCreateWithoutProgramsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  lessons?: Prisma.ClassroomLessonCreateNestedManyWithoutClassroomInput
+  teacher: Prisma.UserCreateNestedOneWithoutClassroomsInput
+  members?: Prisma.MembershipCreateNestedManyWithoutClassroomInput
+  invitations?: Prisma.ClassInvitationCreateNestedManyWithoutClassroomInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutClassroomInput
+}
+
+export type ClassroomUncheckedCreateWithoutProgramsInput = {
+  id?: string
+  name: string
+  teacherId: string
+  createdAt?: Date | string
+  archivedAt?: Date | string | null
+  lessons?: Prisma.ClassroomLessonUncheckedCreateNestedManyWithoutClassroomInput
+  members?: Prisma.MembershipUncheckedCreateNestedManyWithoutClassroomInput
+  invitations?: Prisma.ClassInvitationUncheckedCreateNestedManyWithoutClassroomInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutClassroomInput
+}
+
+export type ClassroomCreateOrConnectWithoutProgramsInput = {
+  where: Prisma.ClassroomWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClassroomCreateWithoutProgramsInput, Prisma.ClassroomUncheckedCreateWithoutProgramsInput>
+}
+
+export type ClassroomUpsertWithoutProgramsInput = {
+  update: Prisma.XOR<Prisma.ClassroomUpdateWithoutProgramsInput, Prisma.ClassroomUncheckedUpdateWithoutProgramsInput>
+  create: Prisma.XOR<Prisma.ClassroomCreateWithoutProgramsInput, Prisma.ClassroomUncheckedCreateWithoutProgramsInput>
+  where?: Prisma.ClassroomWhereInput
+}
+
+export type ClassroomUpdateToOneWithWhereWithoutProgramsInput = {
+  where?: Prisma.ClassroomWhereInput
+  data: Prisma.XOR<Prisma.ClassroomUpdateWithoutProgramsInput, Prisma.ClassroomUncheckedUpdateWithoutProgramsInput>
+}
+
+export type ClassroomUpdateWithoutProgramsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lessons?: Prisma.ClassroomLessonUpdateManyWithoutClassroomNestedInput
+  teacher?: Prisma.UserUpdateOneRequiredWithoutClassroomsNestedInput
+  members?: Prisma.MembershipUpdateManyWithoutClassroomNestedInput
+  invitations?: Prisma.ClassInvitationUpdateManyWithoutClassroomNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutClassroomNestedInput
+}
+
+export type ClassroomUncheckedUpdateWithoutProgramsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lessons?: Prisma.ClassroomLessonUncheckedUpdateManyWithoutClassroomNestedInput
+  members?: Prisma.MembershipUncheckedUpdateManyWithoutClassroomNestedInput
+  invitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutClassroomNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClassroomNestedInput
 }
 
 export type ClassroomCreateManyTeacherInput = {
@@ -668,6 +866,8 @@ export type ClassroomUpdateWithoutTeacherInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUpdateManyWithoutClassroomNestedInput
   members?: Prisma.MembershipUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUpdateManyWithoutClassroomNestedInput
@@ -678,6 +878,8 @@ export type ClassroomUncheckedUpdateWithoutTeacherInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programs?: Prisma.ClassroomProgramUncheckedUpdateManyWithoutClassroomNestedInput
+  lessons?: Prisma.ClassroomLessonUncheckedUpdateManyWithoutClassroomNestedInput
   members?: Prisma.MembershipUncheckedUpdateManyWithoutClassroomNestedInput
   invitations?: Prisma.ClassInvitationUncheckedUpdateManyWithoutClassroomNestedInput
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutClassroomNestedInput
@@ -696,12 +898,16 @@ export type ClassroomUncheckedUpdateManyWithoutTeacherInput = {
  */
 
 export type ClassroomCountOutputType = {
+  programs: number
+  lessons: number
   members: number
   invitations: number
   assignments: number
 }
 
 export type ClassroomCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  programs?: boolean | ClassroomCountOutputTypeCountProgramsArgs
+  lessons?: boolean | ClassroomCountOutputTypeCountLessonsArgs
   members?: boolean | ClassroomCountOutputTypeCountMembersArgs
   invitations?: boolean | ClassroomCountOutputTypeCountInvitationsArgs
   assignments?: boolean | ClassroomCountOutputTypeCountAssignmentsArgs
@@ -715,6 +921,20 @@ export type ClassroomCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
    * Select specific fields to fetch from the ClassroomCountOutputType
    */
   select?: Prisma.ClassroomCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ClassroomCountOutputType without action
+ */
+export type ClassroomCountOutputTypeCountProgramsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassroomProgramWhereInput
+}
+
+/**
+ * ClassroomCountOutputType without action
+ */
+export type ClassroomCountOutputTypeCountLessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassroomLessonWhereInput
 }
 
 /**
@@ -745,6 +965,8 @@ export type ClassroomSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   teacherId?: boolean
   createdAt?: boolean
   archivedAt?: boolean
+  programs?: boolean | Prisma.Classroom$programsArgs<ExtArgs>
+  lessons?: boolean | Prisma.Classroom$lessonsArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Classroom$membersArgs<ExtArgs>
   invitations?: boolean | Prisma.Classroom$invitationsArgs<ExtArgs>
@@ -780,6 +1002,8 @@ export type ClassroomSelectScalar = {
 
 export type ClassroomOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "teacherId" | "createdAt" | "archivedAt", ExtArgs["result"]["classroom"]>
 export type ClassroomInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  programs?: boolean | Prisma.Classroom$programsArgs<ExtArgs>
+  lessons?: boolean | Prisma.Classroom$lessonsArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Classroom$membersArgs<ExtArgs>
   invitations?: boolean | Prisma.Classroom$invitationsArgs<ExtArgs>
@@ -796,6 +1020,8 @@ export type ClassroomIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type $ClassroomPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Classroom"
   objects: {
+    programs: Prisma.$ClassroomProgramPayload<ExtArgs>[]
+    lessons: Prisma.$ClassroomLessonPayload<ExtArgs>[]
     teacher: Prisma.$UserPayload<ExtArgs>
     members: Prisma.$MembershipPayload<ExtArgs>[]
     invitations: Prisma.$ClassInvitationPayload<ExtArgs>[]
@@ -1201,6 +1427,8 @@ readonly fields: ClassroomFieldRefs;
  */
 export interface Prisma__ClassroomClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  programs<T extends Prisma.Classroom$programsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classroom$programsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomProgramPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lessons<T extends Prisma.Classroom$lessonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classroom$lessonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassroomLessonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teacher<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.Classroom$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classroom$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitations<T extends Prisma.Classroom$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Classroom$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1637,6 +1865,54 @@ export type ClassroomDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Classrooms to delete.
    */
   limit?: number
+}
+
+/**
+ * Classroom.programs
+ */
+export type Classroom$programsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassroomProgram
+   */
+  select?: Prisma.ClassroomProgramSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassroomProgram
+   */
+  omit?: Prisma.ClassroomProgramOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassroomProgramInclude<ExtArgs> | null
+  where?: Prisma.ClassroomProgramWhereInput
+  orderBy?: Prisma.ClassroomProgramOrderByWithRelationInput | Prisma.ClassroomProgramOrderByWithRelationInput[]
+  cursor?: Prisma.ClassroomProgramWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassroomProgramScalarFieldEnum | Prisma.ClassroomProgramScalarFieldEnum[]
+}
+
+/**
+ * Classroom.lessons
+ */
+export type Classroom$lessonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassroomLesson
+   */
+  select?: Prisma.ClassroomLessonSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassroomLesson
+   */
+  omit?: Prisma.ClassroomLessonOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassroomLessonInclude<ExtArgs> | null
+  where?: Prisma.ClassroomLessonWhereInput
+  orderBy?: Prisma.ClassroomLessonOrderByWithRelationInput | Prisma.ClassroomLessonOrderByWithRelationInput[]
+  cursor?: Prisma.ClassroomLessonWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassroomLessonScalarFieldEnum | Prisma.ClassroomLessonScalarFieldEnum[]
 }
 
 /**

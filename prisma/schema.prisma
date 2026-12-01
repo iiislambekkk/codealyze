@@ -36,6 +36,8 @@ datasource db {
 }
 
 model User {
+  lessonProgress LessonProgress[]
+  lessonAnswers LessonAnswer[]
   id            String    @id
   name          String
   email         String
@@ -59,12 +61,16 @@ model User {
   auditEvents AuditEvent[]
   gradeChanges GradeChange[]
   acceptedInvitations ClassInvitation[] @relation("InvitationAcceptor")
+  learningModules LearningModule[]
+  learningPrograms LearningProgram[]
 
   @@unique([email])
   @@map("user")
 }
 
 model Classroom {
+  programs ClassroomProgram[]
+  lessons ClassroomLesson[]
   id String @id @default(cuid())
   name String
   teacherId String
@@ -367,3 +373,103 @@ model DeadlineExtension {
   @@id([assignmentId, studentId])
 }
 
+
+model LearningModule {
+  programId String
+  program LearningProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  position Int @default(0)
+  id String @id @default(cuid())
+  teacherId String
+  teacher User @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  title String
+  lessons LearningLesson[]
+  createdAt DateTime @default(now())
+  @@index([teacherId])
+  @@index([programId, position])
+}
+
+model LearningLesson {
+  chat Json @default("[]")
+  chatRevision Int @default(0)
+  blocks Json @default("[]")
+  revision Int @default(0)
+  id String @id @default(cuid())
+  moduleId String
+  module LearningModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title String
+  theory String @db.Text
+  position Int
+  @@index([moduleId, position])
+}
+
+model LearningProgram {
+  description String @default("") @db.Text
+  modules LearningModule[]
+  assignments ClassroomProgram[]
+  id String @id @default(cuid())
+  teacherId String
+  teacher User @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  title String
+  createdAt DateTime @default(now())
+  @@index([teacherId])
+}
+
+model ClassroomLesson {
+  assignedProgramId String
+  assignedProgram ClassroomProgram @relation(fields: [assignedProgramId], references: [id], onDelete: Cascade)
+  moduleKey String
+  progress LessonProgress[]
+  answers LessonAnswer[]
+  blocks Json @default("[]")
+  id String @id @default(cuid())
+  classroomId String
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  programTitle String
+  moduleTitle String
+  title String
+  theory String @db.Text
+  position Int
+  openedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([classroomId, position])
+  @@index([assignedProgramId, position])
+}
+
+model ClassroomProgram {
+  id String @id @default(cuid())
+  classroomId String
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  sourceProgramId String?
+  sourceProgram LearningProgram? @relation(fields: [sourceProgramId], references: [id], onDelete: SetNull)
+  title String
+  description String @default("") @db.Text
+  createdAt DateTime @default(now())
+  lessons ClassroomLesson[]
+  @@index([classroomId, createdAt])
+  @@index([sourceProgramId])
+  @@unique([classroomId, sourceProgramId])
+}
+
+model LessonProgress {
+  lessonId String
+  studentId String
+  lesson ClassroomLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  completedAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@id([lessonId, studentId])
+  @@index([studentId])
+}
+
+model LessonAnswer {
+  lessonId String
+  studentId String
+  blockId String
+  lesson ClassroomLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  selected String[]
+  correct Boolean
+  updatedAt DateTime @updatedAt
+  @@id([lessonId, studentId, blockId])
+  @@index([studentId])
+}

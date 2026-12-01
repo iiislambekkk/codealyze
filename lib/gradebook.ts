@@ -7,7 +7,7 @@ export function gradeState(attempts: {status: string; score: number | null; crea
   const version = versions.length ? Math.max(...versions) : null;
   const graded = gradedAttempts.filter(a => (a.version?.number ?? 0) === version).sort((a,b) => (b.score! - a.score!) || a.createdAt.getTime()-b.createdAt.getTime());
   const latest = comparable.reduce<typeof attempts[number] | undefined>((v,a) => !v || a.createdAt > v.createdAt ? a : v, undefined);
-  const state = !latest ? "?? ??????" : latest.status === "ERROR" ? "??????" : latest.status === "QUEUED" ? "??????????" : latest.status === "RUNNING" ? "???????????" : "???????";
+  const state = !latest ? "Не начато" : latest.status === "ERROR" ? "Ошибка проверки" : latest.status === "QUEUED" ? "В очереди" : latest.status === "RUNNING" ? "Проверяется" : "Проверено";
   return {state, automatic: graded[0]?.score ?? null, score: overrideVersion === version ? overrideScore ?? graded[0]?.score ?? null : graded[0]?.score ?? null, best: graded[0], latest, version:version===0?null:version, mixedVersions:new Set(attempts.map(a=>a.version?.number ?? 0)).size>1};
 }
 

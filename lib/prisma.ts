@@ -10,7 +10,7 @@ const adapter = new PrismaPg({
     connectionString: process.env.DATABASE_URL!,
 });
 
-const schemaVersion = "20261124110000_attempt_chat";
+const schemaVersion = "20261130220000_program_courses";
 if (globalForPrisma.prisma && globalForPrisma.prismaSchemaVersion !== schemaVersion) {
     void globalForPrisma.prisma.$disconnect();
     globalForPrisma.prisma = undefined;
