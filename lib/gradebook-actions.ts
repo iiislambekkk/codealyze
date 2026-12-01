@@ -29,6 +29,9 @@ export async function saveGrade(form:FormData) {
  });
  revalidatePath(`/teacher/classes/${assignment.classroomId}`);
  revalidatePath(`/teacher/gradebook/${assignmentId}/${studentId}`);
+ revalidatePath('/student/lessons/[id]', 'page');
+ revalidatePath('/student/programs/[id]', 'page');
+ revalidatePath('/student/assignments');
 }
 export async function saveExtension(form:FormData) {
  const assignmentId=String(form.get("assignmentId")||""),studentId=String(form.get("studentId")||"");

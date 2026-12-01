@@ -15,7 +15,7 @@ const teacherItems: NavItem[] = [
 ];
 const studentItems: NavItem[] = [
   { label: 'Мои программы', href: '/student/lessons', icon: BookOpen },
-  { label: 'Мои задания', href: '/student/assignments', icon: CodeXml },
+  { label: 'Отдельные задания', href: '/student/assignments', icon: CodeXml },
 ];
 
 export function AppSidebar({ role, name }: { role: Role; name: string }) {

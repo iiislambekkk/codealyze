@@ -4,6 +4,7 @@ import {requireRole} from "@/lib/auth-session";
 import {prisma} from "@/lib/prisma";
 import {gradeState} from "@/lib/gradebook";
 import {FormDialog} from "@/components/form-dialog";
+import {AiFeedback} from "@/components/ai-feedback";
 import {TestResults} from "@/components/gradebook-results";
 import {saveGrade,saveExtension,saveComment,regrade} from "@/lib/gradebook-actions";
 export default async function Page({params}:{params:Promise<{assignmentId:string;studentId:string}>}) {
@@ -36,7 +37,7 @@ export default async function Page({params}:{params:Promise<{assignmentId:string
  <div className="grid min-w-0 gap-5 border-t p-5"><p className="text-xs leading-5 text-muted-foreground">{s.origin==="REEVALUATION"?"Проверка на новых тестах · не влияет на итоговую оценку":s.origin==="RECHECK"?"Повторная проверка исходной версии":s.origin==="LEGACY_UNKNOWN"?"Историческая отправка · версия неизвестна":"Решение ученика"} · Версия тестов: {s.version?.number??"неизвестна"}</p>
  <div className="min-w-0"><h3 className="mb-3 text-sm font-semibold">Код решения</h3><pre className="max-h-[32rem] overflow-auto rounded-lg bg-muted p-4 text-xs leading-6" tabIndex={0}><code>{s.code}</code></pre></div>
  <TestResults results={s.results}/>
- {s.feedback&&<div><h3 className="mb-2 text-sm font-semibold">Анализ ИИ</h3><p className="whitespace-pre-wrap break-words text-sm leading-6">{s.feedback}</p></div>}
+ {s.feedback&&<div><h3 className="mb-2 text-sm font-semibold">Анализ ИИ</h3><AiFeedback feedback={s.feedback} status="READY"/></div>}
  <div className="grid gap-3 border-t pt-4"><div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-sm font-semibold">Комментарий преподавателя</h3><FormDialog title="Комментарий к работе" description="Комментарий будет виден ученику. Сохранение также отметит работу как просмотренную." trigger={s.teacherComment?"Изменить комментарий":"Добавить комментарий"} submitLabel="Сохранить комментарий" action={saveComment}><input type="hidden" name="submissionId" value={s.id}/><label className={field}>Комментарий<textarea className={input} name="comment" rows={5} maxLength={4000} defaultValue={s.teacherComment??""}/></label></FormDialog></div><p className="whitespace-pre-wrap break-words text-sm leading-6 text-muted-foreground">{s.teacherComment||"Комментария пока нет"}</p>{s.reviewedAt&&<p className="text-xs text-muted-foreground">Просмотрено {date(s.reviewedAt)}</p>}</div>
  {["GRADED","ERROR"].includes(s.status)&&<div className="flex flex-wrap gap-2 border-t pt-4"><FormDialog title="Повторная проверка" description="Код будет проверен в Sandbox. Проверка исходной версии учитывается в журнале; проверка на последних опубликованных тестах служит только для сравнения." trigger="Перепроверить решение" submitLabel="Запустить проверку" action={regrade}><input type="hidden" name="submissionId" value={s.id}/><label className={field}>Тесты<select name="mode" className={input} defaultValue={s.version?"original":"latest"}>{s.version&&<option value="original">Исходная версия · влияет на оценку</option>}<option value="latest">Последняя версия · без изменения оценки</option></select></label></FormDialog></div>}
  </div></details></article>)}

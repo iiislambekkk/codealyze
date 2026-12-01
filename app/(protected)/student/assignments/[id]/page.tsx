@@ -1,4 +1,5 @@
 ﻿import Link from 'next/link';
+import {readBlocks} from '@/lib/lesson-blocks';
 import { Suspense } from "react";
 ﻿import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -16,7 +17,10 @@ async function AssignmentContent({ params,searchParams }: { params: Promise<{ id
  const tests = Array.isArray(version.tests) ? (version.tests as {input:string;expected:string;hidden:boolean}[]).filter(t=>!t.hidden).map((t,i)=>({id:String(i),input:t.input,expected:t.expected})) : [];
  const extension=await prisma.deadlineExtension.findUnique({where:{assignmentId_studentId:{assignmentId:id,studentId:user.id}},select:{dueAt:true}});
  const {lesson}=await searchParams;
- return <div className="flex h-full min-h-0 flex-col">{lesson&&<Link className="shrink-0 px-3 py-2 text-sm text-primary hover:underline" href={`/student/lessons/${encodeURIComponent(lesson)}#lesson-${encodeURIComponent(lesson)}`}>← Вернуться к уроку</Link>}<div className="min-h-0 flex-1"><StudentWorkspace id={id} userId={user.id} title={version.title} description={version.description} starterCode={version.starterCode} dueAt={(extension?.dueAt??version.dueAt)?.toISOString() ?? null} tests={tests} attachments={a.attachments} attempts={a.submissions.map(s=>({...s,createdAt:s.createdAt.toISOString()}))} /></div></div>;
+ const context=lesson?await prisma.classroomLesson.findFirst({where:{id:lesson,openedAt:{not:null},classroom:{archivedAt:null,members:{some:{studentId:user.id,archivedAt:null}}}},select:{id:true,title:true,blocks:true}}):null;
+ const block=context?readBlocks(context.blocks).find(b=>b.type==='code'&&b.assignmentId===id):undefined;
+ const lessonHref=context&&block?`/student/lessons/${context.id}#block-${block.id}`:undefined;
+ return <div className="flex h-full min-h-0 flex-col">{lessonHref&&<Link className="shrink-0 px-3 py-2 text-sm text-primary hover:underline" href={lessonHref}>← Вернуться к уроку: {context?.title}</Link>}<div className="min-h-0 flex-1"><StudentWorkspace id={id} userId={user.id} title={version.title} description={version.description} starterCode={version.starterCode} dueAt={(extension?.dueAt??version.dueAt)?.toISOString() ?? null} tests={tests} attachments={a.attachments} attempts={a.submissions.map(s=>({...s,createdAt:s.createdAt.toISOString()}))} /></div></div>;
 }
 
 

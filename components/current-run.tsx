@@ -17,7 +17,7 @@ export type RunState = {
 };
 
 export function CurrentRun({ run }: { run: RunState | null }) {
-  if (!run) return <div className="flex h-full items-center justify-center p-6 text-sm text-muted-foreground">Нажмите Run или Submit, чтобы увидеть результаты текущего запуска.</div>;
+  if (!run) return <div className="flex h-full items-center justify-center p-6 text-sm text-muted-foreground">Проверьте код на открытых тестах. Когда будете готовы, нажмите «Отправить решение» — эта попытка попадёт в журнал.</div>;
 
   const results = Array.isArray(run.results) ? run.results as { hidden?: boolean; passed?: boolean; input?: string; expected?: string; stdout?: string; stderr?: string; kind?: string }[] : [];
   const finished = ["PRACTICE", "GRADED", "ERROR"].includes(run.status);

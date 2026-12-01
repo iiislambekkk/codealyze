@@ -3,6 +3,8 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { requireRole } from '@/lib/auth-session';
 import { revalidatePath } from 'next/cache';
+import {runPythonBatch} from '@/lib/python-runner';
+import {normalizeOutput} from '@/lib/grading';
 import {readBlocks} from '@/lib/lesson-blocks';
 
 export async function createLessonDraft(form:FormData){
@@ -40,19 +42,50 @@ export async function assignProgram(form:FormData){
 }
 export async function openLesson(form:FormData){
  const {user}=await requireRole('TEACHER');
- await prisma.$transaction(async tx=>{
- const id=String(form.get('lessonId'));
- await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${id}))`;
- const lesson=await tx.classroomLesson.findFirst({where:{id,openedAt:null,classroom:{teacherId:user.id,archivedAt:null}}});
- if(!lesson)return;
+ const id=String(form.get('lessonId')||'');
+ const lesson=await prisma.classroomLesson.findFirst({where:{id,classroom:{teacherId:user.id,archivedAt:null}}});
+ if(!lesson)return {error:'Урок недоступен'};
  const blocks=readBlocks(lesson.blocks,lesson.theory);
- for(const b of blocks){if(b.type!=='code')continue;
- const assignment=await tx.assignment.create({data:{classroomId:lesson.classroomId,title:b.title||lesson.title,description:b.description,starterCode:b.starterCode,referenceCode:b.referenceCode,tests:{create:b.tests.map((t,position)=>({...t,position}))}}});
- b.assignmentId=assignment.id;
+ if(!blocks.length)return {error:'Добавьте материалы перед открытием урока'};
+ for(const [index,b] of blocks.entries()){
+  if(b.type==='theory'&&!b.content.trim())return {error:`Блок ${index+1}: заполните теорию или удалите пустой блок`};
+  if(b.type==='question'&&(!b.prompt.trim()||b.options.some(o=>!o.text.trim())||new Set(b.options.map(o=>o.id)).size!==b.options.length))return {error:`Блок ${index+1}: заполните вопрос и все варианты ответа`};
  }
- await tx.classroomLesson.update({where:{id},data:{openedAt:new Date(),blocks}});
- });
- revalidatePath('/teacher/library');revalidatePath('/teacher/library/programs/[id]','page');revalidatePath('/student/lessons');revalidatePath('/student/lessons/[id]','page');revalidatePath('/student/programs/[id]','page');revalidatePath('/teacher/classes/[id]','page');
+ const codes=blocks.filter(b=>b.type==='code');
+ const existing=codes.length?await prisma.assignment.findMany({where:{id:{in:codes.flatMap(b=>b.assignmentId?[b.assignmentId]:[])},classroomId:lesson.classroomId,archivedAt:null},include:{tests:{orderBy:{position:'asc'}}}}):[];
+ // Network execution happens before the transaction: no database locks while Sandbox runs.
+ for(const b of codes){
+  const current=existing.find(a=>a.id===b.assignmentId);
+  if(current?.published&&current.publishedVersionId)continue;
+  const task=current??b;
+  if(!task.title.trim()||!task.description.trim()||!task.referenceCode.trim()||!task.tests.length||!task.tests.some(t=>!t.hidden))return {error:`«${b.title||'Задача'}»: заполните условие, эталон и хотя бы один открытый тест`};
+  try{
+   const outputs=await runPythonBatch(task.referenceCode,task.tests.map(t=>t.input));
+   if(outputs.length!==task.tests.length)return {error:`«${task.title}»: проверка вернула неполные результаты`};
+   for(let i=0;i<outputs.length;i++){const r=outputs[i];if(r.exitCode!==0||r.outputLimitExceeded||normalizeOutput(r.stdout)!==normalizeOutput(task.tests[i].expected))return {error:`«${task.title}», тест ${i+1}: эталон не прошёл проверку. Исправьте материал перед открытием урока.`};}
+  }catch{return {error:`«${task.title}»: Sandbox недоступен. Урок не открыт, повторите попытку позже.`};}
+ }
+ const outcome=await prisma.$transaction(async tx=>{
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${id}))`;
+  const current=await tx.classroomLesson.findFirst({where:{id,classroom:{teacherId:user.id,archivedAt:null}}});
+  if(!current||JSON.stringify(current.blocks)!==JSON.stringify(lesson.blocks)||current.theory!==lesson.theory)return {error:'Материалы изменились во время проверки. Повторите открытие урока.'};
+  for(const b of codes){
+   if(b.assignmentId)await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${b.assignmentId}))`;
+   let a=b.assignmentId?await tx.assignment.findFirst({where:{id:b.assignmentId,classroomId:lesson.classroomId,archivedAt:null}}):null;
+   if(a?.published&&a.publishedVersionId)continue;
+   const checked=existing.find(x=>x.id===b.assignmentId);
+   if(checked&&(!a||a.draftRevision!==checked.draftRevision))throw new Error('Задача изменена во время проверки. Повторите открытие урока.');
+   if(!a){a=await tx.assignment.create({data:{classroomId:lesson.classroomId,title:b.title,description:b.description,starterCode:b.starterCode,referenceCode:b.referenceCode,tests:{create:b.tests.map((t,position)=>({...t,position}))}}});b.assignmentId=a.id;}
+   const previous=await tx.assignmentVersion.findFirst({where:{assignmentId:a.id},orderBy:{number:'desc'},select:{number:true}});
+   const task=checked??b;
+   const version=await tx.assignmentVersion.create({data:{assignmentId:a.id,number:(previous?.number??0)+1,title:task.title,description:task.description,starterCode:task.starterCode,dueAt:a.dueAt,tests:task.tests.map(t=>({input:t.input,expected:t.expected,hidden:t.hidden})),publishedAt:new Date()}});
+   await tx.assignment.update({where:{id:a.id},data:{published:true,publishedVersionId:version.id}});
+  }
+  await tx.classroomLesson.update({where:{id},data:{openedAt:current.openedAt??new Date(),blocks}});
+  return {};
+ },{timeout:20000});
+ revalidatePath('/teacher/library');revalidatePath('/teacher/library/programs/[id]','page');revalidatePath('/student/lessons');revalidatePath('/student/assignments');revalidatePath('/student/lessons/[id]','page');revalidatePath('/student/programs/[id]','page');revalidatePath('/teacher/classes/[id]','page');
+ return outcome;
 }
 export async function createModule(form:FormData){
  const {user}=await requireRole('TEACHER');const programId=String(form.get('programId'));
