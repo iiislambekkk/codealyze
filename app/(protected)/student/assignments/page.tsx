@@ -1,8 +1,8 @@
 import {readBlocks} from '@/lib/lesson-blocks';
 import {gradeState} from '@/lib/gradebook';
 import Link from 'next/link';
-import { ArrowRight, Plus } from 'lucide-react';
-import { AcceptInvitationForm } from '@/components/class-invitation-forms';
+import { ArrowRight } from 'lucide-react';
+import { JoinClassByCode } from '@/components/class-invitation-forms';
 import { prisma } from '@/lib/prisma';
 import { requireRole } from '@/lib/auth-session';
 
@@ -20,7 +20,7 @@ export default async function Page() {
   return <main className="mx-auto grid w-full max-w-6xl gap-8 pb-12">
     <header className="flex flex-col gap-5 border-b pb-7 sm:flex-row sm:items-end sm:justify-between">
       <div><h1 className="text-3xl font-semibold tracking-tight">Отдельные задания</h1><p className="mt-2 text-sm text-muted-foreground">Задания вне учебных программ. Основные задачи проходите в уроках.</p></div>
-      <details className="group relative shrink-0"><summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"><Plus className="size-4" aria-hidden="true" /> Вступить в класс</summary><div className="mt-3 w-full sm:absolute sm:right-0 sm:z-10 sm:w-80 sm:shadow-lg"><AcceptInvitationForm /></div></details>
+      <JoinClassByCode />
     </header>
 
     {!classes.length && <section className="rounded-lg border bg-card p-6"><h2 className="font-semibold">Пока нет классов</h2><p className="mt-2 text-sm text-muted-foreground">Попросите преподавателя прислать код приглашения и нажмите «Вступить в класс».</p></section>}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState,useEffect } from "react";
-import {Loader2} from 'lucide-react';
+import {Loader2, Plus} from 'lucide-react';
 import {toast} from '@/components/ui/toast';
 import { acceptInvitationAction, createInvitationAction } from "@/lib/class-invitations";
 
@@ -20,7 +20,7 @@ export function CreateInvitationForm({ classroomId }: { classroomId: string }) {
   </form>;
 }
 
-export function AcceptInvitationForm() {
+function AcceptInvitationForm() {
   const [state, action, pending] = useActionState(acceptInvitationAction, {});
   return <form action={action} className="grid gap-4 rounded-lg border bg-card p-5 shadow-sm">
     <div><h2 className="font-semibold">Код приглашения</h2><p className="mt-1 text-sm text-muted-foreground">Введите код, который дал преподаватель.</p></div>
@@ -29,4 +29,10 @@ export function AcceptInvitationForm() {
     {state.message && <p role="alert" className="text-destructive">{state.message}</p>}
     {state.success && <p role="status">{state.success}</p>}
   </form>;
+}
+
+export function JoinClassByCode({ label = "Вступить в класс" }: { label?: string }) {
+  return (
+    <details className="group relative shrink-0"><summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"><Plus className="size-4" aria-hidden="true" /> {label}</summary><div className="mt-3 w-full sm:absolute sm:right-0 sm:z-10 sm:w-80 sm:shadow-lg"><AcceptInvitationForm /></div></details>
+  );
 }
