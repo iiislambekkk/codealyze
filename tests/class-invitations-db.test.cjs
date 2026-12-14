@@ -1,28 +1,32 @@
+﻿/* eslint-disable @typescript-eslint/no-require-imports */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { randomUUID, createHash } = require('node:crypto');
-const { Client } = require('pg');
-require('dotenv').config({ quiet: true });
+const { readFileSync } = require('node:fs');
+const Database = require('better-sqlite3');
 
-test('class invitation claim is single use and rejects expired or revoked codes', { skip: !process.env.DATABASE_URL }, async () => {
-  const db = new Client({ connectionString: process.env.DATABASE_URL });
-  await db.connect();
-  const teacher = randomUUID(), student = randomUUID(), classroom = randomUUID();
-  const ids = [randomUUID(), randomUUID(), randomUUID()];
+test('class invitation claim is single use and rejects expired or revoked codes', () => {
+  const db = new Database(':memory:');
+  const now = new Date().toISOString();
+  const future = new Date(Date.now() + 60000).toISOString();
+  const past = new Date(Date.now() - 60000).toISOString();
   try {
-    await db.query('INSERT INTO "user" (id, name, email, role, "updatedAt") VALUES ($1, $2, $3, $4, now()), ($5, $6, $7, $8, now())', [teacher, 'Teacher', `${teacher}@example.test`, 'TEACHER', student, 'Student', `${student}@example.test`, 'STUDENT']);
-    await db.query('INSERT INTO "Classroom" (id, name, "teacherId") VALUES ($1, $2, $3)', [classroom, 'Invite test', teacher]);
-    for (let i = 0; i < 3; i++) await db.query('INSERT INTO "ClassInvitation" (id, "classroomId", "codeHash", "expiresAt", "revokedAt") VALUES ($1, $2, $3, $4, $5)', [ids[i], classroom, createHash('sha256').update(ids[i]).digest('hex'), new Date(Date.now() + (i === 1 ? -1000 : 60000)), i === 2 ? new Date() : null]);
-    const claim = 'UPDATE "ClassInvitation" SET "acceptedAt" = $3, "acceptedById" = $2 WHERE id = $1 AND "acceptedAt" IS NULL AND "revokedAt" IS NULL AND "expiresAt" > $3';
-    const params = id => [id, student, new Date()];
-    const results = await Promise.all([db.query(claim, params(ids[0])), db.query(claim, params(ids[0]))]);
-    assert.deepEqual(results.map(r => r.rowCount).sort(), [0, 1]);
-    assert.equal((await db.query(claim, params(ids[1]))).rowCount, 0);
-    assert.equal((await db.query(claim, params(ids[2]))).rowCount, 0);
-    assert.equal((await db.query('SELECT "acceptedById" FROM "ClassInvitation" WHERE id = $1', [ids[0]])).rows[0].acceptedById, student);
+    db.exec(readFileSync('prisma/migrations-sqlite/20261214000000_sqlite/migration.sql', 'utf8'));
+    const addUser = db.prepare('INSERT INTO "user" (id, name, email, role, "updatedAt") VALUES (?, ?, ?, ?, ?)');
+    addUser.run('teacher', 'Teacher', 'teacher@example.test', 'TEACHER', now);
+    addUser.run('student', 'Student', 'student@example.test', 'STUDENT', now);
+    db.prepare('INSERT INTO "Classroom" (id, name, "teacherId") VALUES (?, ?, ?)').run('class', 'Invite test', 'teacher');
+    const add = db.prepare('INSERT INTO "ClassInvitation" (id, "classroomId", "codeHash", "expiresAt", "revokedAt") VALUES (?, ?, ?, ?, ?)');
+    add.run('valid', 'class', 'valid-hash', future, null);
+    add.run('expired', 'class', 'expired-hash', past, null);
+    add.run('revoked', 'class', 'revoked-hash', future, now);
+    const claim = db.prepare('UPDATE "ClassInvitation" SET "acceptedAt" = @now, "acceptedById" = @student WHERE id = @id AND "acceptedAt" IS NULL AND "revokedAt" IS NULL AND "expiresAt" > @now');
+    const claimCode = id => claim.run({ id, student: 'student', now }).changes;
+    assert.equal(claimCode('valid'), 1);
+    assert.equal(claimCode('valid'), 0);
+    assert.equal(claimCode('expired'), 0);
+    assert.equal(claimCode('revoked'), 0);
+    assert.equal(db.prepare('SELECT "acceptedById" FROM "ClassInvitation" WHERE id = ?').pluck().get('valid'), 'student');
   } finally {
-    await db.query('DELETE FROM "Classroom" WHERE id = $1', [classroom]);
-    await db.query('DELETE FROM "user" WHERE id IN ($1, $2)', [teacher, student]);
-    await db.end();
+    db.close();
   }
 });

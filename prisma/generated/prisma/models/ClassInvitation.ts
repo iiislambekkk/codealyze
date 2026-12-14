@@ -496,7 +496,6 @@ export type ClassInvitationCreateOrConnectWithoutAcceptedByInput = {
 
 export type ClassInvitationCreateManyAcceptedByInputEnvelope = {
   data: Prisma.ClassInvitationCreateManyAcceptedByInput | Prisma.ClassInvitationCreateManyAcceptedByInput[]
-  skipDuplicates?: boolean
 }
 
 export type ClassInvitationUpsertWithWhereUniqueWithoutAcceptedByInput = {
@@ -556,7 +555,6 @@ export type ClassInvitationCreateOrConnectWithoutClassroomInput = {
 
 export type ClassInvitationCreateManyClassroomInputEnvelope = {
   data: Prisma.ClassInvitationCreateManyClassroomInput | Prisma.ClassInvitationCreateManyClassroomInput[]
-  skipDuplicates?: boolean
 }
 
 export type ClassInvitationUpsertWithWhereUniqueWithoutClassroomInput = {
@@ -1403,7 +1401,6 @@ export type ClassInvitationCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many ClassInvitations.
    */
   data: Prisma.ClassInvitationCreateManyInput | Prisma.ClassInvitationCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1422,7 +1419,6 @@ export type ClassInvitationCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many ClassInvitations.
    */
   data: Prisma.ClassInvitationCreateManyInput | Prisma.ClassInvitationCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

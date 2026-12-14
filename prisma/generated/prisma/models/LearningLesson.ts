@@ -520,7 +520,6 @@ export type LearningLessonCreateOrConnectWithoutModuleInput = {
 
 export type LearningLessonCreateManyModuleInputEnvelope = {
   data: Prisma.LearningLessonCreateManyModuleInput | Prisma.LearningLessonCreateManyModuleInput[]
-  skipDuplicates?: boolean
 }
 
 export type LearningLessonUpsertWithWhereUniqueWithoutModuleInput = {
@@ -1344,7 +1343,6 @@ export type LearningLessonCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many LearningLessons.
    */
   data: Prisma.LearningLessonCreateManyInput | Prisma.LearningLessonCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1363,7 +1361,6 @@ export type LearningLessonCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many LearningLessons.
    */
   data: Prisma.LearningLessonCreateManyInput | Prisma.LearningLessonCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

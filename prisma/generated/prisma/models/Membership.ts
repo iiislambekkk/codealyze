@@ -382,7 +382,6 @@ export type MembershipCreateOrConnectWithoutStudentInput = {
 
 export type MembershipCreateManyStudentInputEnvelope = {
   data: Prisma.MembershipCreateManyStudentInput | Prisma.MembershipCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type MembershipUpsertWithWhereUniqueWithoutStudentInput = {
@@ -427,7 +426,6 @@ export type MembershipCreateOrConnectWithoutClassroomInput = {
 
 export type MembershipCreateManyClassroomInputEnvelope = {
   data: Prisma.MembershipCreateManyClassroomInput | Prisma.MembershipCreateManyClassroomInput[]
-  skipDuplicates?: boolean
 }
 
 export type MembershipUpsertWithWhereUniqueWithoutClassroomInput = {
@@ -1204,7 +1202,6 @@ export type MembershipCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many Memberships.
    */
   data: Prisma.MembershipCreateManyInput | Prisma.MembershipCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1223,7 +1220,6 @@ export type MembershipCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many Memberships.
    */
   data: Prisma.MembershipCreateManyInput | Prisma.MembershipCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

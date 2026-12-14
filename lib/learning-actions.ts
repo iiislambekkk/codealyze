@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import {runPythonBatch} from '@/lib/python-runner';
 import {normalizeOutput} from '@/lib/grading';
 import {readBlocks} from '@/lib/lesson-blocks';
+import {rubricCriteria,validRubric} from '@/lib/rubric';
 
 export async function createLessonDraft(form:FormData){
  const {user}=await requireRole('TEACHER');
@@ -30,7 +31,7 @@ export async function assignProgram(form:FormData){
  const {user}=await requireRole('TEACHER');
  await prisma.$transaction(async tx=>{
  const classroomId=String(form.get('classroomId')),id=String(form.get('programId'));
- await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${id+classroomId}))`;
+ await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
  await tx.classroom.findFirstOrThrow({where:{id:classroomId,teacherId:user.id,archivedAt:null}});
  const program=await tx.learningProgram.findFirstOrThrow({where:{id,teacherId:user.id},include:{modules:{orderBy:[{position:'asc'},{id:'asc'}],include:{lessons:{orderBy:[{position:'asc'},{id:'asc'}]}}}}});
  if(await tx.classroomProgram.findFirst({where:{classroomId,sourceProgramId:id}}))throw Error('Программа уже назначена');
@@ -57,6 +58,7 @@ export async function openLesson(form:FormData){
  for(const b of codes){
   const current=existing.find(a=>a.id===b.assignmentId);
   if(current?.published&&current.publishedVersionId)continue;
+  if(b.criteria&&!validRubric(rubricCriteria(b.criteria)))return {error:`«${b.title}»: укажите до шести разных критериев, до 300 символов каждый.`};
   const task=current??b;
   if(!task.title.trim()||!task.description.trim()||!task.referenceCode.trim()||!task.tests.length||!task.tests.some(t=>!t.hidden))return {error:`«${b.title||'Задача'}»: заполните условие, эталон и хотя бы один открытый тест`};
   try{
@@ -66,19 +68,18 @@ export async function openLesson(form:FormData){
   }catch{return {error:`«${task.title}»: Sandbox недоступен. Урок не открыт, повторите попытку позже.`};}
  }
  const outcome=await prisma.$transaction(async tx=>{
-  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${id}))`;
+  await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
   const current=await tx.classroomLesson.findFirst({where:{id,classroom:{teacherId:user.id,archivedAt:null}}});
   if(!current||JSON.stringify(current.blocks)!==JSON.stringify(lesson.blocks)||current.theory!==lesson.theory)return {error:'Материалы изменились во время проверки. Повторите открытие урока.'};
   for(const b of codes){
-   if(b.assignmentId)await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${b.assignmentId}))`;
    let a=b.assignmentId?await tx.assignment.findFirst({where:{id:b.assignmentId,classroomId:lesson.classroomId,archivedAt:null}}):null;
    if(a?.published&&a.publishedVersionId)continue;
    const checked=existing.find(x=>x.id===b.assignmentId);
    if(checked&&(!a||a.draftRevision!==checked.draftRevision))throw new Error('Задача изменена во время проверки. Повторите открытие урока.');
-   if(!a){a=await tx.assignment.create({data:{classroomId:lesson.classroomId,title:b.title,description:b.description,starterCode:b.starterCode,referenceCode:b.referenceCode,tests:{create:b.tests.map((t,position)=>({...t,position}))}}});b.assignmentId=a.id;}
+   if(!a){a=await tx.assignment.create({data:{classroomId:lesson.classroomId,title:b.title,description:b.description,starterCode:b.starterCode,referenceCode:b.referenceCode,rubric:b.criteria,tests:{create:b.tests.map((t,position)=>({...t,position}))}}});b.assignmentId=a.id;}
    const previous=await tx.assignmentVersion.findFirst({where:{assignmentId:a.id},orderBy:{number:'desc'},select:{number:true}});
    const task=checked??b;
-   const version=await tx.assignmentVersion.create({data:{assignmentId:a.id,number:(previous?.number??0)+1,title:task.title,description:task.description,starterCode:task.starterCode,dueAt:a.dueAt,tests:task.tests.map(t=>({input:t.input,expected:t.expected,hidden:t.hidden})),publishedAt:new Date()}});
+   const version=await tx.assignmentVersion.create({data:{assignmentId:a.id,number:(previous?.number??0)+1,title:task.title,description:task.description,starterCode:task.starterCode,rubric:a.rubric??b.criteria??"",dueAt:a.dueAt,tests:task.tests.map(t=>({input:t.input,expected:t.expected,hidden:t.hidden})),publishedAt:new Date()}});
    await tx.assignment.update({where:{id:a.id},data:{published:true,publishedVersionId:version.id}});
   }
   await tx.classroomLesson.update({where:{id},data:{openedAt:current.openedAt??new Date(),blocks}});
@@ -89,7 +90,7 @@ export async function openLesson(form:FormData){
 }
 export async function createModule(form:FormData){
  const {user}=await requireRole('TEACHER');const programId=String(form.get('programId'));
- await prisma.$transaction(async tx=>{await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${programId}))`;await tx.learningProgram.findFirstOrThrow({where:{id:programId,teacherId:user.id}});await tx.learningModule.create({data:{programId,teacherId:user.id,title:title.parse(form.get('title')),position:await tx.learningModule.count({where:{programId}})}});});
+ await prisma.$transaction(async tx=>{await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;await tx.learningProgram.findFirstOrThrow({where:{id:programId,teacherId:user.id}});await tx.learningModule.create({data:{programId,teacherId:user.id,title:title.parse(form.get('title')),position:await tx.learningModule.count({where:{programId}})}});});
  revalidatePath('/teacher/library');revalidatePath('/teacher/library/programs/'+programId);
 }
 export async function addLesson(form:FormData){const {user}=await requireRole('TEACHER');const moduleId=String(form.get('moduleId'));await prisma.$transaction(async tx=>{await tx.learningModule.findFirstOrThrow({where:{id:moduleId,teacherId:user.id}});const position=await tx.learningLesson.count({where:{moduleId}});await tx.learningLesson.create({data:{moduleId,title:title.parse(form.get('title')),theory:z.string().trim().min(1).max(50000).parse(form.get('theory')),position}});});revalidatePath('/teacher/library');}
@@ -111,7 +112,7 @@ export async function deleteLibraryModule(form:FormData){
 
 export async function moveProgramModule(form:FormData){
  const {user}=await requireRole('TEACHER');const id=String(form.get('id')),delta=z.coerce.number().refine(v=>v===1||v===-1).parse(form.get('delta'));
- await prisma.$transaction(async tx=>{const m=await tx.learningModule.findFirstOrThrow({where:{id,teacherId:user.id}});await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${m.programId}))`;const all=await tx.learningModule.findMany({where:{programId:m.programId},orderBy:[{position:'asc'},{id:'asc'}]});const at=all.findIndex(x=>x.id===id);if(at+delta<0||at+delta>=all.length)return;[all[at],all[at+delta]]=[all[at+delta],all[at]];for(let i=0;i<all.length;i++)await tx.learningModule.update({where:{id:all[i].id},data:{position:i}});});revalidatePath('/teacher/library/programs/[id]','page');
+ await prisma.$transaction(async tx=>{await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;const m=await tx.learningModule.findFirstOrThrow({where:{id,teacherId:user.id}});const all=await tx.learningModule.findMany({where:{programId:m.programId},orderBy:[{position:'asc'},{id:'asc'}]});const at=all.findIndex(x=>x.id===id);if(at+delta<0||at+delta>=all.length)return;[all[at],all[at+delta]]=[all[at+delta],all[at]];for(let i=0;i<all.length;i++)await tx.learningModule.update({where:{id:all[i].id},data:{position:i}});});revalidatePath('/teacher/library/programs/[id]','page');
 }
 
 export async function renameProgramModule(form:FormData){

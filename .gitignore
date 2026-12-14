@@ -46,3 +46,7 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# SQLite database and sidecar files
+*.sqlite
+*.sqlite-*

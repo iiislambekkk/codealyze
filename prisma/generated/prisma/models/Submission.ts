@@ -1168,7 +1168,6 @@ export type SubmissionCreateOrConnectWithoutStudentInput = {
 
 export type SubmissionCreateManyStudentInputEnvelope = {
   data: Prisma.SubmissionCreateManyStudentInput | Prisma.SubmissionCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type SubmissionUpsertWithWhereUniqueWithoutStudentInput = {
@@ -1290,7 +1289,6 @@ export type SubmissionCreateOrConnectWithoutAssignmentInput = {
 
 export type SubmissionCreateManyAssignmentInputEnvelope = {
   data: Prisma.SubmissionCreateManyAssignmentInput | Prisma.SubmissionCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type SubmissionUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1378,7 +1376,6 @@ export type SubmissionCreateOrConnectWithoutVersionInput = {
 
 export type SubmissionCreateManyVersionInputEnvelope = {
   data: Prisma.SubmissionCreateManyVersionInput | Prisma.SubmissionCreateManyVersionInput[]
-  skipDuplicates?: boolean
 }
 
 export type SubmissionUpsertWithWhereUniqueWithoutVersionInput = {
@@ -1533,7 +1530,6 @@ export type SubmissionCreateOrConnectWithoutSourceSubmissionInput = {
 
 export type SubmissionCreateManySourceSubmissionInputEnvelope = {
   data: Prisma.SubmissionCreateManySourceSubmissionInput | Prisma.SubmissionCreateManySourceSubmissionInput[]
-  skipDuplicates?: boolean
 }
 
 export type SubmissionUpsertWithoutRechecksInput = {
@@ -3032,7 +3028,6 @@ export type SubmissionCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many Submissions.
    */
   data: Prisma.SubmissionCreateManyInput | Prisma.SubmissionCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -3051,7 +3046,6 @@ export type SubmissionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many Submissions.
    */
   data: Prisma.SubmissionCreateManyInput | Prisma.SubmissionCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

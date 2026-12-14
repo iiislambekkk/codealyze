@@ -504,7 +504,6 @@ export type ClassroomCreateOrConnectWithoutTeacherInput = {
 
 export type ClassroomCreateManyTeacherInputEnvelope = {
   data: Prisma.ClassroomCreateManyTeacherInput | Prisma.ClassroomCreateManyTeacherInput[]
-  skipDuplicates?: boolean
 }
 
 export type ClassroomUpsertWithWhereUniqueWithoutTeacherInput = {
@@ -1701,7 +1700,6 @@ export type ClassroomCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * The data used to create many Classrooms.
    */
   data: Prisma.ClassroomCreateManyInput | Prisma.ClassroomCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1720,7 +1718,6 @@ export type ClassroomCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many Classrooms.
    */
   data: Prisma.ClassroomCreateManyInput | Prisma.ClassroomCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

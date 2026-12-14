@@ -6,9 +6,9 @@ import { defineConfig } from "prisma/config";
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
-    path: "prisma/migrations",
+    path: "prisma/migrations-sqlite",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: process.env.SQLITE_DATABASE_URL ?? "file:./prisma/codegrade.sqlite",
   },
 });

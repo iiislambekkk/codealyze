@@ -472,7 +472,6 @@ export type AssignmentAttachmentCreateOrConnectWithoutAssignmentInput = {
 
 export type AssignmentAttachmentCreateManyAssignmentInputEnvelope = {
   data: Prisma.AssignmentAttachmentCreateManyAssignmentInput | Prisma.AssignmentAttachmentCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type AssignmentAttachmentUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1274,7 +1273,6 @@ export type AssignmentAttachmentCreateManyArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many AssignmentAttachments.
    */
   data: Prisma.AssignmentAttachmentCreateManyInput | Prisma.AssignmentAttachmentCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1293,7 +1291,6 @@ export type AssignmentAttachmentCreateManyAndReturnArgs<ExtArgs extends runtime.
    * The data used to create many AssignmentAttachments.
    */
   data: Prisma.AssignmentAttachmentCreateManyInput | Prisma.AssignmentAttachmentCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

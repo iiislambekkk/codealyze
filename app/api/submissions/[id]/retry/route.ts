@@ -9,7 +9,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!session || session.user.role !== "STUDENT") return Response.json({ error: "Нет доступа" }, { status: 403 });
   const id = (await params).id;
   const result = await prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${session.user.id}))`;
+    await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
     const s = await tx.submission.findFirst({ where: { id, studentId: session.user.id } });
     if (!s || s.status !== "ERROR" || s.retryCount >= 2 || !["infrastructure", "interrupted"].includes(s.failureKind ?? "")) return null;
     if (await tx.submission.count({ where: { studentId: session.user.id, status: { in: ["QUEUED", "RUNNING"] } } })) return null;

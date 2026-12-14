@@ -38,7 +38,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   const parsed = saveSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Можно сохранить до пяти тестов; каждое поле — до 2000 символов" }, { status: 400 });
   await prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${key.studentId}), hashtext(${key.assignmentId}))`;
+    await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
     await tx.customTest.deleteMany({ where: key });
     if (parsed.data.tests.length) await tx.customTest.createMany({ data: parsed.data.tests.map((test, position) => ({ ...key, ...test, position })) });
   });
@@ -53,7 +53,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const parsed = runSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Проверьте код" }, { status: 400 });
   const reservation = await prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${key.studentId}))`;
+    await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
     const now = new Date();
     const minute = new Date(now.getTime() - 60000);
     const day = new Date(now.getTime() - 86400000);

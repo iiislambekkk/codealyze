@@ -386,7 +386,6 @@ export type DeadlineExtensionCreateOrConnectWithoutAssignmentInput = {
 
 export type DeadlineExtensionCreateManyAssignmentInputEnvelope = {
   data: Prisma.DeadlineExtensionCreateManyAssignmentInput | Prisma.DeadlineExtensionCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type DeadlineExtensionUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1166,7 +1165,6 @@ export type DeadlineExtensionCreateManyArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many DeadlineExtensions.
    */
   data: Prisma.DeadlineExtensionCreateManyInput | Prisma.DeadlineExtensionCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1185,7 +1183,6 @@ export type DeadlineExtensionCreateManyAndReturnArgs<ExtArgs extends runtime.Typ
    * The data used to create many DeadlineExtensions.
    */
   data: Prisma.DeadlineExtensionCreateManyInput | Prisma.DeadlineExtensionCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

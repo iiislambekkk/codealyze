@@ -44,6 +44,7 @@ export type AssignmentMinAggregateOutputType = {
   publishedVersionId: string | null
   draftRevision: number | null
   referenceCode: string | null
+  rubric: string | null
   dueAt: Date | null
   createdAt: Date | null
   archivedAt: Date | null
@@ -59,6 +60,7 @@ export type AssignmentMaxAggregateOutputType = {
   publishedVersionId: string | null
   draftRevision: number | null
   referenceCode: string | null
+  rubric: string | null
   dueAt: Date | null
   createdAt: Date | null
   archivedAt: Date | null
@@ -74,6 +76,7 @@ export type AssignmentCountAggregateOutputType = {
   publishedVersionId: number
   draftRevision: number
   referenceCode: number
+  rubric: number
   dueAt: number
   createdAt: number
   archivedAt: number
@@ -99,6 +102,7 @@ export type AssignmentMinAggregateInputType = {
   publishedVersionId?: true
   draftRevision?: true
   referenceCode?: true
+  rubric?: true
   dueAt?: true
   createdAt?: true
   archivedAt?: true
@@ -114,6 +118,7 @@ export type AssignmentMaxAggregateInputType = {
   publishedVersionId?: true
   draftRevision?: true
   referenceCode?: true
+  rubric?: true
   dueAt?: true
   createdAt?: true
   archivedAt?: true
@@ -129,6 +134,7 @@ export type AssignmentCountAggregateInputType = {
   publishedVersionId?: true
   draftRevision?: true
   referenceCode?: true
+  rubric?: true
   dueAt?: true
   createdAt?: true
   archivedAt?: true
@@ -231,6 +237,7 @@ export type AssignmentGroupByOutputType = {
   publishedVersionId: string | null
   draftRevision: number
   referenceCode: string
+  rubric: string | null
   dueAt: Date | null
   createdAt: Date
   archivedAt: Date | null
@@ -269,6 +276,7 @@ export type AssignmentWhereInput = {
   publishedVersionId?: Prisma.StringNullableFilter<"Assignment"> | string | null
   draftRevision?: Prisma.IntFilter<"Assignment"> | number
   referenceCode?: Prisma.StringFilter<"Assignment"> | string
+  rubric?: Prisma.StringNullableFilter<"Assignment"> | string | null
   dueAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
@@ -295,6 +303,7 @@ export type AssignmentOrderByWithRelationInput = {
   publishedVersionId?: Prisma.SortOrderInput | Prisma.SortOrder
   draftRevision?: Prisma.SortOrder
   referenceCode?: Prisma.SortOrder
+  rubric?: Prisma.SortOrderInput | Prisma.SortOrder
   dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -324,6 +333,7 @@ export type AssignmentWhereUniqueInput = Prisma.AtLeast<{
   publishedVersionId?: Prisma.StringNullableFilter<"Assignment"> | string | null
   draftRevision?: Prisma.IntFilter<"Assignment"> | number
   referenceCode?: Prisma.StringFilter<"Assignment"> | string
+  rubric?: Prisma.StringNullableFilter<"Assignment"> | string | null
   dueAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
@@ -350,6 +360,7 @@ export type AssignmentOrderByWithAggregationInput = {
   publishedVersionId?: Prisma.SortOrderInput | Prisma.SortOrder
   draftRevision?: Prisma.SortOrder
   referenceCode?: Prisma.SortOrder
+  rubric?: Prisma.SortOrderInput | Prisma.SortOrder
   dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -373,6 +384,7 @@ export type AssignmentScalarWhereWithAggregatesInput = {
   publishedVersionId?: Prisma.StringNullableWithAggregatesFilter<"Assignment"> | string | null
   draftRevision?: Prisma.IntWithAggregatesFilter<"Assignment"> | number
   referenceCode?: Prisma.StringWithAggregatesFilter<"Assignment"> | string
+  rubric?: Prisma.StringNullableWithAggregatesFilter<"Assignment"> | string | null
   dueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
   archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Assignment"> | Date | string | null
@@ -387,6 +399,7 @@ export type AssignmentCreateInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -413,6 +426,7 @@ export type AssignmentUncheckedCreateInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -437,6 +451,7 @@ export type AssignmentUpdateInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -463,6 +478,7 @@ export type AssignmentUncheckedUpdateInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -488,6 +504,7 @@ export type AssignmentCreateManyInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -502,6 +519,7 @@ export type AssignmentUpdateManyMutationInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -517,6 +535,7 @@ export type AssignmentUncheckedUpdateManyInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -542,6 +561,7 @@ export type AssignmentCountOrderByAggregateInput = {
   publishedVersionId?: Prisma.SortOrder
   draftRevision?: Prisma.SortOrder
   referenceCode?: Prisma.SortOrder
+  rubric?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
@@ -561,6 +581,7 @@ export type AssignmentMaxOrderByAggregateInput = {
   publishedVersionId?: Prisma.SortOrder
   draftRevision?: Prisma.SortOrder
   referenceCode?: Prisma.SortOrder
+  rubric?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
@@ -576,6 +597,7 @@ export type AssignmentMinOrderByAggregateInput = {
   publishedVersionId?: Prisma.SortOrder
   draftRevision?: Prisma.SortOrder
   referenceCode?: Prisma.SortOrder
+  rubric?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
@@ -789,6 +811,7 @@ export type AssignmentCreateWithoutClassroomInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -813,6 +836,7 @@ export type AssignmentUncheckedCreateWithoutClassroomInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -835,7 +859,6 @@ export type AssignmentCreateOrConnectWithoutClassroomInput = {
 
 export type AssignmentCreateManyClassroomInputEnvelope = {
   data: Prisma.AssignmentCreateManyClassroomInput | Prisma.AssignmentCreateManyClassroomInput[]
-  skipDuplicates?: boolean
 }
 
 export type AssignmentUpsertWithWhereUniqueWithoutClassroomInput = {
@@ -867,6 +890,7 @@ export type AssignmentScalarWhereInput = {
   publishedVersionId?: Prisma.StringNullableFilter<"Assignment"> | string | null
   draftRevision?: Prisma.IntFilter<"Assignment"> | number
   referenceCode?: Prisma.StringFilter<"Assignment"> | string
+  rubric?: Prisma.StringNullableFilter<"Assignment"> | string | null
   dueAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
@@ -881,6 +905,7 @@ export type AssignmentCreateWithoutTestsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -906,6 +931,7 @@ export type AssignmentUncheckedCreateWithoutTestsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -945,6 +971,7 @@ export type AssignmentUpdateWithoutTestsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -970,6 +997,7 @@ export type AssignmentUncheckedUpdateWithoutTestsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -993,6 +1021,7 @@ export type AssignmentCreateWithoutVersionsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1018,6 +1047,7 @@ export type AssignmentUncheckedCreateWithoutVersionsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1057,6 +1087,7 @@ export type AssignmentUpdateWithoutVersionsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1082,6 +1113,7 @@ export type AssignmentUncheckedUpdateWithoutVersionsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1105,6 +1137,7 @@ export type AssignmentCreateWithoutSubmissionsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1130,6 +1163,7 @@ export type AssignmentUncheckedCreateWithoutSubmissionsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1169,6 +1203,7 @@ export type AssignmentUpdateWithoutSubmissionsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1194,6 +1229,7 @@ export type AssignmentUncheckedUpdateWithoutSubmissionsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1217,6 +1253,7 @@ export type AssignmentCreateWithoutChatMessagesInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1242,6 +1279,7 @@ export type AssignmentUncheckedCreateWithoutChatMessagesInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1281,6 +1319,7 @@ export type AssignmentUpdateWithoutChatMessagesInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1306,6 +1345,7 @@ export type AssignmentUncheckedUpdateWithoutChatMessagesInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1329,6 +1369,7 @@ export type AssignmentCreateWithoutHintsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1354,6 +1395,7 @@ export type AssignmentUncheckedCreateWithoutHintsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1393,6 +1435,7 @@ export type AssignmentUpdateWithoutHintsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1418,6 +1461,7 @@ export type AssignmentUncheckedUpdateWithoutHintsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1441,6 +1485,7 @@ export type AssignmentCreateWithoutDraftsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1466,6 +1511,7 @@ export type AssignmentUncheckedCreateWithoutDraftsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1505,6 +1551,7 @@ export type AssignmentUpdateWithoutDraftsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1530,6 +1577,7 @@ export type AssignmentUncheckedUpdateWithoutDraftsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1553,6 +1601,7 @@ export type AssignmentCreateWithoutCustomTestsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1578,6 +1627,7 @@ export type AssignmentUncheckedCreateWithoutCustomTestsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1617,6 +1667,7 @@ export type AssignmentUpdateWithoutCustomTestsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1642,6 +1693,7 @@ export type AssignmentUncheckedUpdateWithoutCustomTestsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1665,6 +1717,7 @@ export type AssignmentCreateWithoutAttachmentsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1690,6 +1743,7 @@ export type AssignmentUncheckedCreateWithoutAttachmentsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1729,6 +1783,7 @@ export type AssignmentUpdateWithoutAttachmentsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1754,6 +1809,7 @@ export type AssignmentUncheckedUpdateWithoutAttachmentsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1777,6 +1833,7 @@ export type AssignmentCreateWithoutGradeEntriesInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1802,6 +1859,7 @@ export type AssignmentUncheckedCreateWithoutGradeEntriesInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1841,6 +1899,7 @@ export type AssignmentUpdateWithoutGradeEntriesInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1866,6 +1925,7 @@ export type AssignmentUncheckedUpdateWithoutGradeEntriesInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1889,6 +1949,7 @@ export type AssignmentCreateWithoutExtensionsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1914,6 +1975,7 @@ export type AssignmentUncheckedCreateWithoutExtensionsInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -1953,6 +2015,7 @@ export type AssignmentUpdateWithoutExtensionsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1978,6 +2041,7 @@ export type AssignmentUncheckedUpdateWithoutExtensionsInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2001,6 +2065,7 @@ export type AssignmentCreateManyClassroomInput = {
   publishedVersionId?: string | null
   draftRevision?: number
   referenceCode?: string
+  rubric?: string | null
   dueAt?: Date | string | null
   createdAt?: Date | string
   archivedAt?: Date | string | null
@@ -2015,6 +2080,7 @@ export type AssignmentUpdateWithoutClassroomInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2039,6 +2105,7 @@ export type AssignmentUncheckedUpdateWithoutClassroomInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2063,6 +2130,7 @@ export type AssignmentUncheckedUpdateManyWithoutClassroomInput = {
   publishedVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   draftRevision?: Prisma.IntFieldUpdateOperationsInput | number
   referenceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rubric?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2190,6 +2258,7 @@ export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   publishedVersionId?: boolean
   draftRevision?: boolean
   referenceCode?: boolean
+  rubric?: boolean
   dueAt?: boolean
   createdAt?: boolean
   archivedAt?: boolean
@@ -2217,6 +2286,7 @@ export type AssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   publishedVersionId?: boolean
   draftRevision?: boolean
   referenceCode?: boolean
+  rubric?: boolean
   dueAt?: boolean
   createdAt?: boolean
   archivedAt?: boolean
@@ -2233,6 +2303,7 @@ export type AssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   publishedVersionId?: boolean
   draftRevision?: boolean
   referenceCode?: boolean
+  rubric?: boolean
   dueAt?: boolean
   createdAt?: boolean
   archivedAt?: boolean
@@ -2249,12 +2320,13 @@ export type AssignmentSelectScalar = {
   publishedVersionId?: boolean
   draftRevision?: boolean
   referenceCode?: boolean
+  rubric?: boolean
   dueAt?: boolean
   createdAt?: boolean
   archivedAt?: boolean
 }
 
-export type AssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "classroomId" | "title" | "description" | "starterCode" | "published" | "publishedVersionId" | "draftRevision" | "referenceCode" | "dueAt" | "createdAt" | "archivedAt", ExtArgs["result"]["assignment"]>
+export type AssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "classroomId" | "title" | "description" | "starterCode" | "published" | "publishedVersionId" | "draftRevision" | "referenceCode" | "rubric" | "dueAt" | "createdAt" | "archivedAt", ExtArgs["result"]["assignment"]>
 export type AssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   classroom?: boolean | Prisma.ClassroomDefaultArgs<ExtArgs>
   tests?: boolean | Prisma.Assignment$testsArgs<ExtArgs>
@@ -2301,6 +2373,7 @@ export type $AssignmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     publishedVersionId: string | null
     draftRevision: number
     referenceCode: string
+    rubric: string | null
     dueAt: Date | null
     createdAt: Date
     archivedAt: Date | null
@@ -2747,6 +2820,7 @@ export interface AssignmentFieldRefs {
   readonly publishedVersionId: Prisma.FieldRef<"Assignment", 'String'>
   readonly draftRevision: Prisma.FieldRef<"Assignment", 'Int'>
   readonly referenceCode: Prisma.FieldRef<"Assignment", 'String'>
+  readonly rubric: Prisma.FieldRef<"Assignment", 'String'>
   readonly dueAt: Prisma.FieldRef<"Assignment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Assignment", 'DateTime'>
   readonly archivedAt: Prisma.FieldRef<"Assignment", 'DateTime'>
@@ -2984,7 +3058,6 @@ export type AssignmentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many Assignments.
    */
   data: Prisma.AssignmentCreateManyInput | Prisma.AssignmentCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -3003,7 +3076,6 @@ export type AssignmentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many Assignments.
    */
   data: Prisma.AssignmentCreateManyInput | Prisma.AssignmentCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

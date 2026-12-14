@@ -12,7 +12,7 @@ export async function answerLessonQuestion(input:unknown){
  if(!p.success)return {error:'Выберите ответ.'};
  const d=p.data;
  const result=await prisma.$transaction(async tx=>{
- await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${d.lessonId+user.id}))`;
+ await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
  const lesson=await tx.classroomLesson.findFirst({where:{id:d.lessonId,...access(user.id)}});
  if(!lesson)return {error:'Урок недоступен.'};
  const question=readBlocks(lesson.blocks,lesson.theory).find(b=>b.id===d.blockId&&b.type==='question');
@@ -30,7 +30,7 @@ export async function answerLessonQuestion(input:unknown){
 export async function completeLesson(lessonId:string){
  const {user}=await requireRole('STUDENT');
  const result=await prisma.$transaction(async tx=>{
- await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lessonId+user.id}))`;
+ await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
  const lesson=await tx.classroomLesson.findFirst({where:{id:lessonId,...access(user.id)}});
  if(!lesson)return {error:'Урок недоступен.'};
  const blocks=readBlocks(lesson.blocks,lesson.theory);

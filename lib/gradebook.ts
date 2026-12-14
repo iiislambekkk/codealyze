@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-export function gradeState(attempts: {status: string; score: number | null; createdAt: Date; version?: {number:number}|null; origin?: string; sourceSubmissionId?: string|null}[], overrideScore?: number | null, overrideVersion?: number | null) {
+export function gradeState<T extends {status: string; score: number | null; createdAt: Date; version?: {number:number}|null; origin?: string; sourceSubmissionId?: string|null}>(attempts: T[], overrideScore?: number | null, overrideVersion?: number | null) {
   const comparable = attempts.filter(a => a.origin !== "REEVALUATION" && (a.origin !== "RECHECK" || !!a.version));
   const gradedAttempts = comparable.filter(a => a.status === "GRADED" && a.score !== null);
   const versions = [...new Set(gradedAttempts.map(a => a.version?.number ?? 0))];
@@ -14,7 +14,7 @@ export function gradeState(attempts: {status: string; score: number | null; crea
 export async function gradebookData(classroomId: string, studentIds: string[], assignmentIds: string[]) {
   if (!studentIds.length || !assignmentIds.length) return {attempts: [], entries: [], extensions: []};
   const [attempts, entries, extensions] = await Promise.all([
-    prisma.submission.findMany({where:{studentId:{in:studentIds},assignmentId:{in:assignmentIds},kind:"SUBMISSION"},select:{id:true,studentId:true,assignmentId:true,status:true,score:true,createdAt:true,reviewedAt:true,origin:true,sourceSubmissionId:true,version:{select:{number:true}}},orderBy:{createdAt:"asc"}}),
+    prisma.submission.findMany({where:{studentId:{in:studentIds},assignmentId:{in:assignmentIds},kind:"SUBMISSION"},select:{id:true,studentId:true,assignmentId:true,status:true,score:true,createdAt:true,reviewedAt:true,origin:true,sourceSubmissionId:true,versionId:true,version:{select:{number:true}}},orderBy:[{createdAt:"asc"},{id:"asc"}]}),
     prisma.gradeEntry.findMany({where:{studentId:{in:studentIds},assignmentId:{in:assignmentIds}},select:{studentId:true,assignmentId:true,overrideScore:true,overrideVersion:true}}),
     prisma.deadlineExtension.findMany({where:{studentId:{in:studentIds},assignmentId:{in:assignmentIds}},select:{studentId:true,assignmentId:true,dueAt:true}})
   ]);

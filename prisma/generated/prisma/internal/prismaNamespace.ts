@@ -2546,9 +2546,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
-  ReadUncommitted: 'ReadUncommitted',
-  ReadCommitted: 'ReadCommitted',
-  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
@@ -2615,6 +2612,7 @@ export const AssignmentScalarFieldEnum = {
   publishedVersionId: 'publishedVersionId',
   draftRevision: 'draftRevision',
   referenceCode: 'referenceCode',
+  rubric: 'rubric',
   dueAt: 'dueAt',
   createdAt: 'createdAt',
   archivedAt: 'archivedAt'
@@ -2642,6 +2640,7 @@ export const AssignmentVersionScalarFieldEnum = {
   title: 'title',
   description: 'description',
   starterCode: 'starterCode',
+  rubric: 'rubric',
   dueAt: 'dueAt',
   tests: 'tests',
   publishedAt: 'publishedAt',
@@ -2963,14 +2962,6 @@ export const NullableJsonNullValueInput = {
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -2988,6 +2979,14 @@ export const JsonNullValueFilter = {
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
 
 /**
  * Field references
@@ -2998,13 +2997,6 @@ export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof Json
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
-
-
-/**
- * Reference to a field of type 'String[]'
- */
-export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
     
 
 
@@ -3023,13 +3015,6 @@ export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'UserRole[]'
- */
-export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
-    
-
-
-/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -3037,23 +3022,9 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
 
 
 /**
- * Reference to a field of type 'DateTime[]'
- */
-export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -3079,23 +3050,9 @@ export type EnumAttemptKindFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
- * Reference to a field of type 'AttemptKind[]'
- */
-export type ListEnumAttemptKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AttemptKind[]'>
-    
-
-
-/**
  * Reference to a field of type 'SubmissionOrigin'
  */
 export type EnumSubmissionOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubmissionOrigin'>
-    
-
-
-/**
- * Reference to a field of type 'SubmissionOrigin[]'
- */
-export type ListEnumSubmissionOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubmissionOrigin[]'>
     
 
 
@@ -3107,13 +3064,6 @@ export type EnumExecutionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
- * Reference to a field of type 'ExecutionStatus[]'
- */
-export type ListEnumExecutionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExecutionStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'AiStatus'
  */
 export type EnumAiStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiStatus'>
@@ -3121,23 +3071,9 @@ export type EnumAiStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'AiStatus[]'
- */
-export type ListEnumAiStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AiStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**

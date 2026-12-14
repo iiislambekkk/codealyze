@@ -1,3 +1,4 @@
+import { Prisma } from "@/prisma/generated/prisma/client";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -23,8 +24,12 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   if (!parsed.success) return Response.json({ error: "Проверьте код" }, { status: 400 });
   const { code, revision } = parsed.data;
   if (revision === 0) {
-    const created = await prisma.studentDraft.createMany({ data: { ...key, code }, skipDuplicates: true });
-    if (created.count) return Response.json({ code, revision: 1 });
+    try {
+      await prisma.studentDraft.create({ data: { ...key, code } });
+      return Response.json({ code, revision: 1 });
+    } catch (error) {
+      if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2002") throw error;
+    }
   } else {
     const updated = await prisma.studentDraft.updateMany({ where: { ...key, revision }, data: { code, revision: { increment: 1 } } });
     if (updated.count) return Response.json({ code, revision: revision + 1 });

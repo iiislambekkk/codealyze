@@ -7,7 +7,7 @@ import { sendEmail } from "@/lib/email";
 
 export const auth = betterAuth({
     database: prismaAdapter(prisma, {
-        provider: "postgresql",
+        provider: "sqlite",
         transaction: true,
     }),
 

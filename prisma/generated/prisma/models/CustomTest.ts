@@ -523,7 +523,6 @@ export type CustomTestCreateOrConnectWithoutStudentInput = {
 
 export type CustomTestCreateManyStudentInputEnvelope = {
   data: Prisma.CustomTestCreateManyStudentInput | Prisma.CustomTestCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type CustomTestUpsertWithWhereUniqueWithoutStudentInput = {
@@ -580,7 +579,6 @@ export type CustomTestCreateOrConnectWithoutAssignmentInput = {
 
 export type CustomTestCreateManyAssignmentInputEnvelope = {
   data: Prisma.CustomTestCreateManyAssignmentInput | Prisma.CustomTestCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type CustomTestUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1413,7 +1411,6 @@ export type CustomTestCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many CustomTests.
    */
   data: Prisma.CustomTestCreateManyInput | Prisma.CustomTestCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1432,7 +1429,6 @@ export type CustomTestCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many CustomTests.
    */
   data: Prisma.CustomTestCreateManyInput | Prisma.CustomTestCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

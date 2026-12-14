@@ -26,8 +26,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const extension = parsed.data.mode === "submit" ? await prisma.deadlineExtension.findUnique({ where: { assignmentId_studentId: { assignmentId: id, studentId: session.user.id } }, select: { dueAt: true } }) : null;
   if (parsed.data.mode === "submit" && (extension?.dueAt ?? version.dueAt) && (extension?.dueAt ?? version.dueAt)! < new Date()) return Response.json({ error: "Срок сдачи истёк" }, { status: 400 });
   const outcome = await prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${session.user.id}))`;
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(2147483647)`;
+    await tx.$executeRaw`UPDATE "user" SET "id" = "id" WHERE 0`;
     const now = new Date();
     await tx.submission.updateMany({ where: { status: { in: ["QUEUED", "RUNNING"] }, leaseExpiresAt: { lt: now } }, data: { status: "ERROR", failureKind: "interrupted", completedAt: now } });
     const duplicate = await tx.submission.findUnique({ where: { requestKey: parsed.data.requestKey } });

@@ -448,7 +448,6 @@ export type TestCaseCreateOrConnectWithoutAssignmentInput = {
 
 export type TestCaseCreateManyAssignmentInputEnvelope = {
   data: Prisma.TestCaseCreateManyAssignmentInput | Prisma.TestCaseCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type TestCaseUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1239,7 +1238,6 @@ export type TestCaseCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * The data used to create many TestCases.
    */
   data: Prisma.TestCaseCreateManyInput | Prisma.TestCaseCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1258,7 +1256,6 @@ export type TestCaseCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * The data used to create many TestCases.
    */
   data: Prisma.TestCaseCreateManyInput | Prisma.TestCaseCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

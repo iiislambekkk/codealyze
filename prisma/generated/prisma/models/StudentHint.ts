@@ -499,7 +499,6 @@ export type StudentHintCreateOrConnectWithoutStudentInput = {
 
 export type StudentHintCreateManyStudentInputEnvelope = {
   data: Prisma.StudentHintCreateManyStudentInput | Prisma.StudentHintCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type StudentHintUpsertWithWhereUniqueWithoutStudentInput = {
@@ -553,7 +552,6 @@ export type StudentHintCreateOrConnectWithoutAssignmentInput = {
 
 export type StudentHintCreateManyAssignmentInputEnvelope = {
   data: Prisma.StudentHintCreateManyAssignmentInput | Prisma.StudentHintCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type StudentHintUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1372,7 +1370,6 @@ export type StudentHintCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many StudentHints.
    */
   data: Prisma.StudentHintCreateManyInput | Prisma.StudentHintCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1391,7 +1388,6 @@ export type StudentHintCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many StudentHints.
    */
   data: Prisma.StudentHintCreateManyInput | Prisma.StudentHintCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

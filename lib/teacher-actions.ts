@@ -12,14 +12,16 @@ async function owned(id:string, teacherId:string) { return prisma.classroom.find
 export async function createClassAction(_s:FormResult, form:FormData):Promise<FormResult> {
  const {user}=await requireRole("TEACHER"); const parsed=title.safeParse(form.get("name"));
  if(!parsed.success) return {errors:{name:parsed.error.issues[0].message}};
- const duplicate=await prisma.classroom.findFirst({where:{teacherId:user.id,name:{equals:parsed.data,mode:"insensitive"},archivedAt:null}});
+ const classes=await prisma.classroom.findMany({where:{teacherId:user.id,archivedAt:null},select:{name:true}});
+ const duplicate=classes.some(c=>c.name.toLowerCase()===parsed.data.toLowerCase());
  if(duplicate) return {errors:{name:"Класс с таким названием уже существует"}};
  const c=await prisma.classroom.create({data:{name:parsed.data,teacherId:user.id}});revalidatePath("/teacher/classes");return {id:c.id,success:"Класс создан"};
 }
 export async function renameClassAction(_s:FormResult, form:FormData):Promise<FormResult> {
  const {user}=await requireRole("TEACHER"); const id=String(form.get("classroomId")); if(!await owned(id,user.id)) return {message:"Класс недоступен"};
  const parsed=title.safeParse(form.get("name")); if(!parsed.success) return {errors:{name:parsed.error.issues[0].message}};
- const duplicate=await prisma.classroom.findFirst({where:{teacherId:user.id,id:{not:id},name:{equals:parsed.data,mode:"insensitive"},archivedAt:null}});
+ const classes=await prisma.classroom.findMany({where:{teacherId:user.id,id:{not:id},archivedAt:null},select:{name:true}});
+ const duplicate=classes.some(c=>c.name.toLowerCase()===parsed.data.toLowerCase());
  if(duplicate) return {errors:{name:"Класс с таким названием уже существует"}};
  await prisma.classroom.update({where:{id},data:{name:parsed.data}}); revalidatePath(`/teacher/classes/${id}`); revalidatePath("/teacher/classes");return {success:"Название сохранено"};
 }

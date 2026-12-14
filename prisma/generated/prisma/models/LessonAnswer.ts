@@ -153,7 +153,7 @@ export type LessonAnswerGroupByOutputType = {
   lessonId: string
   studentId: string
   blockId: string
-  selected: string[]
+  selected: runtime.JsonValue
   correct: boolean
   updatedAt: Date
   _count: LessonAnswerCountAggregateOutputType | null
@@ -183,7 +183,7 @@ export type LessonAnswerWhereInput = {
   lessonId?: Prisma.StringFilter<"LessonAnswer"> | string
   studentId?: Prisma.StringFilter<"LessonAnswer"> | string
   blockId?: Prisma.StringFilter<"LessonAnswer"> | string
-  selected?: Prisma.StringNullableListFilter<"LessonAnswer">
+  selected?: Prisma.JsonFilter<"LessonAnswer">
   correct?: Prisma.BoolFilter<"LessonAnswer"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"LessonAnswer"> | Date | string
   lesson?: Prisma.XOR<Prisma.ClassroomLessonScalarRelationFilter, Prisma.ClassroomLessonWhereInput>
@@ -209,7 +209,7 @@ export type LessonAnswerWhereUniqueInput = Prisma.AtLeast<{
   lessonId?: Prisma.StringFilter<"LessonAnswer"> | string
   studentId?: Prisma.StringFilter<"LessonAnswer"> | string
   blockId?: Prisma.StringFilter<"LessonAnswer"> | string
-  selected?: Prisma.StringNullableListFilter<"LessonAnswer">
+  selected?: Prisma.JsonFilter<"LessonAnswer">
   correct?: Prisma.BoolFilter<"LessonAnswer"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"LessonAnswer"> | Date | string
   lesson?: Prisma.XOR<Prisma.ClassroomLessonScalarRelationFilter, Prisma.ClassroomLessonWhereInput>
@@ -235,14 +235,14 @@ export type LessonAnswerScalarWhereWithAggregatesInput = {
   lessonId?: Prisma.StringWithAggregatesFilter<"LessonAnswer"> | string
   studentId?: Prisma.StringWithAggregatesFilter<"LessonAnswer"> | string
   blockId?: Prisma.StringWithAggregatesFilter<"LessonAnswer"> | string
-  selected?: Prisma.StringNullableListFilter<"LessonAnswer">
+  selected?: Prisma.JsonWithAggregatesFilter<"LessonAnswer">
   correct?: Prisma.BoolWithAggregatesFilter<"LessonAnswer"> | boolean
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LessonAnswer"> | Date | string
 }
 
 export type LessonAnswerCreateInput = {
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
   lesson: Prisma.ClassroomLessonCreateNestedOneWithoutAnswersInput
@@ -253,14 +253,14 @@ export type LessonAnswerUncheckedCreateInput = {
   lessonId: string
   studentId: string
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
 }
 
 export type LessonAnswerUpdateInput = {
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lesson?: Prisma.ClassroomLessonUpdateOneRequiredWithoutAnswersNestedInput
@@ -271,7 +271,7 @@ export type LessonAnswerUncheckedUpdateInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -280,14 +280,14 @@ export type LessonAnswerCreateManyInput = {
   lessonId: string
   studentId: string
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
 }
 
 export type LessonAnswerUpdateManyMutationInput = {
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -296,7 +296,7 @@ export type LessonAnswerUncheckedUpdateManyInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -309,14 +309,6 @@ export type LessonAnswerListRelationFilter = {
 
 export type LessonAnswerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
 }
 
 export type LessonAnswerLessonIdStudentIdBlockIdCompoundUniqueInput = {
@@ -434,18 +426,9 @@ export type LessonAnswerUncheckedUpdateManyWithoutLessonNestedInput = {
   deleteMany?: Prisma.LessonAnswerScalarWhereInput | Prisma.LessonAnswerScalarWhereInput[]
 }
 
-export type LessonAnswerCreateselectedInput = {
-  set: string[]
-}
-
-export type LessonAnswerUpdateselectedInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
 export type LessonAnswerCreateWithoutStudentInput = {
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
   lesson: Prisma.ClassroomLessonCreateNestedOneWithoutAnswersInput
@@ -454,7 +437,7 @@ export type LessonAnswerCreateWithoutStudentInput = {
 export type LessonAnswerUncheckedCreateWithoutStudentInput = {
   lessonId: string
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
 }
@@ -466,7 +449,6 @@ export type LessonAnswerCreateOrConnectWithoutStudentInput = {
 
 export type LessonAnswerCreateManyStudentInputEnvelope = {
   data: Prisma.LessonAnswerCreateManyStudentInput | Prisma.LessonAnswerCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type LessonAnswerUpsertWithWhereUniqueWithoutStudentInput = {
@@ -492,14 +474,14 @@ export type LessonAnswerScalarWhereInput = {
   lessonId?: Prisma.StringFilter<"LessonAnswer"> | string
   studentId?: Prisma.StringFilter<"LessonAnswer"> | string
   blockId?: Prisma.StringFilter<"LessonAnswer"> | string
-  selected?: Prisma.StringNullableListFilter<"LessonAnswer">
+  selected?: Prisma.JsonFilter<"LessonAnswer">
   correct?: Prisma.BoolFilter<"LessonAnswer"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"LessonAnswer"> | Date | string
 }
 
 export type LessonAnswerCreateWithoutLessonInput = {
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
   student: Prisma.UserCreateNestedOneWithoutLessonAnswersInput
@@ -508,7 +490,7 @@ export type LessonAnswerCreateWithoutLessonInput = {
 export type LessonAnswerUncheckedCreateWithoutLessonInput = {
   studentId: string
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
 }
@@ -520,7 +502,6 @@ export type LessonAnswerCreateOrConnectWithoutLessonInput = {
 
 export type LessonAnswerCreateManyLessonInputEnvelope = {
   data: Prisma.LessonAnswerCreateManyLessonInput | Prisma.LessonAnswerCreateManyLessonInput[]
-  skipDuplicates?: boolean
 }
 
 export type LessonAnswerUpsertWithWhereUniqueWithoutLessonInput = {
@@ -542,14 +523,14 @@ export type LessonAnswerUpdateManyWithWhereWithoutLessonInput = {
 export type LessonAnswerCreateManyStudentInput = {
   lessonId: string
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
 }
 
 export type LessonAnswerUpdateWithoutStudentInput = {
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lesson?: Prisma.ClassroomLessonUpdateOneRequiredWithoutAnswersNestedInput
@@ -558,7 +539,7 @@ export type LessonAnswerUpdateWithoutStudentInput = {
 export type LessonAnswerUncheckedUpdateWithoutStudentInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -566,7 +547,7 @@ export type LessonAnswerUncheckedUpdateWithoutStudentInput = {
 export type LessonAnswerUncheckedUpdateManyWithoutStudentInput = {
   lessonId?: Prisma.StringFieldUpdateOperationsInput | string
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -574,14 +555,14 @@ export type LessonAnswerUncheckedUpdateManyWithoutStudentInput = {
 export type LessonAnswerCreateManyLessonInput = {
   studentId: string
   blockId: string
-  selected?: Prisma.LessonAnswerCreateselectedInput | string[]
+  selected: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct: boolean
   updatedAt?: Date | string
 }
 
 export type LessonAnswerUpdateWithoutLessonInput = {
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.UserUpdateOneRequiredWithoutLessonAnswersNestedInput
@@ -590,7 +571,7 @@ export type LessonAnswerUpdateWithoutLessonInput = {
 export type LessonAnswerUncheckedUpdateWithoutLessonInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -598,7 +579,7 @@ export type LessonAnswerUncheckedUpdateWithoutLessonInput = {
 export type LessonAnswerUncheckedUpdateManyWithoutLessonInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   blockId?: Prisma.StringFieldUpdateOperationsInput | string
-  selected?: Prisma.LessonAnswerUpdateselectedInput | string[]
+  selected?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -671,7 +652,7 @@ export type $LessonAnswerPayload<ExtArgs extends runtime.Types.Extensions.Intern
     lessonId: string
     studentId: string
     blockId: string
-    selected: string[]
+    selected: runtime.JsonValue
     correct: boolean
     updatedAt: Date
   }, ExtArgs["result"]["lessonAnswer"]>
@@ -1102,7 +1083,7 @@ export interface LessonAnswerFieldRefs {
   readonly lessonId: Prisma.FieldRef<"LessonAnswer", 'String'>
   readonly studentId: Prisma.FieldRef<"LessonAnswer", 'String'>
   readonly blockId: Prisma.FieldRef<"LessonAnswer", 'String'>
-  readonly selected: Prisma.FieldRef<"LessonAnswer", 'String[]'>
+  readonly selected: Prisma.FieldRef<"LessonAnswer", 'Json'>
   readonly correct: Prisma.FieldRef<"LessonAnswer", 'Boolean'>
   readonly updatedAt: Prisma.FieldRef<"LessonAnswer", 'DateTime'>
 }
@@ -1339,7 +1320,6 @@ export type LessonAnswerCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * The data used to create many LessonAnswers.
    */
   data: Prisma.LessonAnswerCreateManyInput | Prisma.LessonAnswerCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1358,7 +1338,6 @@ export type LessonAnswerCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * The data used to create many LessonAnswers.
    */
   data: Prisma.LessonAnswerCreateManyInput | Prisma.LessonAnswerCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -440,7 +440,6 @@ export type GradeEntryCreateOrConnectWithoutAssignmentInput = {
 
 export type GradeEntryCreateManyAssignmentInputEnvelope = {
   data: Prisma.GradeEntryCreateManyAssignmentInput | Prisma.GradeEntryCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type GradeEntryUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1290,7 +1289,6 @@ export type GradeEntryCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many GradeEntries.
    */
   data: Prisma.GradeEntryCreateManyInput | Prisma.GradeEntryCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1309,7 +1307,6 @@ export type GradeEntryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many GradeEntries.
    */
   data: Prisma.GradeEntryCreateManyInput | Prisma.GradeEntryCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

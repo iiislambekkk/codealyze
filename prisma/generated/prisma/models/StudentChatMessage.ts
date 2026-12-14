@@ -472,7 +472,6 @@ export type StudentChatMessageCreateOrConnectWithoutStudentInput = {
 
 export type StudentChatMessageCreateManyStudentInputEnvelope = {
   data: Prisma.StudentChatMessageCreateManyStudentInput | Prisma.StudentChatMessageCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type StudentChatMessageUpsertWithWhereUniqueWithoutStudentInput = {
@@ -529,7 +528,6 @@ export type StudentChatMessageCreateOrConnectWithoutAssignmentInput = {
 
 export type StudentChatMessageCreateManyAssignmentInputEnvelope = {
   data: Prisma.StudentChatMessageCreateManyAssignmentInput | Prisma.StudentChatMessageCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type StudentChatMessageUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1362,7 +1360,6 @@ export type StudentChatMessageCreateManyArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many StudentChatMessages.
    */
   data: Prisma.StudentChatMessageCreateManyInput | Prisma.StudentChatMessageCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1381,7 +1378,6 @@ export type StudentChatMessageCreateManyAndReturnArgs<ExtArgs extends runtime.Ty
    * The data used to create many StudentChatMessages.
    */
   data: Prisma.StudentChatMessageCreateManyInput | Prisma.StudentChatMessageCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

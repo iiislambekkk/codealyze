@@ -9,7 +9,8 @@
     "metrics:sandbox": "node scripts/sandbox-metrics.cjs",
     "db:migrate": "prisma migrate deploy --config prisma7.config.ts",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:import-postgres": "node scripts/import-postgres.cjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1175.0",
@@ -17,7 +18,7 @@
     "@base-ui/react": "^1.9.0",
     "@better-auth/core": "^1.7.25",
     "@monaco-editor/react": "^4.7.0",
-    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/client": "^7.10.1",
     "@shadcn/react": "^0.3.1",
     "@vercel/sandbox": "^4.0.0",
@@ -31,7 +32,6 @@
     "input-otp": "^1.5.0",
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
-    "pg": "^8.23.1",
     "pino": "^10.4.0",
     "react": "19.3.0",
     "react-day-picker": "^10.0.2",
@@ -42,19 +42,20 @@
     "shadcn": "^4.23.0",
     "shiki": "^4.6.0",
     "tw-animate-css": "^1.4.0",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "better-sqlite3": "^12.11.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
-    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "pg": "^8.23.1"
   },
   "packageManager": "pnpm@12.16.1"
 }

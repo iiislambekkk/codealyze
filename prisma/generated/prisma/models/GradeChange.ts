@@ -572,7 +572,6 @@ export type GradeChangeCreateOrConnectWithoutActorInput = {
 
 export type GradeChangeCreateManyActorInputEnvelope = {
   data: Prisma.GradeChangeCreateManyActorInput | Prisma.GradeChangeCreateManyActorInput[]
-  skipDuplicates?: boolean
 }
 
 export type GradeChangeUpsertWithWhereUniqueWithoutActorInput = {
@@ -633,7 +632,6 @@ export type GradeChangeCreateOrConnectWithoutEntryInput = {
 
 export type GradeChangeCreateManyEntryInputEnvelope = {
   data: Prisma.GradeChangeCreateManyEntryInput | Prisma.GradeChangeCreateManyEntryInput[]
-  skipDuplicates?: boolean
 }
 
 export type GradeChangeUpsertWithWhereUniqueWithoutEntryInput = {
@@ -1489,7 +1487,6 @@ export type GradeChangeCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * The data used to create many GradeChanges.
    */
   data: Prisma.GradeChangeCreateManyInput | Prisma.GradeChangeCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1508,7 +1505,6 @@ export type GradeChangeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * The data used to create many GradeChanges.
    */
   data: Prisma.GradeChangeCreateManyInput | Prisma.GradeChangeCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

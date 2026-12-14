@@ -482,7 +482,6 @@ export type ClassroomProgramCreateOrConnectWithoutClassroomInput = {
 
 export type ClassroomProgramCreateManyClassroomInputEnvelope = {
   data: Prisma.ClassroomProgramCreateManyClassroomInput | Prisma.ClassroomProgramCreateManyClassroomInput[]
-  skipDuplicates?: boolean
 }
 
 export type ClassroomProgramUpsertWithWhereUniqueWithoutClassroomInput = {
@@ -538,7 +537,6 @@ export type ClassroomProgramCreateOrConnectWithoutSourceProgramInput = {
 
 export type ClassroomProgramCreateManySourceProgramInputEnvelope = {
   data: Prisma.ClassroomProgramCreateManySourceProgramInput | Prisma.ClassroomProgramCreateManySourceProgramInput[]
-  skipDuplicates?: boolean
 }
 
 export type ClassroomProgramUpsertWithWhereUniqueWithoutSourceProgramInput = {
@@ -1448,7 +1446,6 @@ export type ClassroomProgramCreateManyArgs<ExtArgs extends runtime.Types.Extensi
    * The data used to create many ClassroomPrograms.
    */
   data: Prisma.ClassroomProgramCreateManyInput | Prisma.ClassroomProgramCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1467,7 +1464,6 @@ export type ClassroomProgramCreateManyAndReturnArgs<ExtArgs extends runtime.Type
    * The data used to create many ClassroomPrograms.
    */
   data: Prisma.ClassroomProgramCreateManyInput | Prisma.ClassroomProgramCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

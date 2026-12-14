@@ -520,7 +520,6 @@ export type LearningModuleCreateOrConnectWithoutTeacherInput = {
 
 export type LearningModuleCreateManyTeacherInputEnvelope = {
   data: Prisma.LearningModuleCreateManyTeacherInput | Prisma.LearningModuleCreateManyTeacherInput[]
-  skipDuplicates?: boolean
 }
 
 export type LearningModuleUpsertWithWhereUniqueWithoutTeacherInput = {
@@ -628,7 +627,6 @@ export type LearningModuleCreateOrConnectWithoutProgramInput = {
 
 export type LearningModuleCreateManyProgramInputEnvelope = {
   data: Prisma.LearningModuleCreateManyProgramInput | Prisma.LearningModuleCreateManyProgramInput[]
-  skipDuplicates?: boolean
 }
 
 export type LearningModuleUpsertWithWhereUniqueWithoutProgramInput = {
@@ -1486,7 +1484,6 @@ export type LearningModuleCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many LearningModules.
    */
   data: Prisma.LearningModuleCreateManyInput | Prisma.LearningModuleCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1505,7 +1502,6 @@ export type LearningModuleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many LearningModules.
    */
   data: Prisma.LearningModuleCreateManyInput | Prisma.LearningModuleCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

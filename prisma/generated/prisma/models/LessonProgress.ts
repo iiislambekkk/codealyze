@@ -406,7 +406,6 @@ export type LessonProgressCreateOrConnectWithoutStudentInput = {
 
 export type LessonProgressCreateManyStudentInputEnvelope = {
   data: Prisma.LessonProgressCreateManyStudentInput | Prisma.LessonProgressCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type LessonProgressUpsertWithWhereUniqueWithoutStudentInput = {
@@ -454,7 +453,6 @@ export type LessonProgressCreateOrConnectWithoutLessonInput = {
 
 export type LessonProgressCreateManyLessonInputEnvelope = {
   data: Prisma.LessonProgressCreateManyLessonInput | Prisma.LessonProgressCreateManyLessonInput[]
-  skipDuplicates?: boolean
 }
 
 export type LessonProgressUpsertWithWhereUniqueWithoutLessonInput = {
@@ -1245,7 +1243,6 @@ export type LessonProgressCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many LessonProgresses.
    */
   data: Prisma.LessonProgressCreateManyInput | Prisma.LessonProgressCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1264,7 +1261,6 @@ export type LessonProgressCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many LessonProgresses.
    */
   data: Prisma.LessonProgressCreateManyInput | Prisma.LessonProgressCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -474,7 +474,6 @@ export type StudentDraftCreateOrConnectWithoutStudentInput = {
 
 export type StudentDraftCreateManyStudentInputEnvelope = {
   data: Prisma.StudentDraftCreateManyStudentInput | Prisma.StudentDraftCreateManyStudentInput[]
-  skipDuplicates?: boolean
 }
 
 export type StudentDraftUpsertWithWhereUniqueWithoutStudentInput = {
@@ -525,7 +524,6 @@ export type StudentDraftCreateOrConnectWithoutAssignmentInput = {
 
 export type StudentDraftCreateManyAssignmentInputEnvelope = {
   data: Prisma.StudentDraftCreateManyAssignmentInput | Prisma.StudentDraftCreateManyAssignmentInput[]
-  skipDuplicates?: boolean
 }
 
 export type StudentDraftUpsertWithWhereUniqueWithoutAssignmentInput = {
@@ -1330,7 +1328,6 @@ export type StudentDraftCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * The data used to create many StudentDrafts.
    */
   data: Prisma.StudentDraftCreateManyInput | Prisma.StudentDraftCreateManyInput[]
-  skipDuplicates?: boolean
 }
 
 /**
@@ -1349,7 +1346,6 @@ export type StudentDraftCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * The data used to create many StudentDrafts.
    */
   data: Prisma.StudentDraftCreateManyInput | Prisma.StudentDraftCreateManyInput[]
-  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -32,7 +32,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 model User {
@@ -118,6 +118,7 @@ model Assignment {
   publishedVersionId String?
   draftRevision Int @default(0)
   referenceCode String @default("")
+  rubric String?
   dueAt DateTime?
   createdAt DateTime @default(now())
   tests TestCase[]
@@ -153,6 +154,7 @@ model AssignmentVersion {
   title String
   description String
   starterCode String
+  rubric String?
   dueAt DateTime?
   tests Json
   publishedAt DateTime?
@@ -208,7 +210,7 @@ model StudentChatMessage {
   assignmentId String
   studentId    String
   role         String
-  content      String     @db.Text
+  content      String
   createdAt    DateTime   @default(now())
   assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
   student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
@@ -222,7 +224,7 @@ model StudentHint {
   assignmentId String
   studentId    String
   level        Int
-  content      String     @db.Text
+  content      String
   createdAt    DateTime   @default(now())
   assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
   student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
@@ -397,13 +399,13 @@ model LearningLesson {
   moduleId String
   module LearningModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   title String
-  theory String @db.Text
+  theory String
   position Int
   @@index([moduleId, position])
 }
 
 model LearningProgram {
-  description String @default("") @db.Text
+  description String @default("")
   modules LearningModule[]
   assignments ClassroomProgram[]
   id String @id @default(cuid())
@@ -427,7 +429,7 @@ model ClassroomLesson {
   programTitle String
   moduleTitle String
   title String
-  theory String @db.Text
+  theory String
   position Int
   openedAt DateTime?
   createdAt DateTime @default(now())
@@ -442,7 +444,7 @@ model ClassroomProgram {
   sourceProgramId String?
   sourceProgram LearningProgram? @relation(fields: [sourceProgramId], references: [id], onDelete: SetNull)
   title String
-  description String @default("") @db.Text
+  description String @default("")
   createdAt DateTime @default(now())
   lessons ClassroomLesson[]
   @@index([classroomId, createdAt])
@@ -467,7 +469,7 @@ model LessonAnswer {
   blockId String
   lesson ClassroomLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  selected String[]
+  selected Json
   correct Boolean
   updatedAt DateTime @updatedAt
   @@id([lessonId, studentId, blockId])
